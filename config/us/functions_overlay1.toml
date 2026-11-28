@@ -506,7 +506,7 @@ functions = [
     { name = "func_800B4DB4", vram = 0x800b4db4, size = 0x154 }, # c
     { name = "func_800B4F08", vram = 0x800b4f08, size = 0x8c }, # asm
     { name = "func_800B4F94", vram = 0x800b4f94, size = 0x4a0 }, # uncatalogued-head
-    { name = "func_800B545C", vram = 0x800b545c, size = 0x200 }, # asm
+    { name = "func_800B5434", vram = 0x800b5434, size = 0x228 }, # c boundary-repaired
     { name = "func_800B565C", vram = 0x800b565c, size = 0x46c }, # c boundary-corrected
     { name = "func_800B5AC8", vram = 0x800b5ac8, size = 0x3a0 }, # uncatalogued-head
     { name = "func_800B5E68", vram = 0x800b5e68, size = 0x198 }, # c boundary-corrected

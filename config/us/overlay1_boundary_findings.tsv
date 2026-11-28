@@ -635,9 +635,8 @@ address	kind	function	detail
 0x800B5028	late_start	0x800B5028	reads t1,t2 set by the preceding bytes
 0x800B53D0	cross_branch	0x800B50EC	branch to 0x800B507C inside 0x800B5028
 0x800B53F8	cross_branch	0x800B50EC	branch to 0x800B505C inside 0x800B5028
-0x800B5434	in_text_data		0x28 bytes of non-code inside text
-0x800B5434	rejected_start		sweep seed: falls into the next function
-0x800B545C	late_start	0x800B545C	reads v0,v1 set by the preceding bytes
+0x800B5434	confirmed_start	0x800B5434	full 0x228-byte function begins with stack-frame prologue; retail text verified exactly in C
+0x800B545C	merged_false_fragment	0x800B5434	interior block uses the frame established at 0x800B5434
 0x800B565C	in_text_data		0x80 bytes of non-code inside text
 0x800B565C	rejected_start		sweep seed: falls into the next function
 0x800B56DC	late_start	0x800B56DC	reads v0 set by the preceding bytes

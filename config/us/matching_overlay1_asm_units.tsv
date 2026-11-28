@@ -170,7 +170,6 @@
 0x23964	0x31C	src/overlays/overlay1/func_800B2968.s	-O2 -G0 -mips3 -mgp32 -mfp32	a5417aa7810b8da327338a9a0deca23ee22a4ee189ee472cc7cd0ebccbfb2259
 0x24A54	0x420	src/overlays/overlay1/func_800B3A58.s	-O2 -G0 -mips3 -mgp32 -mfp32	ad5174243ccfe558939f57af5a7f1eb8457b3c5e12e6731ba4d150d7bbcb6388
 0x24E74	0x104	src/overlays/overlay1/func_800B3E78.s	-O2 -G0 -mips3 -mgp32 -mfp32	51a112b923c3898eb370b2edb15d3094b45f6fff7aed5991e4a0b109c549150f
-0x26458	0x200	src/overlays/overlay1/func_800B545C.s	-O2 -G0 -mips3 -mgp32 -mfp32	79e93763b58261d21251a822e1bf6342c576bb3dd449e8c206244bcaf0ab234d
 0x27858	0x9C	src/overlays/overlay1/func_800B685C.s	-O2 -G0 -mips3 -mgp32 -mfp32	c76aeb8bdf9aa3942bd29d273c8cabecdd8c3613c9cc08c2e2e36e579cbf1bd0
 0x278F4	0x20	src/overlays/overlay1/func_800B68F8.s	-O2 -G0 -mips3 -mgp32 -mfp32	d8b02c84bcc75e90f0aeb49d45e7c6a1957676a27b1f6168663fff8672ae3921
 0x286D4	0x154	src/overlays/overlay1/func_800B76D8.s	-O2 -G0 -mips3 -mgp32 -mfp32	f06638f1a1b0dbcc4eaf86d30c8b6a669a4d0697db0a370885eac98e71edbd4b
