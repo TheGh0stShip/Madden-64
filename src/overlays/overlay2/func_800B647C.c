@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct {
-    s32 unk_00[2][3];
+    s32 v[2][3];
 } Table;
 
 typedef struct {
@@ -87,7 +87,7 @@ void func_800B647C(void *arg0) {
         D_800C3A90[1][1][i] = 0;
         D_800C3A90[1][2][i] = 0;
         D_800C3A90[team->unk_60][team->unk_61][i] =
-            func_800D3FF4(table.unk_00[team->unk_60][team->unk_61] | 0x02000001, 30, &D_800C07C4[i], 0, 0);
+            func_800D3FF4(table.v[team->unk_60][team->unk_61] | 0x02000001, 30, &D_800C07C4[i], 0, 0);
     }
     for (i = 1; i < 70; i++) {
         list[i] = 0;

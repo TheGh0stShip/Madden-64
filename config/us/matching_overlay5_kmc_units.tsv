@@ -271,8 +271,8 @@
 0x1A668	0x60	src/overlays/overlay5/linked_resource_status_get.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	6b5b1409fbc2adcb99a991cb4b83a829a683d511bfa2c88ed3f8e0296d72d29f
 0x1A6C8	0xD4	src/overlays/overlay5/resource_array_activate.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	75df518ee23b105f7842e2527c56c92793d9e2fb3e0b17a70e55e2f1fb707089
 0x1A79C	0x8	src/overlays/overlay5/u16_argument_return.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	cac5d674a4764e23570d06fe946088ebc03446878dcbb6c24d5273883480dc66
-0x1A7A4	0x40	src/overlays/overlay5/resource_mode_notify.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	2c390a83c54764b7fac6342d4c7e1a3d892bd95089ab0c5c9b322511719aacd3
-0x1A7E4	0x40	src/overlays/overlay5/resource_mode_notify.c	-DEVENT_EQUAL=0x22 -DEVENT_OTHER=0x28 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	ea213582adb3a5bf25b87d0edb2a1ad9e3d80df8f9fe4265a149dc4e7202f57d
+0x1A7A4	0x40	src/overlays/overlay5/resource_mode_notify.c	--symbol=D_80086DD8:0x80086DD8 --symbol=D_800908B8:0x800908B8 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	2c390a83c54764b7fac6342d4c7e1a3d892bd95089ab0c5c9b322511719aacd3
+0x1A7E4	0x40	src/overlays/overlay5/resource_mode_notify.c	--symbol=D_80086DD8:0x80086DD8 --symbol=D_800908B8:0x800908B8 -DEVENT_EQUAL=0x22 -DEVENT_OTHER=0x28 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	ea213582adb3a5bf25b87d0edb2a1ad9e3d80df8f9fe4265a149dc4e7202f57d
 0x1A824	0x14	src/overlays/overlay5/nested_byte_get.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	57265695203568cf2e289177f9b9e6eb0e73bfba89a0be0f410a7e166deeb273
 0x1A838	0x34	src/overlays/overlay5/object_sample_byte_get.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	8470b5a8b19296c638419da28466bae4cc606b9c752e93d2c362326e7dcb3406
 0x1A86C	0x60	src/overlays/overlay5/resource_coordinate_lookup.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	dadec87b33b6061025c3a69f1345188f6e8f38ce44d03c4880311abe0cf60172
