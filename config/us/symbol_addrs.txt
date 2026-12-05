@@ -5,3 +5,8 @@
 D_8008B654 = 0x8008B654; // type:bss size:0x4 evidence:4-exact-consumers
 D_80001590 = 0x80001590; // type:rodata size:0x8 evidence:data-ledger
 D_80001598 = 0x80001598; // type:rodata size:0x8 evidence:data-ledger
+D_80074E20 = 0x80074E20; // type:data size:0x8 evidence:data-ledger
+D_80074E28 = 0x80074E28; // type:data size:0x4 evidence:data-ledger
+D_80074E2C = 0x80074E2C; // type:data size:0x4 evidence:data-ledger
+D_80074E30 = 0x80074E30; // type:data size:0x4 evidence:data-ledger
+D_80074EA4 = 0x80074EA4; // type:data size:0xC evidence:data-ledger

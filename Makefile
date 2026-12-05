@@ -12,15 +12,17 @@ verify:
 survey: verify
 	$(N64DK) survey "$(ROM)" --out build/us/survey
 
-audit: verify
+audit: extract-assets
 	$(PYTHON) tools/audit_rom_layout.py "$(ROM)" build/us/survey/main_segment.bin
 	$(PYTHON) tools/make_overlay_images.py
-	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/discover_variant_overlays.py
+	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/discover_variant_overlays.py --n64dk "$(N64DK_ROOT)"
+	$(N64DK) functions build/us/audit/overlay_1.z64 --out build/us/audit/overlay_1_functions
+	$(N64DK) functions build/us/audit/overlay_4.z64 --out build/us/audit/overlay_4_functions
 
 attack: audit
 	$(PYTHON) tools/analyze_attack_surface.py
 
-extract-assets: audit
+extract-assets: survey
 	$(PYTHON) tools/extract_assets.py "$(ROM)" build/us/survey/main_segment.bin
 
 candidates:
@@ -39,12 +41,13 @@ match-c: audit
 		--rom build/us/main_unpacked.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
 		--symbols config/us/functions_resident.toml \
+		--symbols config/us/symbol_addrs.txt \
 		build/us/matching_ido_c_sources.tsv=ido5.3 \
 		config/us/matching_kmc_units.tsv=kmc+builtin
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_1_composite.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
-		--symbols build/us/audit/overlay_1_functions/symbol_addrs.txt \
+		--symbols config/us/functions_overlay1.toml \
 		build/us/matching_overlay1_kmc_composite.tsv=kmc+builtin
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_2_composite.z64 \
@@ -54,7 +57,7 @@ match-c: audit
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_4_composite.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
-		--symbols build/us/audit/overlay_4_functions/symbol_addrs.txt \
+		--symbols config/us/functions_overlay4.toml \
 		build/us/matching_overlay4_kmc_composite.tsv=kmc+builtin
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_5_composite.z64 \
@@ -72,20 +75,23 @@ match-asm: audit
 	$(N64DK) match-batch --project . \
 		--rom build/us/main_unpacked.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
+		--symbols config/us/functions_resident.toml \
+		--symbols config/us/symbol_addrs.txt \
 		build/us/matching_ido_asm_units.tsv=ido5.3 \
 		config/us/matching_asm_units.tsv=as
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_1_composite.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
-		--symbols build/us/audit/overlay_1_functions/symbol_addrs.txt \
+		--symbols config/us/functions_resident.toml \
+		--symbols config/us/functions_overlay1.toml \
 		build/us/matching_overlay1_asm_composite.tsv=as
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_4_composite.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
-		--symbols build/us/audit/overlay_4_functions/symbol_addrs.txt \
+		--symbols config/us/functions_overlay4.toml \
 		build/us/matching_overlay4_asm_composite.tsv=as
 
-check: verify
+check: audit
 	$(PYTHON) -m unittest discover -s tests -v
 
 report:
