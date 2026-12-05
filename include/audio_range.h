@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-s16 audio_range_value_get(s16 group, s16 value);
+s16 audio_range_value_get(s16 position, s16 number);
 
 #endif

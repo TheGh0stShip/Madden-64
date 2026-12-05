@@ -59,8 +59,8 @@ typedef struct {
     u16 unk0E;
     u8 pad10[0x2E];
     u8 name[13];
-    u8 unk4B;
-    u8 unk4C;
+    u8 position;
+    u8 jersey_number;
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
@@ -191,7 +191,7 @@ void func_800BB46C(void) {
         D_800895EC->team = 0xFF;
         D_800895EC->name[0] = 'A';
         D_800895EC->name[1] = 0;
-        D_800895EC->unk4C = 0;
+        D_800895EC->jersey_number = 0;
         D_800895EC->unk4E = 1;
         func_80016FC4(D_80084F40);
         config.unk04 = 2;
@@ -290,15 +290,15 @@ void func_800BB46C(void) {
                         break;
                     case 2:
                         func_800DF6EC();
-                        if (D_800895EC->unk4B == 0) {
-                            D_800895EC->unk4B = 23;
+                        if (D_800895EC->position == 0) {
+                            D_800895EC->position = 23;
                         }
-                        D_800895EC->unk4B--;
+                        D_800895EC->position--;
                         D_800895EC->unk0E = 0;
                         if (D_800895EC->team == 0xFF) {
-                            D_800895EC->unk4C = func_8003C60C(D_800895EC->unk4B, 0, 1);
+                            D_800895EC->jersey_number = func_8003C60C(D_800895EC->position, 0, 1);
                         } else {
-                            D_800895EC->unk4C = func_8003C1F8(D_80080C90.players, D_80080C90.name, D_800895EC->unk4B, 0);
+                            D_800895EC->jersey_number = func_8003C1F8(D_80080C90.players, D_80080C90.name, D_800895EC->position, 0);
                         }
                         D_80073D44[3](3, &D_800E76B8[3]);
                         func_8001EC20(model, 4);
@@ -306,9 +306,9 @@ void func_800BB46C(void) {
                     case 3:
                         func_800DF6EC();
                         if (D_800895EC->team != 0xFF) {
-                            D_800895EC->unk4C = func_8003C40C(D_80080C90.players, D_80080C90.name, D_800895EC->unk4B, D_800895EC->unk4C);
+                            D_800895EC->jersey_number = func_8003C40C(D_80080C90.players, D_80080C90.name, D_800895EC->position, D_800895EC->jersey_number);
                         } else {
-                            D_800895EC->unk4C = func_8003C60C(D_800895EC->unk4B, D_800895EC->unk4C, -1);
+                            D_800895EC->jersey_number = func_8003C60C(D_800895EC->position, D_800895EC->jersey_number, -1);
                         }
                         break;
                     case 4:
@@ -357,11 +357,11 @@ void func_800BB46C(void) {
                     case 2:
                         func_800DF6EC();
                         D_800895EC->unk0E = 0;
-                        D_800895EC->unk4B = (D_800895EC->unk4B + 1) % 23;
+                        D_800895EC->position = (D_800895EC->position + 1) % 23;
                         if (D_800895EC->team == 0xFF) {
-                            D_800895EC->unk4C = func_8003C60C(D_800895EC->unk4B, 0, 1);
+                            D_800895EC->jersey_number = func_8003C60C(D_800895EC->position, 0, 1);
                         } else {
-                            D_800895EC->unk4C = func_8003C1F8(D_80080C90.players, D_80080C90.name, D_800895EC->unk4B, 0);
+                            D_800895EC->jersey_number = func_8003C1F8(D_80080C90.players, D_80080C90.name, D_800895EC->position, 0);
                         }
                         D_80073D44[3](3, &D_800E76B8[3]);
                         func_8001EC20(model, 4);
@@ -369,9 +369,9 @@ void func_800BB46C(void) {
                     case 3:
                         func_800DF6EC();
                         if (D_800895EC->team != 0xFF) {
-                            D_800895EC->unk4C = func_8003C1F8(D_80080C90.players, D_80080C90.name, D_800895EC->unk4B, D_800895EC->unk4C);
+                            D_800895EC->jersey_number = func_8003C1F8(D_80080C90.players, D_80080C90.name, D_800895EC->position, D_800895EC->jersey_number);
                         } else {
-                            D_800895EC->unk4C = func_8003C60C(D_800895EC->unk4B, D_800895EC->unk4C, 1);
+                            D_800895EC->jersey_number = func_8003C60C(D_800895EC->position, D_800895EC->jersey_number, 1);
                         }
                         break;
                     case 4:
