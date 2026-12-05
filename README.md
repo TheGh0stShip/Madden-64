@@ -52,6 +52,9 @@ BattleTanx project are the current development dependencies. Their locations
 can be overridden through `N64DK_ROOT` and `N64DK_PYTHON`; toolchain paths are
 configured in `n64dk.toml`.
 
+The IDO exception-handler assembly also uses the pinned ultralib headers under
+`.toolchain/ultralib/include`. [Pinned ultralib source](https://github.com/decompals/ultralib/tree/e24c836796df4bf520ff8b11a5c9d2cea3a66cbd/include)
+
 ```sh
 make verify
 make survey
@@ -78,6 +81,9 @@ parsing and semantic asset reconstruction remain separate work.
 `make match-c` is the decompilation gate and verifies only compiled `.c`
 sources. `make match-asm` separately verifies assembly reference units.
 `make match` runs both without combining their progress totals.
+
+`make verify` checks the supplied retail ROM. The matching targets build and
+compare individual units against that ROM and its unpacked images.
 
 ## Architecture
 
@@ -106,11 +112,11 @@ project percentage. Current audited measures are:
 
 | Measure | Verified or identified | Scope | Progress |
 |---|---:|---:|---:|
-| Matching decompiled C code | 786,364 bytes | 1,082,496 bytes | 72.64% |
+| Matching decompiled C code | 786,928 bytes | 1,082,496 bytes | 72.70% |
 | Assembly-assisted C reference coverage | 23,216 bytes | 1,082,496 bytes | 2.14% |
 | Matching assembly reference coverage | 244,332 bytes | 1,082,496 bytes | 22.57% |
 | Evidence-typed initialized data | 155,472 bytes | 155,472 bytes | 100% |
-| C-decompiled catalogued function candidates | 2,923 | 3,385 | 86.35% |
+| C-decompiled catalogued function candidates | 2,924 | 3,385 | 86.38% |
 | Physical ROM mapping | 12,582,912 bytes | 12,582,912 bytes | 100% |
 | Archive record inventory | 1,353 records | 1,353 records | 100% |
 | Physical content classification | 1,353 records | 1,353 records | 100% |

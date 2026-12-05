@@ -45,7 +45,7 @@ heuristic boundary catalogues and are not equivalent measures.
 |---|---:|---:|---:|---:|
 | boot_loader | 5 | 0 | 632 | 0 |
 | overlay_1 | 732 | 523 | 213,984 | 157,132 |
-| overlay_2 | 567 | 544 | 199,132 | 160,784 |
+| overlay_2 | 567 | 545 | 199,132 | 161,348 |
 | overlay_4 | 340 | 261 | 123,716 | 79,096 |
 | overlay_5 | 380 | 356 | 123,640 | 91,104 |
 | resident | 1,361 | 1,239 | 378,060 | 298,172 |
@@ -60,7 +60,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | 000-0128 | 652 | 51 | 61,864 | 5,040 |
 | 000-0256 | 740 | 59 | 137,980 | 11,148 |
 | 000-0512 | 658 | 89 | 240,496 | 34,352 |
-| 000-1024 | 320 | 89 | 225,376 | 65,084 |
+| 000-1024 | 320 | 88 | 225,376 | 64,520 |
 | 1025+ | 181 | 68 | 345,340 | 134,184 |
 
 - Exact duplicate body families: 28
@@ -81,9 +81,9 @@ register dependency, and no contradictory boundary finding.
 | Module | Sweep candidates | Published candidates | Gap ranges | Gap bytes | Contradictory findings |
 |---|---:|---:|---:|---:|---:|
 | resident | 1,361 | 1,361 | 2 | 14,536 | 12 |
-| overlay_1 | 1,071 | 732 | 231 | 43,696 | 987 |
+| overlay_1 | 1,203 | 732 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
-| overlay_4 | 420 | 340 | 87 | 17,500 | 348 |
+| overlay_4 | 466 | 340 | 33 | 5,208 | 489 |
 | overlay_5 | 408 | 380 | 1 | 16 | 75 |
 
 These findings are an audit queue, not additional progress. They include
