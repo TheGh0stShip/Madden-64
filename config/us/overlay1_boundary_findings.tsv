@@ -10,6 +10,17 @@ address	kind	function	detail
 0x8009360C	merged_false_fragment	0x80092E60	assembly reference block inside the complete function
 0x8009386C	merged_false_fragment	0x80092E60	assembly reference block inside the complete function
 0x80093A20	merged_false_fragment	0x80092E60	assembly reference block inside the complete function
+0x80094340	confirmed_start	0x80094340	complete 0x9D8-byte C function at linked 0x8008FC1C
+0x800944BC	merged_false_fragment	0x80094340	assembly reference block inside the complete function
+0x800944D0	merged_false_fragment	0x80094340	assembly reference block inside the complete function
+0x800944E8	merged_false_fragment	0x80094340	assembly reference block inside the complete function
+0x80094500	merged_false_fragment	0x80094340	assembly reference block inside the complete function
+0x80094518	merged_false_fragment	0x80094340	assembly reference block inside the complete function
+0x80094530	merged_false_fragment	0x80094340	assembly reference block inside the complete function
+0x80094560	merged_false_fragment	0x80094340	assembly reference block inside the complete function
+0x80094580	merged_false_fragment	0x80094340	assembly reference block inside the complete function
+0x800945D4	merged_false_fragment	0x80094340	assembly reference block inside the complete function
+0x80094C08	merged_false_fragment	0x80094340	assembly reference block inside the complete function
 0x800967DC	confirmed_start	0x800967DC	complete 0x5AC-byte C function at linked 0x800920B8
 0x80096878	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
 0x80096964	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
@@ -141,15 +152,6 @@ address	kind	function	detail
 0x80094288	late_start	0x80094288	reads v1 set by the preceding bytes
 0x800942C4	in_text_data		0x64 bytes of non-code inside text
 0x80094328	late_start	0x80094328	reads v0 set by the preceding bytes; not referenced
-0x80094428	branch_outside	0x80094340	branch to 0x80094AE8 outside any entry
-0x8009446C	branch_outside	0x80094340	branch to 0x80094554 outside any entry
-0x8009449C	branch_to_entry	0x80094340	branch into the start of 0x80094530
-0x800944B8	stray_words		0x4 non-code bytes before 0x800944BC
-0x800944BC	falls_through	0x800944BC	preceding code continues into this entry
-0x80094530	interior_alias	0x80094530	label reached only by branches from 0x8009449C
-0x80094554	stray_words		0xC non-code bytes before 0x80094560
-0x80094574	stray_words		0xC non-code bytes before 0x80094580
-0x80094AE8	in_text_data		0x120 bytes of non-code inside text
 0x80094D18	in_text_data		0x2A8 bytes of non-code inside text
 0x80094FC0	late_start	0x80094FC0	reads v0,v1 set by the preceding bytes
 0x80095024	late_start	0x80095024	reads v0,v1 set by the preceding bytes; not referenced

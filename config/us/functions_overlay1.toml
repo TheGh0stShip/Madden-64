@@ -25,17 +25,7 @@ functions = [
     { name = "func_80094048", vram = 0x80094048, size = 0xa0 }, # asm
     { name = "func_800940E8", vram = 0x800940e8, size = 0x1dc }, # c boundary-corrected
     { name = "func_800942C4", vram = 0x800942c4, size = 0x7c }, # c boundary-corrected
-    { name = "func_80094340", vram = 0x80094340, size = 0x178 }, # asm
-    { name = "func_800944BC", vram = 0x800944bc, size = 0x14 }, # asm
-    { name = "func_800944D0", vram = 0x800944d0, size = 0x18 }, # asm
-    { name = "func_800944E8", vram = 0x800944e8, size = 0x18 }, # asm
-    { name = "func_80094500", vram = 0x80094500, size = 0x18 }, # asm
-    { name = "func_80094518", vram = 0x80094518, size = 0x18 }, # asm
-    { name = "func_80094530", vram = 0x80094530, size = 0x24 }, # asm
-    { name = "func_80094560", vram = 0x80094560, size = 0x14 }, # asm
-    { name = "func_80094580", vram = 0x80094580, size = 0x54 }, # asm
-    { name = "func_800945D4", vram = 0x800945d4, size = 0x514 }, # asm
-    { name = "func_80094C08", vram = 0x80094c08, size = 0x110 }, # asm
+    { name = "func_80094340", vram = 0x80094340, size = 0x9d8 }, # c (linked 0x8008FC1C)
     { name = "func_80094D18", vram = 0x80094d18, size = 0x520 }, # uncatalogued-head
     { name = "func_80095238", vram = 0x80095238, size = 0xec }, # c
     { name = "func_80095324", vram = 0x80095324, size = 0x9c }, # c
