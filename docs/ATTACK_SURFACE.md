@@ -44,7 +44,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | Module | Functions | Matched | Candidate bytes | Matched bytes |
 |---|---:|---:|---:|---:|
 | boot_loader | 5 | 0 | 632 | 0 |
-| overlay_1 | 719 | 532 | 217,148 | 165,256 |
+| overlay_1 | 713 | 533 | 217,444 | 166,708 |
 | overlay_2 | 567 | 548 | 199,184 | 164,492 |
 | overlay_4 | 336 | 262 | 124,000 | 80,068 |
 | overlay_5 | 380 | 356 | 123,640 | 91,104 |
@@ -56,20 +56,20 @@ heuristic boundary catalogues and are not equivalent measures.
 |---|---:|---:|---:|---:|
 | 000-0016 | 241 | 34 | 2,816 | 460 |
 | 000-0032 | 174 | 32 | 4,604 | 824 |
-| 000-0064 | 411 | 31 | 20,416 | 1,468 |
-| 000-0128 | 646 | 45 | 61,304 | 4,480 |
-| 000-0256 | 734 | 53 | 136,956 | 10,124 |
-| 000-0512 | 657 | 87 | 240,204 | 33,588 |
+| 000-0064 | 410 | 30 | 20,376 | 1,428 |
+| 000-0128 | 643 | 42 | 60,980 | 4,156 |
+| 000-0256 | 732 | 51 | 136,568 | 9,736 |
+| 000-0512 | 656 | 86 | 239,800 | 33,184 |
 | 000-1024 | 322 | 82 | 227,248 | 59,704 |
-| 1025+ | 183 | 67 | 349,116 | 132,924 |
+| 1025+ | 184 | 67 | 350,568 | 132,924 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 160
 - Matched-to-unmatched transferable families retained: 0
 - Conservative unmatched queue entries retained: 0
 - Program-region code bytes: 1,082,496
-- Bytes assigned to provisional candidate bodies: 1,042,664
-- Code bytes outside provisional candidate bodies: 39,832
+- Bytes assigned to provisional candidate bodies: 1,042,960
+- Code bytes outside provisional candidate bodies: 39,536
 
 Exact duplicate families with both matched and unmatched members are
 the first source-reuse targets. The conservative queue additionally
@@ -81,7 +81,7 @@ register dependency, and no contradictory boundary finding.
 | Module | Sweep candidates | Published candidates | Gap ranges | Gap bytes | Contradictory findings |
 |---|---:|---:|---:|---:|---:|
 | resident | 1,361 | 1,361 | 2 | 14,536 | 12 |
-| overlay_1 | 1,203 | 719 | 87 | 14,340 | 1,175 |
+| overlay_1 | 1,203 | 713 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
 | overlay_4 | 466 | 336 | 33 | 5,208 | 489 |
 | overlay_5 | 408 | 380 | 1 | 16 | 75 |

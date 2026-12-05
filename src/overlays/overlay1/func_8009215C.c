@@ -85,7 +85,7 @@ void func_80041718(s32 arg0);
 void func_80092978(s16 team, s32 mask);
 void indexed_runtime_slot_release(u16 team);
 s16 func_800DD28C(s32 arg0);
-void func_800920B8(s16 team, s32 arg1);
+void func_800920B8(s16 team, u16 arg1);
 s32 func_80031A1C(u16 arg0);
 s16 weighted_group_object_count(void);
 void func_80091E2C(s16 team);

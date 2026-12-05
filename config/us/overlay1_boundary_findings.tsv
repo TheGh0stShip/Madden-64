@@ -1,4 +1,12 @@
 address	kind	function	detail
+0x800967DC	confirmed_start	0x800967DC	complete 0x5AC-byte C function at linked 0x800920B8
+0x80096878	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
+0x80096964	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
+0x800969D8	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
+0x80096A00	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
+0x80096AF8	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
+0x80096B5C	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
+0x80096BF4	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
 0x8009DC40	confirmed_start	0x8009DC40	complete 0x2F8-byte C function at linked 0x8009951C
 0x800A13F8	confirmed_start	0x800A13F8	complete 0x2D8-byte C function at linked 0x8009CCD4
 0x800ACC04	confirmed_start	0x800ACC04	complete 0x7E0-byte C function at linked 0x800A84E0
@@ -116,17 +124,6 @@ address	kind	function	detail
 0x80095684	branch_to_entry	0x8009562C	branch into the start of 0x800956B0
 0x800956B0	interior_alias	0x800956B0	label reached only by branches from 0x80095684
 0x80096550	in_text_data		0x208 bytes of non-code inside text
-0x800967DC	in_text_data		0x9C bytes of non-code inside text
-0x80096878	late_start	0x80096878	reads v1 set by the preceding bytes
-0x800968BC	cross_branch	0x80096878	branch to 0x800969F4 inside 0x800969D8
-0x800968D0	cross_branch	0x80096878	branch to 0x800969F4 inside 0x800969D8
-0x800968FC	cross_branch	0x80096878	branch to 0x80096968 inside 0x80096964
-0x80096964	start_in_delay_slot	0x80096964	entry begins in the delay slot of a jump
-0x800969D8	late_start	0x800969D8	reads v1 set by the preceding bytes
-0x80096A00	start_in_delay_slot	0x80096A00	entry begins in the delay slot of a jump
-0x80096A70	in_text_data		0x88 bytes of non-code inside text
-0x80096A70	rejected_start		sweep seed: falls into the next function
-0x80096B58	stray_words		0x4 non-code bytes before 0x80096B5C
 0x8009709C	in_text_data		0x3C bytes of non-code inside text
 0x800970D8	falls_through	0x800970D8	preceding code continues into this entry
 0x800970E8	stray_words		0x8 non-code bytes before 0x800970F0

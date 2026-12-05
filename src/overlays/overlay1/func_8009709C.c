@@ -17,7 +17,7 @@ extern s32 D_80064A9C[];
 extern u16 D_8006B7AA[2];
 extern s16 D_80088AE4;
 extern s32 *D_800895DC;
-void func_800920B8(s16 a, s32 b);
+void func_800920B8(s16 a, u16 b);
 void func_80092664(s16 a);
 void func_800BEE28(void);
 void func_80092830(s16 a);
