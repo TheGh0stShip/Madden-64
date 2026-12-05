@@ -58,7 +58,7 @@ class DecompReportTests(unittest.TestCase):
         self.assertEqual(totals["matched_code"], "883272")
         self.assertEqual(totals["total_data"], "155472")
         self.assertEqual(totals["matched_data"], "155472")
-        self.assertEqual(totals["total_functions"], 3241)
+        self.assertEqual(totals["total_functions"], 3239)
         self.assertEqual(totals["matched_functions"], 3020)
         categories = {item["id"]: item["measures"] for item in report["categories"]}
         self.assertEqual(set(categories), {
@@ -67,7 +67,7 @@ class DecompReportTests(unittest.TestCase):
         })
         self.assertEqual(categories["code"]["total_code"], "1082496")
         self.assertEqual(categories["code"]["matched_code"], "883272")
-        self.assertEqual(categories["code"]["total_functions"], 3241)
+        self.assertEqual(categories["code"]["total_functions"], 3239)
         self.assertEqual(categories["code"]["matched_functions"], 3020)
         self.assertEqual(categories["assembly_reference"]["matched_code"], "71344")
         self.assertEqual(categories["assembly_assisted_reference"]["matched_code"], "6808")
@@ -78,8 +78,8 @@ class DecompReportTests(unittest.TestCase):
         self.assertLessEqual(sum(int(unit["measures"]["total_code"])
                                  for unit in report["units"]), 1082496)
         self.assertEqual(sum(unit["measures"]["total_functions"]
-                                 for unit in report["units"]), 3241)
-        self.assertEqual(len(report["units"]), 3241)
+                                 for unit in report["units"]), 3239)
+        self.assertEqual(len(report["units"]), 3239)
         self.assertEqual(sum(unit["metadata"]["complete"]
                              for unit in report["units"]), 3020)
         partial_units = {
@@ -126,7 +126,7 @@ class DecompReportTests(unittest.TestCase):
             "unit": "bytes",
         })
         self.assertEqual(tracks["matching-functions"]["measurement"], {
-            "kind": "ratio", "completed": 3020, "total": 3241,
+            "kind": "ratio", "completed": 3020, "total": 3239,
             "unit": "functions",
         })
         self.assertEqual(tracks["assembly-reference"]["measurement"], {

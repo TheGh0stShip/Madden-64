@@ -78,9 +78,7 @@ functions = [
     { name = "func_80099DCC", vram = 0x80099dcc, size = 0x8 }, # stub
     { name = "func_80099DD4", vram = 0x80099dd4, size = 0x1c4 }, # asm
     { name = "func_80099F98", vram = 0x80099f98, size = 0x40 }, # c
-    { name = "func_8009A440", vram = 0x8009a440, size = 0x88 }, # asm
-    { name = "func_8009A4C8", vram = 0x8009a4c8, size = 0x44 }, # asm
-    { name = "func_8009A50C", vram = 0x8009a50c, size = 0x1b0 }, # asm
+    { name = "func_80099FD8", vram = 0x80099fd8, size = 0x6e4 }, # asm boundary-corrected (linked 0x800958B4)
     { name = "func_8009A6BC", vram = 0x8009a6bc, size = 0xa4 }, # c
     { name = "func_8009A760", vram = 0x8009a760, size = 0x71c }, # c (linked 0x8009603C)
     { name = "func_8009AE7C", vram = 0x8009ae7c, size = 0x74 }, # c

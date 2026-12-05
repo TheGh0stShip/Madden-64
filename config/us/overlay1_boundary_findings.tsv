@@ -250,11 +250,11 @@ address	kind	function	detail
 0x800998F8	late_start	0x800998F8	reads v0 set by the preceding bytes
 0x80099BCC	shared_epilogue	0x80099ABC	branch to epilogue at 0x80099BE4 in 0x80099BD4
 0x80099BD4	late_start	0x80099BD4	reads v1 set by the preceding bytes
-0x80099FD8	in_text_data		0x468 bytes of non-code inside text
-0x80099FD8	rejected_start		sweep seed: falls into the next function
-0x8009A4C8	late_start	0x8009A4C8	reads v1 set by the preceding bytes; not referenced
-0x8009A500	cross_branch	0x8009A4C8	branch to 0x8009A57C inside 0x8009A50C
-0x8009A50C	late_start	0x8009A50C	reads v0 set by the preceding bytes
+0x80099FD8	confirmed_start	0x80099FD8	complete 0x6E4-byte framed callback at linked 0x800958B4; passed in a1 to 0x80008F30
+0x8009A440	merged_false_fragment	0x80099FD8	assembly reference block inside the callback
+0x8009A4C8	merged_false_fragment	0x80099FD8	assembly reference block inside the callback
+0x8009A500	cross_branch	0x80099FD8	internal branch to 0x8009A57C crosses assembly reference blocks
+0x8009A50C	merged_false_fragment	0x80099FD8	assembly reference block inside the callback
 0x8009B21C	in_text_data		0x64 bytes of non-code inside text
 0x8009B2C4	late_start	0x8009B2C4	reads v0 set by the preceding bytes; not referenced
 0x8009B308	cross_branch	0x8009B2C4	branch to 0x8009B284 inside 0x8009B280
