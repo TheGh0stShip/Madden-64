@@ -1,5 +1,6 @@
 /* resident data 0x800649FC..0x80075D00: generated from results/data-ledger.tsv by tools/gen.py */
 #include "types.h"
+#include "overlay4_motion_records.h"
 
 /* Vtx_t: N64 GBI vertex (position, flag, texture coordinates, RGBA or normal+alpha). */
 typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx_t;
@@ -3861,9 +3862,11 @@ s32 D_80074890[3] = { 0, 10, 262144 }; /* inferred aggregate type; byte-exact ty
 s32 D_8007489C[3] = { 4, 10, 262144 }; /* inferred aggregate type; byte-exact typed C */
 s32 D_800748A8[3] = { 0, -327643, 524288 };
 s32 D_800748B4[3] = { 0, 327717, 524288 };
-void *D_800748C0[1] = { &D_8007483C };
-void *D_800748C4[1] = { &D_80074848 };
-void *D_800748C8[7] = { &D_80074854, &D_80074860, &D_8007486C, &D_80074878, &D_80074884, &D_80074890, &D_8007489C };
+void *D_800748C0[3][3] = {
+    { &D_8007483C, &D_80074848, &D_80074854 },
+    { &D_80074860, &D_8007486C, &D_80074878 },
+    { &D_80074884, &D_80074890, &D_8007489C },
+};
 s32 D_800748E4 = 0;
 s32 D_800748E8 = 0;
 s32 D_800748EC[2] = { 655670, 655590 };

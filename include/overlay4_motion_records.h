@@ -1,0 +1,6 @@
+#ifndef OVERLAY4_MOTION_RECORDS_H
+#define OVERLAY4_MOTION_RECORDS_H
+
+extern void *D_800748C0[3][3];
+
+#endif

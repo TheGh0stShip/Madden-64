@@ -46,7 +46,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | boot_loader | 5 | 2 | 632 | 460 |
 | overlay_1 | 592 | 565 | 225,504 | 207,448 |
 | overlay_2 | 567 | 566 | 199,192 | 195,488 |
-| overlay_4 | 330 | 269 | 124,800 | 86,852 |
+| overlay_4 | 330 | 270 | 124,800 | 88,308 |
 | overlay_5 | 380 | 375 | 123,688 | 114,052 |
 | resident | 1,360 | 1,272 | 378,060 | 317,792 |
 
@@ -61,7 +61,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | 000-0256 | 714 | 23 | 133,196 | 4,312 |
 | 000-0512 | 631 | 41 | 230,512 | 15,404 |
 | 000-1024 | 325 | 43 | 229,380 | 30,652 |
-| 1025+ | 192 | 37 | 374,292 | 77,204 |
+| 1025+ | 192 | 36 | 374,292 | 75,748 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 157
