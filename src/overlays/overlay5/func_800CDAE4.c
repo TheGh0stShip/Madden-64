@@ -14,7 +14,7 @@ typedef struct ObjectCDAE4 {
 extern s16 D_8007A30C;
 extern s8 D_8008B358;
 extern void *D_800E6B78[];
-extern void *D_80087810;
+extern void *D_80087780[];
 extern ObjectCDAE4 *D_8007A2D8;
 extern s8 D_8007A384;
 extern u8 D_800E7508;
@@ -48,7 +48,7 @@ void func_800CDAE4(s16 direction) {
         }
     }
     value = func_80022234((u16)D_8008B358, (u16)D_8007A30C);
-    D_80087810 = D_800E6B78[value];
+    D_80087780[0x24] = D_800E6B78[value];
     func_800221E8((u16)D_8008B358, (u16)D_8007A30C, &pair);
     object = D_8007A2D8;
     base = D_8007A384 + 0x14;

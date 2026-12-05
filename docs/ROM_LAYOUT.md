@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 1,323 source units and match 482,623 bytes of the
+The ranges below link from 1,324 source units and match 482,983 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -195,7 +195,7 @@ linking, for the byte comparison.
 | Overlay 5 | `0x800C8598–0x800C8DAB` | 19 | 2,068 |
 | Overlay 5 | `0x800C8E1C–0x800CA507` | 18 | 5,868 |
 | Overlay 5 | `0x800CA5CC–0x800CDAE3` | 33 | 13,592 |
-| Overlay 5 | `0x800CDC4C–0x800CDDD7` | 1 | 396 |
+| Overlay 5 | `0x800CDAE4–0x800CDDD7` | 2 | 756 |
 | Overlay 5 | `0x800CDFF0–0x800D0CEB` | 21 | 11,516 |
 | Overlay 5 | `0x800D2068–0x800D209B` | 1 | 52 |
 | Overlay 5 | `0x800D20A0–0x800D6BA3` | 65 | 19,204 |
