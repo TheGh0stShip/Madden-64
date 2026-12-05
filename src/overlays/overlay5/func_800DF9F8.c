@@ -28,9 +28,9 @@ typedef struct OwnerDF9F8 {
     StateDF9F8* state;
 } OwnerDF9F8;
 
-extern u8 D_800E0024[];
+extern void func_800E0024(void *object);
 extern void func_8001F070(void* data, s32 index, u32* result);
-extern void* func_8002FEA4(void*, s32, s32);
+extern void* func_8002FEA4(void (*)(void *), s32, s32);
 
 void func_800DF9F8(OwnerDF9F8* owner, s16 base) {
     StateDF9F8* state;
@@ -55,7 +55,7 @@ void func_800DF9F8(OwnerDF9F8* owner, s16 base) {
         } while (i < state->count);
     }
     if (found == 1 && state->object == 0) {
-        state->object = func_8002FEA4(D_800E0024, 2, 0);
+        state->object = func_8002FEA4(func_800E0024, 2, 0);
         *(StateDF9F8**)((u8*)state->object + 8) = state;
         state->flags |= 1;
     }

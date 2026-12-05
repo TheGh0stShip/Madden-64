@@ -46,14 +46,14 @@ typedef struct OwnerDF868 {
 } OwnerDF868;
 
 extern void *D_80087A64;
-extern u8 D_800E0024;
+extern void func_800E0024(void *object);
 
 extern void *func_80032E00(s32 pool, s32 size);
 extern ItemDF868 *func_8000D740(void *owner, s32 count, RequestDF868 *request);
 extern void func_8000DC08(ItemDF868 *item);
 extern void func_8000DC18(ItemDF868 *item);
 extern void func_8001F070(void *object, s32 index, ResultDF868 *result);
-extern void *func_8002FEA4(void *type, s32 count, s32 zero);
+extern void *func_8002FEA4(void (*callback)(void *), s32 count, s32 zero);
 
 void func_800DF868(OwnerDF868 *owner, u8 count, s16 type) {
     StateDF868 *state;
@@ -86,7 +86,7 @@ void func_800DF868(OwnerDF868 *owner, u8 count, s16 type) {
         }
     }
     if (failed == 1) {
-        state->field78 = func_8002FEA4(&D_800E0024, 2, 0);
+        state->field78 = func_8002FEA4(func_800E0024, 2, 0);
         *(StateDF868 **)((u8 *)state->field78 + 8) = state;
         state->flags72 |= 1;
     }
