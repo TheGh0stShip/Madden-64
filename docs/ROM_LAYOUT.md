@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 1,300 source units and match 470,179 bytes of the
+The ranges below link from 1,323 source units and match 482,623 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -114,21 +114,27 @@ linking, for the byte comparison.
 | Overlay 1 | `0x8008B8E8–0x8008CEA3` | 2 | 5,564 |
 | Overlay 1 | `0x8008D1EC–0x8008F317` | 4 | 8,492 |
 | Overlay 1 | `0x8008F414–0x8008F5FF` | 3 | 492 |
+| Overlay 1 | `0x800920B8–0x80092FDB` | 5 | 3,876 |
 | Overlay 1 | `0x80093110–0x800933BB` | 4 | 684 |
 | Overlay 1 | `0x80094030–0x80094287` | 2 | 600 |
 | Overlay 1 | `0x80098178–0x800992AB` | 6 | 4,404 |
 | Overlay 1 | `0x80099BD4–0x8009A767` | 4 | 2,964 |
 | Overlay 1 | `0x8009B280–0x8009B78F` | 2 | 1,296 |
+| Overlay 1 | `0x8009B980–0x8009BBE3` | 3 | 612 |
 | Overlay 1 | `0x8009BCB0–0x8009C3BB` | 3 | 1,804 |
 | Overlay 1 | `0x8009C448–0x8009C9E7` | 3 | 1,440 |
+| Overlay 1 | `0x8009EC0C–0x8009F34F` | 6 | 1,860 |
 | Overlay 1 | `0x8009F4D4–0x8009FC43` | 2 | 1,904 |
+| Overlay 1 | `0x8009FC44–0x800A03E3` | 1 | 1,952 |
 | Overlay 1 | `0x800A03E4–0x800A10E3` | 6 | 3,328 |
+| Overlay 1 | `0x800A10E4–0x800A1843` | 7 | 1,888 |
 | Overlay 1 | `0x800A1A84–0x800A1CDB` | 2 | 600 |
 | Overlay 1 | `0x800A2EB4–0x800A365B` | 6 | 1,960 |
 | Overlay 1 | `0x800A6FCC–0x800A7513` | 3 | 1,352 |
 | Overlay 1 | `0x800A76E8–0x800A801F` | 2 | 2,360 |
 | Overlay 1 | `0x800A8CC0–0x800A8F87` | 2 | 712 |
 | Overlay 1 | `0x800A9330–0x800A9F97` | 4 | 3,176 |
+| Overlay 1 | `0x800AA370–0x800AAC3F` | 1 | 2,256 |
 | Overlay 1 | `0x800AFA30–0x800B086F` | 4 | 3,648 |
 | Overlay 1 | `0x800B1E14–0x800B1E97` | 2 | 132 |
 | Overlay 1 | `0x800B1F30–0x800B22A3` | 5 | 884 |
