@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 250 source units and match 97,791 bytes of the
+The ranges below link from 251 source units and match 98,275 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -137,13 +137,14 @@ linking, for the byte comparison.
 | Overlay 2 | `0x800B7280–0x800B827B` | 1 | 4,092 |
 | Overlay 4 | `0x800C6AD4–0x800C6FB3` | 1 | 1,248 |
 | Overlay 4 | `0x800CC5C4–0x800CCA7B` | 7 | 1,208 |
+| Overlay 4 | `0x800CFC44–0x800CFE27` | 1 | 484 |
 | Overlay 4 | `0x800DC604–0x800DC653` | 1 | 80 |
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
 | Overlay 5 | `0x800DAF30–0x800DE8FB` | 51 | 14,796 |
 
 `config/us/matching_compiler_sections.tsv` gives compiler-emitted data its own
-placement and digest. Thirty Overlay 2 sections provide 2,089 bytes of
+placement and digest. Thirty-one Overlay 2 sections provide 2,109 bytes of
 literals and switch tables. Each section and its referring C routine were
 linked from the same source and independently compared with the retail image.
 

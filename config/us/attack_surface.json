@@ -195,8 +195,8 @@
       "overlay_4": {
         "functions": 332,
         "bytes": 124800,
-        "matched_functions": 267,
-        "matched_bytes": 84008
+        "matched_functions": 268,
+        "matched_bytes": 84492
       },
       "overlay_5": {
         "functions": 380,
@@ -334,8 +334,8 @@
       "000-0512": {
         "functions": 632,
         "bytes": 230860,
-        "matched_functions": 587,
-        "matched_bytes": 213832
+        "matched_functions": 588,
+        "matched_bytes": 214316
       },
       "000-1024": {
         "functions": 326,
