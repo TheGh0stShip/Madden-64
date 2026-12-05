@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 874 source units and match 319,935 bytes of the
+The ranges below link from 878 source units and match 320,195 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -118,7 +118,7 @@ linking, for the byte comparison.
 | Overlay 2 | `0x8008BB04–0x8008BB07` | 1 | 4 |
 | Overlay 2 | `0x8008BB5C–0x8008BB8B` | 1 | 48 |
 | Overlay 2 | `0x8008BB90–0x8008BBAF` | 1 | 32 |
-| Overlay 2 | `0x8008BDF4–0x8008BE03` | 1 | 16 |
+| Overlay 2 | `0x8008BCF0–0x8008BE03` | 5 | 276 |
 | Overlay 2 | `0x8008BE68–0x8008BEA7` | 1 | 64 |
 | Overlay 2 | `0x8008BF0C–0x8008BF1B` | 1 | 16 |
 | Overlay 2 | `0x8008C07C–0x8008C09F` | 1 | 36 |
@@ -152,6 +152,9 @@ linking, for the byte comparison.
 | Overlay 5 | `0x800E2B44–0x800E3713` | 1 | 3,024 |
 | Overlay 5 | `0x800E44B4–0x800E7C15` | 1 | 14,178 |
 
+The Overlay 2 data range starting at `0x8008BCF0` includes four bytes of
+padding emitted after the switch table in `func_800AA6EC`. The linked range
+and the four corresponding text owners match both Overlay 2 images.
 The Overlay 2 range through `0x80099DF7` links using declared symbols and
 seven independently compiled initialized slices totaling 340 bytes.
 The settings routine at `0x8009652C` reads offset `0xF` through the same
