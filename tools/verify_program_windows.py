@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from n64dk.elf import R_MIPS_32
 from n64dk.match.compare import ALIASES, COMPARED
 from n64dk.match.manifest import DIGEST
-from n64dk.match.source_image import _prepare, gaps, link_image
+from n64dk.match.source_image import _prepare, gaps, link_windows
 from n64dk.match.toolchain import load_config
 
 from link_programs import BASES, CONFIG, ROOT, handwritten_ranges, image_symbols, source_spans
@@ -20,7 +20,7 @@ from verify_data import read_manifest
 
 RESIDENT_RAW = ROOT / "build/us/extracted_records/archive_00/record_0000.resident.bin"
 AUDIT = ROOT / "build/us/audit"
-IMAGES = ("resident", "overlay1", "overlay4", "overlay5")
+IMAGES = ("resident", "overlay1", "overlay2", "overlay4", "overlay5")
 
 
 def read_windows(path, base):
@@ -31,7 +31,7 @@ def read_windows(path, base):
             continue
         start, end, count, digest = line.split("\t")
         start, end, count = int(start, 0), int(end, 0), int(count)
-        if not previous_end <= start < end or start % 4 or end % 4 or count <= 0 or not DIGEST.match(digest):
+        if not previous_end <= start < end or count <= 0 or not DIGEST.match(digest):
             raise ValueError(f"{path}: invalid or overlapping window at 0x{start:08X}")
         windows.append((start, end, count, digest))
         previous_end = end
@@ -40,7 +40,7 @@ def read_windows(path, base):
     return windows
 
 
-def reproduce_companions(span, compiled, data_owner, data_section, relocations, symbols):
+def reproduce_companions(span, compiled, data_owner, data_section, relocations, symbols, owned_windows=()):
     elf, bases, primary = compiled
     unit = span.unit
     witnesses = []
@@ -50,6 +50,8 @@ def reproduce_companions(span, compiled, data_owner, data_section, relocations, 
         address = bases.get(section.name)
         if address is None:
             raise ValueError(f"{unit.name}: unplaced initialized {section.name}")
+        if any(start <= address < end for start, end in owned_windows):
+            continue
         native = elf.relocate(section.name, bases, {**symbols, **unit.spec.symbols})
         size = unit.section_sizes.get(section.name, unit.section_sizes.get(ALIASES.get(section.name), len(native)))
         offset = address - data_owner.unit.vram
@@ -97,42 +99,48 @@ def main():
 
     window_manifest = args.manifest or CONFIG / f"linked_{image}_windows.tsv"
     windows = read_windows(window_manifest, BASES[image])
-    data_rows = read_manifest(CONFIG / "matching_data_units.tsv")
+    data_rows = read_manifest(CONFIG / "matching_data_units.tsv") + read_manifest(CONFIG / "matching_in_text_data_units.tsv")
     handwritten = handwritten_ranges()
     resident, _ = source_spans("resident", BASES["resident"], handwritten, data_rows)
     spans = resident if image == "resident" else source_spans(image, BASES[image], handwritten, data_rows)[0]
-    code = [span for span in spans if span.section == ".text" and span.unit.source.suffix == ".c"]
+    eligible = [span for span in spans if span.unit.source.suffix == ".c"]
     data_owner = next(span for span in resident if span.unit.name == "src/data/resident/low_rodata.c")
     cfg = load_config(ROOT)
     symbols = image_symbols(image, [])
     images = tuple((path.read_bytes(), delta) for path, delta in paths)
+    placements = tuple((start, end) for start, end, _, _ in windows)
+    selected = []
+    for start, end, count, _ in windows:
+        row = [span for span in eligible if start <= span.unit.vram and span.unit.vram + span.unit.size <= end]
+        if len(row) != count or gaps(start, end - start, row):
+            raise ValueError(f"{image} manifest no longer owns 0x{start:08X}..0x{end:08X}")
+        selected.extend(row)
 
-    with TemporaryDirectory(prefix="madden64-resident-windows-") as directory:
+    with TemporaryDirectory(prefix="madden64-program-windows-") as directory:
         work = Path(directory)
         owner_elf, _, owner_section_name = _prepare(data_owner, cfg, work / "resident")
         owner_section = owner_elf.section(owner_section_name)
         relocations = [(offset, kind, owner_elf.symbols[index], addend)
                        for offset, kind, index, addend in owner_elf.relocations(owner_section)]
-        for start, end, count, digest in windows:
-            selected = [span for span in code if start <= span.unit.vram < end]
-            if len(selected) != count or gaps(start, end - start, selected):
-                raise ValueError(f"{image} manifest no longer owns 0x{start:08X}..0x{end:08X}")
-            witnesses = []
-            for span in selected:
-                if not any(name in (*COMPARED, ".rdata") for name in span.unit.spec.section_bases):
-                    continue
+        witnesses = []
+        for span in selected:
+            if span.section == ".text" and any(name in (*COMPARED, ".rdata") for name in span.unit.spec.section_bases):
                 compiled = _prepare(span, cfg, work / f"{span.unit.vram:08X}")
-                witnesses.extend(reproduce_companions(span, compiled, data_owner, owner_section, relocations, symbols))
-            linked = link_image(start, end - start, selected, cfg, symbols, tuple(witnesses))
-            if sha256(linked).hexdigest() != digest:
+                witnesses.extend(reproduce_companions(
+                    span, compiled, data_owner, owner_section, relocations, symbols, placements,
+                ))
+        linked = link_windows(tuple((start, end - start) for start, end in placements),
+                              selected, cfg, symbols, tuple(witnesses))
+        for start, _, _, digest in windows:
+            if sha256(linked[start]).hexdigest() != digest:
                 raise ValueError(f"{image} window digest differs at 0x{start:08X}")
-            for address, payload in [(start, linked), *witnesses]:
-                for index, (reference, delta) in enumerate(images):
-                    offset = address - delta
-                    if index == 0 and image != "resident" and address < raw_delta:
-                        continue
-                    if offset < 0 or reference[offset:offset + len(payload)] != payload:
-                        raise ValueError(f"{image} window or companion differs at 0x{address:08X}")
+        for address, payload in [*linked.items(), *witnesses]:
+            for index, (reference, delta) in enumerate(images):
+                offset = address - delta
+                if index == 0 and image != "resident" and address < raw_delta:
+                    continue
+                if offset < 0 or reference[offset:offset + len(payload)] != payload:
+                    raise ValueError(f"{image} window or companion differs at 0x{address:08X}")
 
     count = sum(count for _, _, count, _ in windows)
     size = sum(end - start for start, end, _, _ in windows)

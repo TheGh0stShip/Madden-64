@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,253 source units and match 762,631 bytes of the
+The ranges below link from 2,280 source units and match 764,484 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -100,37 +100,17 @@ linking, for the byte comparison.
 
 Run `tools/verify_program_windows.py` in the Kit Python environment to
 rebuild the ranges in the linked-window ledgers and compare them with the
-raw and composite images. Use `--image overlay1`, `--image overlay4`, or
-`--image overlay5` for the corresponding ledger. The verifier compiles the
-resident data source independently for each compiler-generated companion table.
+raw and composite images. Use `--image overlay1`, `--image overlay2`,
+`--image overlay4`, or `--image overlay5` for the corresponding ledger. The verifier
+links disjoint ranges in the same image together, and compiles the resident
+data source independently for companion tables that lie outside those ranges.
 
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
 | Resident | [266 linked ranges](../config/us/linked_resident_windows.tsv) | 790 | 229,708 |
 | Overlay 1 | [112 linked ranges](../config/us/linked_overlay1_windows.tsv) | 344 | 149,652 |
-| Overlay 2 | `0x8008B8E8–0x8008B917` | 1 | 48 |
-| Overlay 2 | `0x8008B9FC–0x8008BA57` | 1 | 92 |
-| Overlay 2 | `0x8008BA78–0x8008BAAB` | 1 | 52 |
-| Overlay 2 | `0x8008BACC–0x8008BAEB` | 1 | 32 |
-| Overlay 2 | `0x8008BAEC–0x8008BAF7` | 1 | 12 |
-| Overlay 2 | `0x8008BAF8–0x8008BB03` | 1 | 12 |
-| Overlay 2 | `0x8008BB04–0x8008BB07` | 1 | 4 |
-| Overlay 2 | `0x8008BB5C–0x8008BB8B` | 1 | 48 |
-| Overlay 2 | `0x8008BB90–0x8008BBAF` | 1 | 32 |
-| Overlay 2 | `0x8008BCF0–0x8008BE03` | 5 | 276 |
-| Overlay 2 | `0x8008BE68–0x8008BEA7` | 1 | 64 |
-| Overlay 2 | `0x8008BF0C–0x8008BF1B` | 1 | 16 |
-| Overlay 2 | `0x8008C07C–0x8008C09F` | 1 | 36 |
-| Overlay 2 | `0x8008C10C–0x8008C10F` | 1 | 4 |
-| Overlay 2 | `0x8008C21C–0x8008C243` | 1 | 40 |
-| Overlay 2 | `0x8008C244–0x8008C277` | 1 | 52 |
-| Overlay 2 | `0x8008C314–0x8008C337` | 1 | 36 |
-| Overlay 2 | `0x8008C3A4–0x8008C3A5` | 1 | 2 |
-| Overlay 2 | `0x8008C3A8–0x8008CE93` | 2 | 2,796 |
-| Overlay 2 | `0x8008CE98–0x8008CEAD` | 1 | 22 |
-| Overlay 2 | `0x8008CEB0–0x80099DF7` | 132 | 53,064 |
-| Overlay 2 | `0x8009AC70–0x800BD8C7` | 434 | 142,424 |
+| Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 618 | 201,017 |
 | Overlay 4 | [59 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 131 | 41,480 |
 | Overlay 4 | `0x800C6AD4–0x800C6FB3` | 1 | 1,248 |
 | Overlay 4 | `0x800CC5C4–0x800CCA7B` | 7 | 1,208 |
