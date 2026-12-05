@@ -10,11 +10,11 @@
 0x4DD08	0x10	src/libultra/os_set_fpc_csr.s	-O2 -G0 -mips3 -mgp32 -mfp32	1b1c2a5e117a433a988d960120310c5634987537358a5b13b49fddcee5d2dac4
 0x4F5A8	0x10	src/libultra/os_set_compare.s	-O2 -G0 -mips3 -mgp32 -mfp32	424b05c5a5a48f29b4669731a97ea63a5ee362e2b47fa58afc9317487695229c
 0x4F198	0x10	src/libultra/os_get_count.s	-O2 -G0 -mips3 -mgp32 -mfp32	49439260d2ea325fd9d1049a302274c512c90775bbc3751b54513b65152f01ae
-0x47518	0x60	src/libultra/os_get_int_mask.s	-O2 -G0 -mips3 -mgp32 -mfp32	5fe6c90dfed9ccdd884b8a58cb6c13bc1de2707bce30d89f8f9d0ffcc779e4cd
+0x47518	0x60	src/libultra/os_get_int_mask.s	--symbol=D_80074DC0:0x80074DC0 -O2 -G0 -mips3 -mgp32 -mfp32	5fe6c90dfed9ccdd884b8a58cb6c13bc1de2707bce30d89f8f9d0ffcc779e4cd
 0x4FD58	0x80	src/libultra/os_writeback_dcache.s	-O2 -G0 -mips3 -mgp32 -mfp32	21514538b715f668861f169883c91749feb94cb501d5dfd9a24b67f782fa1b69
 0x4FDD8	0x30	src/libultra/os_writeback_dcache_all.s	-O2 -G0 -mips3 -mgp32 -mfp32	9e2e910cf2dcf19b0d2826eea41187a62acc4584b8fb7316cc74acbd40f4b04f
 0x4F648	0xC0	src/libultra/os_probe_tlb.s	-O2 -G0 -mips3 -mgp32 -mfp32	349227b84b51cb246abaf9de4bf56eba78054d85575e1bfb09acfdb8d1bc0c28
-0x4DD68	0xA0	src/libultra/os_set_int_mask.s	-O2 -G0 -mips3 -mgp32 -mfp32	86cb8015715ed857a8877c8f765e022385d51b5c1e2cb8645586b08a05f91a23
+0x4DD68	0xA0	src/libultra/os_set_int_mask.s	--symbol=D_80074DC0:0x80074DC0 --symbol=D_800775F0:0x800775F0 -O2 -G0 -mips3 -mgp32 -mfp32	86cb8015715ed857a8877c8f765e022385d51b5c1e2cb8645586b08a05f91a23
 0xD620	0x118	src/code/object_orientation_apply.s	-O2 -G0 -mips3 -mgp32 -mfp32	4b07a347661fd37d5f854d7aeccce5e048c2bf657a3f6695ae536c9c20f31144
 0xCB08	0x358	src/code/display_frame_context_initialize.s	-O2 -G0 -mips3 -mgp32 -mfp32	f9b465a7804ab800a612b84ce4ed14db0f4b3861266749e45976cdaf0bcab16f
 0x11878	0x5B0	src/code/display_scene_render.s	-O2 -G0 -mips3 -mgp32 -mfp32	adb6a1bbbf7e8e055b979de41bf349a877ef7a8d2510eccda5c73bc36e205316
