@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,281 source units and match 764,988 bytes of the
+The ranges below link from 2,285 source units and match 765,980 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -108,7 +108,7 @@ data source independently for companion tables that lie outside those ranges.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
-| Resident | [265 linked ranges](../config/us/linked_resident_windows.tsv) | 791 | 230,212 |
+| Resident | [263 linked ranges](../config/us/linked_resident_windows.tsv) | 795 | 231,204 |
 | Overlay 1 | [112 linked ranges](../config/us/linked_overlay1_windows.tsv) | 344 | 149,652 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 618 | 201,017 |
 | Overlay 4 | [59 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 131 | 41,480 |
@@ -138,6 +138,13 @@ data source independently for companion tables that lie outside those ranges.
 
 The resident range starting at `0x8002BE5C` checks four independently
 compiled switch tables totaling 164 bytes.
+
+The resident window starting at `0x80036540` includes the packed-record
+reader and its caller. The caller selects the packed path using the
+record's two lengths. The stream offset setter and DMA wrapper both use
+the cursor at `0x8008617C`, which the packed reader advances after each
+chunk.
+
 The resident colormap initializer at `0x80060178` uses the original
 `create_colormap` logic and trace macros from IJG libjpeg 6a, adapted to
 the project's 32-bit declarations and linked to the two adjacent helpers.
