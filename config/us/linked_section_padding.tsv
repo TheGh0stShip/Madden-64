@@ -1,4 +1,6 @@
 # IMAGE START END SECTION PREDECESSOR SUCCESSOR
+overlay1	0x8009B27C	0x8009B280	.text	src/overlays/overlay1/func_8009F868.c	src/overlays/overlay1/fixed_command_submit.c
+overlay1	0x800B8C8C	0x800B8C90	.text	src/overlays/overlay1/func_800BD370.c	src/overlays/overlay1/three_stage_value_update.c
 overlay2	0x8008B99C	0x8008B9A0	.rodata	src/overlays/overlay2/func_800A3EB8.c	src/overlays/overlay2/func_800A43B0.c
 overlay2	0x8008BC3C	0x8008BC40	.rodata	src/overlays/overlay2/func_800A80E8.c	src/overlays/overlay2/func_800A8330.c
 overlay2	0x8008BCEC	0x8008BCF0	.rodata	src/overlays/overlay2/func_800A8F18.c	src/overlays/overlay2/func_800A9FFC.c
@@ -8,3 +10,5 @@ overlay2	0x8008BFAF	0x8008BFB0	.rodata	src/overlays/overlay2/func_800B0BA0.c	src
 overlay2	0x8008C022	0x8008C028	.rodata	src/overlays/overlay2/func_800B186C.c	src/overlays/overlay2/func_800B26A8.c
 overlay2	0x8008C12C	0x8008C130	.rodata	src/overlays/overlay2/func_800B3558.c	src/overlays/overlay2/func_800B3700.c
 overlay2	0x8008C14C	0x8008C150	.rodata	src/overlays/overlay2/func_800B3700.c	src/overlays/overlay2/func_800B3B44.c
+overlay4	0x800DD1AC	0x800DD1B0	.text	src/overlays/overlay4/func_800DE644.c	src/overlays/overlay4/func_800DEA50.c
+overlay4	0x800E18CC	0x800E18D0	.text	src/overlays/overlay4/func_800E2D14.c	src/overlays/overlay4/func_800E3170.c
