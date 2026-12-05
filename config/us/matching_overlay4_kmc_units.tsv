@@ -151,7 +151,7 @@
 0x453C	0x44	src/overlays/overlay4/func_800CAD24.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	2698219c2b01f1a6d3184ffa47ea1b7c867a05b432f57816b1f97af9d736b012
 0x506C	0x16C	src/overlays/overlay4/func_800CB854.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	12e428b28ae1a738276d03b0d01bd7fc70760ec44b8f945a550aace5174fd2d9
 0x547C	0x154	src/overlays/overlay4/func_800CBC64.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	83238f13cb2018b00def198a3a2fe0ada5369e8088e91ffcc85bb966e2677bd3
-0x767C	0x58	src/overlays/overlay4/func_800CDE64.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	72a8fec356a16fb24cd41afeb0346ccbd33c1ae59abe38a83bcaa97b8493f6b9
+0x767C	0x58	src/overlays/overlay4/func_800CDE64.c	--symbol=D_80074830:0x80074830 --symbol=func_800B96C0:0x800B96C0 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	72a8fec356a16fb24cd41afeb0346ccbd33c1ae59abe38a83bcaa97b8493f6b9
 0x787C	0x150	src/overlays/overlay4/func_800CE064.c	--symbol=D_80086178:0x80086178 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	3343c959b994259ef25d2e4b95baf352c626400747406315728c725b7f198b1e
 0x986C	0x50	src/overlays/overlay4/motion_mode_sync.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	7e383ec6537b6c9c4f1d083b4b32b3ffacb211a4f9019a3be8ca1ee3a9cb13d5
 0x1003C	0x228	src/overlays/overlay4/func_800D6824.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	d52ffd74a4df9796e29ad39379e36f1399ad85c58963a90cc925c8cc283f0d25
