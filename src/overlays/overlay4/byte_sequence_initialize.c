@@ -3,8 +3,8 @@
 extern u8 D_800886E7[];
 
 void func_800DDEA4(void) {
-    s32 outer;
-    register s32 inner __asm__("$4");
+    s8 outer;
+    s32 inner;
 
     outer = 1;
     for (inner = 1; inner < 6; inner++) {

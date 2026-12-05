@@ -8,3 +8,8 @@ overlay_2	src/data/overlay_2/roster_validation_strings.c	.rodata	0x8008C21C	0x26
 overlay_2	src/data/overlay_2/credit_strings.c	.rodata	0x8008C3A8	0x688	9a609dca719b7be2f03d68a34c9f7b347973372310da6168a6e1781b7116ce2c	1527
 overlay_2	src/data/overlay_2/menu_strings.c	.rodata	0x8008CA30	0x464	315609f255c81b939e8aa026ec7dd4e5c8ae86bcbf803d135caf06cbb1488c76	993
 overlay_2	src/data/overlay_2/locality_strings.c	.rodata	0x8008CE98	0x16	64397ec6706b539088c7830a82f9ef8998f743740a72b329d973221ace20a5b6	19
+overlay_2	src/data/overlay_2/start_labels.c	.rodata	0x8008B8E8	0x2E	97d2f702f82507232df2b694a41add7862c48b66363499429f230f238ec19198	45
+overlay_2	src/data/overlay_2/schedule_labels.c	.rodata	0x8008BDF4	0x10	f0c7ab6a27e3f8f7f6afcacf6076cd63fdfa543f72a1ad39b71cf762553cdbac	12
+overlay_2	src/data/overlay_2/controller_record_tags.c	.rodata	0x8008BE68	0x40	776c68e0acce7631a5cb14e8b832fd927e6f9d81ca50e77ae31511f1fff082c7	39
+overlay_2	src/data/overlay_2/category_notice.c	.rodata	0x8008C07C	0x21	31386d79c6def3b66af9efffed75e16ccc945be631928faada00dffd3d1e620b	33
+overlay_2	src/data/overlay_2/percent_format.c	.rodata	0x8008C10C	0x2	bbb3afa31af1adf2deb2cd3774f62df5807acf44963fc296e62de13b00380a6b	2

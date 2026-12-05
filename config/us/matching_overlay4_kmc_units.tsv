@@ -140,7 +140,7 @@
 0x167F0	0x68	src/overlays/overlay4/group_position_max_delta.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	efe35791a6332fc258c0ae3c8dd4722a5b14f6fd0d7938cabeda9173883ab9ef
 0x172D4	0x30	src/overlays/overlay4/packed_bytes_adjust.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	9a78826560915c23c5689daf542c2e105042665b252da28d13fafb1758de31b1
 0x175C4	0x54	src/overlays/overlay4/group_object_flag_clear.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	8f7a9a7d3b35c2312a5e8bbe3bb91200eb06d1c8f390a2712d28f0b4b8ddb9e3
-0x176BC	0x50	src/overlays/overlay4/byte_sequence_initialize.c	--assembler=asn64 -O1 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	5131409efee170608b97c2a45b58a69c97b88ba239b4c06d4b791fdf7f53fb12
+0x176BC	0x50	src/overlays/overlay4/byte_sequence_initialize.c	--symbol=D_800886E7:0x800886E7 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	5131409efee170608b97c2a45b58a69c97b88ba239b4c06d4b791fdf7f53fb12
 0x177E4	0x2C8	src/overlays/overlay4/func_800DDFCC.c	--assembler=asn64 --symbol=D_80069DB8:0x80069DB8 --symbol=D_80084F30:0x80084F30 --symbol=D_80084F34:0x80084F34 --symbol=D_80085040:0x80085040 --symbol=D_800886E8:0x800886E8 --symbol=D_80088AE4:0x80088AE4 --symbol=func_800B9208:0x800B9208 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	54d1f8a4bffac1cef7aff5f99fefd7f2fe70f4a2575858adf056f20b9064b6c4
 0x185DC	0x300	src/overlays/overlay4/func_800DEDC4.c	--section-base=.rodata:0x80000E78 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	b6b87f94ba373ba730d4bacc9602716c54ecce75088bf2eb0fa4ebaf3a05341b
 0x206C	0x110	src/overlays/overlay4/func_800C8854.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	1959db14ac8eedbe4216845226d34f7e9d95558f556cd6254bb9fde337c7c3d1
