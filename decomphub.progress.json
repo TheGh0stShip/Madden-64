@@ -8,7 +8,7 @@
       "scope": "USA Rev 0 (N8ME) loader, resident executable, and four executable overlays; only byte-identical code compiled from .c sources counts.",
       "measurement": {
         "kind": "ratio",
-        "completed": 873604,
+        "completed": 873688,
         "total": 1082496,
         "unit": "bytes"
       }

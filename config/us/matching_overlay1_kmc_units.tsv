@@ -389,7 +389,7 @@
 0x2BAD8	0x258	src/overlays/overlay1/func_800BAADC.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	2a753824ff38c996c22a1178b7ea7d6eafb3f42d926d0016c7299a11f1ef3443
 0x2BD30	0x1C4	src/overlays/overlay1/func_800BAD34.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	6cfc8e3ade165cd229ac4f5d145802f497434b53b3be67128802a3a33ac68acb
 0x2BEF4	0x88	src/overlays/overlay1/func_800BAEF8.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	13f5fd25a97ac203f0891e50df8750cd89b374ab52b93b6053ce57fa0f749aef
-0x2C434	0x8	src/overlays/overlay1/noop_bb438.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	78aa5094d5ec7291c79f799c009d04f06c2f20187988e3dcc8d35ee5efdbb378
+0x2C3E0	0x5C	src/overlays/overlay1/func_800BB3E4.c	--assembler=asn64 --symbol=D_80071934:0x80071934 --symbol=D_80071938:0x80071938 --symbol=D_80071948:0x80071948 --symbol=D_80071949:0x80071949 --symbol=func_80033174:0x80033174 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	0dd8be8d10e8119273aa5f1c1092fa0e583a7dcc6f7230622d34600bef34cd15
 0x2C43C	0x50	src/overlays/overlay1/global_resource_state_reset.c	--symbol=D_80071934:0x80071934 --symbol=D_80071938:0x80071938 --symbol=D_80071948:0x80071948 --symbol=D_80071949:0x80071949 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	3894eaad0c43df238baaa6401f8159f4d4627d787b8ab9f054a85ea93ceed693
 0x2C48C	0x298	src/overlays/overlay1/func_800BB490.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	857096c9fe225f0e81c5968729833c87deb41f478336e5353dedcadd0fe016d2
 0x2C724	0x1F8	src/overlays/overlay1/func_800BB728.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	cefdd81329f9bcf5736ec4154c9e4ab9b32a618b8febf6c67f27a923d67f42d1

@@ -693,8 +693,8 @@ address	kind	function	detail
 0x800BAF80	in_text_data		0x1F0 bytes of non-code inside text
 0x800BAF80	rejected_start		sweep seed: falls into the next function
 0x800BB170	late_start	0x800BB170	reads v0,v1 set by the preceding bytes
-0x800BB3E4	in_text_data		0x54 bytes of non-code inside text
-0x800BB3E4	rejected_start		sweep seed: falls into the next function
+0x800BB3E4	confirmed_start	0x800BB3E4	complete 0x5C-byte C function at linked 0x800B6CC0
+0x800BB438	merged_false_fragment	0x800BB3E4	assembly reference block inside the complete function
 0x800BB490	in_text_data		0x1B4 bytes of non-code inside text
 0x800BB490	rejected_start		sweep seed: falls into the next function
 0x800BB728	in_text_data		0x3C bytes of non-code inside text
