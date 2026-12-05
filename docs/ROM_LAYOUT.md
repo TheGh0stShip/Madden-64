@@ -69,6 +69,22 @@ records; uncompressed records use the expanded-length word. This separates 626
 bytes of two-byte alignment from actual file content instead of charging the
 padding to assets.
 
+## Packing linked images
+
+`make extract-pack-inputs` extracts the non-program bytes and the five type-1
+LZ recipes under `build/us/pack-inputs`. A recipe records token lengths and
+copy distances. Every literal in the packed program comes from the supplied
+linked payload. Keep the extracted inputs private.
+
+`make pack-rom` takes `boot.bin`, `resident.bin`, `overlay1.bin`,
+`overlay2.bin`, `overlay4.bin`, and `overlay5.bin` from `build/us/linked`.
+Use payloads without the analysis image headers. The resident payload must
+include the original pre-boot prefix of 64 zero bytes. The loader overwrites
+that prefix with the archive boundaries at runtime. The packer checks the
+entire cartridge against the expected SHA-256 before writing
+`build/us/madden64.z64`. The individual-unit matching targets do not yet
+produce these six linked images.
+
 ## Archive map
 
 | ID | ROM range | Records | Table | Stored extent | Logical stored | Expanded | Contents |

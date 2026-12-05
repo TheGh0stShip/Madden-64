@@ -3,8 +3,12 @@ N64DK_ROOT ?= ../n64-decomp-kit
 N64DK_PYTHON ?= $(N64DK_ROOT)/.venv/bin/python
 N64DK := PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) -m n64dk
 ROM ?= Madden Football 64 (USA).z64
+PACK_INPUTS ?= build/us/pack-inputs
+LINKED_PROGRAMS ?= build/us/linked
+PACKED_ROM ?= build/us/madden64.z64
 
 .PHONY: verify survey audit attack extract-assets candidates match match-c match-asm check report research research-functions-catalog research-functions
+.PHONY: extract-pack-inputs pack-rom
 
 verify:
 	$(PYTHON) tools/verify_rom.py "$(ROM)"
@@ -24,6 +28,12 @@ attack: audit
 
 extract-assets: survey
 	$(PYTHON) tools/extract_assets.py "$(ROM)" build/us/survey/main_segment.bin
+
+extract-pack-inputs: verify
+	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py extract "$(ROM)" "$(PACK_INPUTS)"
+
+pack-rom:
+	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py pack "$(PACK_INPUTS)" "$(LINKED_PROGRAMS)" "$(PACKED_ROM)"
 
 candidates:
 	$(PYTHON) tools/rank_overlay_candidates.py
