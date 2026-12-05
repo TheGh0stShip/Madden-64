@@ -190,7 +190,7 @@ functions = [
     { name = "display_object_process", vram = 0x8000f934, size = 0x1070 }, # asm
     { name = "display_material_setup", vram = 0x800109a4, size = 0x110 }, # c
     { name = "display_camera_vector_compute", vram = 0x80010ab4, size = 0x1c4 }, # c
-    { name = "display_scene_render", vram = 0x80010c78, size = 0x5b0 }, # asm
+    { name = "display_scene_render", vram = 0x80010c78, size = 0x5b0 }, # c
     { name = "func_80011228", vram = 0x80011228, size = 0x10 }, # stub
     { name = "func_80011238", vram = 0x80011238, size = 0x10 }, # stub
     { name = "object_texture_descriptor_get", vram = 0x80011248, size = 0xc0 }, # c
@@ -320,7 +320,7 @@ functions = [
     { name = "func_8001C670", vram = 0x8001c670, size = 0x48 }, # leaf
     { name = "ui_layout_render", vram = 0x8001c6b8, size = 0x38c }, # asm
     { name = "func_8001CA44", vram = 0x8001ca44, size = 0x48 }, # leaf
-    { name = "ui_text_block_render", vram = 0x8001ca8c, size = 0x5fc }, # asm
+    { name = "ui_text_block_render", vram = 0x8001ca8c, size = 0x5fc }, # c
     { name = "func_8001D088", vram = 0x8001d088, size = 0x158 }, # c
     { name = "text_line_render", vram = 0x8001d1e0, size = 0x120 }, # c
     { name = "ui_text_line_update", vram = 0x8001d300, size = 0x1d4 }, # c
@@ -360,7 +360,7 @@ functions = [
     { name = "func_8001FA50", vram = 0x8001fa50, size = 0x18 }, # leaf
     { name = "menu_player_update", vram = 0x8001fa68, size = 0x200 }, # c
     { name = "menu_scroll_initialize", vram = 0x8001fc68, size = 0xa0 }, # c
-    { name = "menu_player_state_update", vram = 0x8001fd08, size = 0x4b0 }, # asm
+    { name = "menu_player_state_update", vram = 0x8001fd08, size = 0x4b0 }, # c
     { name = "menu_animation_update", vram = 0x800201b8, size = 0x474 }, # c
     { name = "menu_state_render", vram = 0x8002062c, size = 0x30c }, # asm
     { name = "func_80020938", vram = 0x80020938, size = 0x54 }, # c

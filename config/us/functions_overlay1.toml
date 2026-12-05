@@ -242,7 +242,7 @@ functions = [
     { name = "func_800A9940", vram = 0x800a9940, size = 0x51c }, # asm
     { name = "func_800A9E5C", vram = 0x800a9e5c, size = 0x1c0 }, # c
     { name = "func_800AA01C", vram = 0x800aa01c, size = 0x78 }, # asm
-    { name = "func_800AA094", vram = 0x800aa094, size = 0x90 }, # asm
+    { name = "func_800AA094", vram = 0x800aa094, size = 0x90 }, # c
     { name = "func_800AA124", vram = 0x800aa124, size = 0x58 }, # leaf
     { name = "func_800AA17C", vram = 0x800aa17c, size = 0x8 }, # stub
     { name = "func_800AA184", vram = 0x800aa184, size = 0x24 }, # leaf
