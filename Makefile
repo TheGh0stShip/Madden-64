@@ -58,21 +58,25 @@ match-c: audit
 		--rom build/us/audit/overlay_1_composite.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
 		--symbols config/us/functions_overlay1.toml \
+		--symbols config/us/symbol_addrs.txt \
 		build/us/matching_overlay1_kmc_composite.tsv=kmc+builtin
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_2_composite.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
 		--symbols build/us/audit/overlay_2_functions/symbol_addrs.txt \
+		--symbols config/us/symbol_addrs.txt \
 		build/us/matching_overlay2_kmc_composite.tsv=kmc+builtin
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_4_composite.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
 		--symbols config/us/functions_overlay4.toml \
+		--symbols config/us/symbol_addrs.txt \
 		build/us/matching_overlay4_kmc_composite.tsv=kmc+builtin
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_5_composite.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \
 		--symbols build/us/audit/overlay_5_functions/symbol_addrs.txt \
+		--symbols config/us/symbol_addrs.txt \
 		build/us/matching_overlay5_kmc_composite.tsv=kmc+builtin
 
 match-asm: audit
