@@ -113,7 +113,7 @@ functions = [
     { name = "func_8000CDC0", vram = 0x8000cdc0, size = 0x50 }, # c
     { name = "object_transform_configure", vram = 0x8000ce10, size = 0x194 }, # asm
     { name = "object_active_children_update", vram = 0x8000cfa4, size = 0x78 }, # c
-    { name = "display_object_transform", vram = 0x8000d01c, size = 0x294 }, # asm
+    { name = "display_object_transform", vram = 0x8000d01c, size = 0x294 }, # c
     { name = "func_8000D2B0", vram = 0x8000d2b0, size = 0x10 }, # stub
     { name = "object_scene_create", vram = 0x8000d2c0, size = 0x1ec }, # asm
     { name = "object_scene_reset", vram = 0x8000d4ac, size = 0x110 }, # c
