@@ -1,8 +1,15 @@
 #include "types.h"
 
+/*
+ * func_80058D78: validates the object's pending cycle selections (resetting any invalid entry
+ * through the owner callbacks), applies each entry to its cycle slots, and clears the cycle state.
+ */
+
+struct CycleObject;
+
 typedef struct ObjectCallbacks {
-    void (*reset)(void *object);
-    void (*set_enabled)(void *object, s32 enabled);
+    void (*reset)(struct CycleObject *object);
+    void (*set_enabled)(struct CycleObject *object, s32 enabled);
     u8 pad08[0x0C];
     s32 mode;
     s32 argument;
@@ -14,63 +21,70 @@ typedef struct CycleEntry {
     u32 second;
 } CycleEntry;
 
-extern void func_80058F2C(void *object, void *value, void *slot);
+typedef struct Cycle {
+    u8 pad00[0x08];
+    s32 field08;
+    s32 field0C;
+    s32 field10;
+    s32 pending[4];
+    s32 field24;
+    s32 firsts[4];
+    s32 seconds[4];
+} Cycle;
 
-void func_80058D78(void *object)
+typedef struct CycleObject {
+    ObjectCallbacks *callbacks;
+    u8 pad04[0xB0];
+    void *firsts[4];
+    void *seconds[4];
+    u8 pad[0x114 - 0xD4];
+    s32 field114;
+    u8 pad118[0x144 - 0x118];
+    s32 count;
+    CycleEntry *entries[0x10];
+    u8 pad188[0x4];
+    s32 flag18C;
+    s32 flag190;
+    s32 flag194;
+    s32 flag198;
+    u8 pad19C[0x1C];
+    Cycle *cycle;
+} CycleObject;
+
+extern void func_80058F2C(CycleObject *object, void *value, s32 *slot);
+
+void func_80058D78(object)
+    CycleObject *object;
 {
-    register u8 *state __asm__("$16") = object;
-    register u8 *cycle __asm__("$20");
-    register s32 index __asm__("$19");
-    register s32 command __asm__("$23");
-    register u8 *cycle_slot __asm__("$22");
-    register u8 *entry_slot __asm__("$21");
-    register u32 first __asm__("$17");
-    register u32 second __asm__("$18");
-    volatile u32 frame_pad[2];
+    Cycle *cycle = object->cycle;
+    s32 i;
 
-    __asm__("" : "=r"(state) : "0"(state));
-    cycle = *(u8 **)(state + 0x1B8);
-    if (*(u32 *)(state + 0x18C) != 0 ||
-        *(u32 *)(state + 0x190) != 0x3F ||
-        *(u32 *)(state + 0x194) != 0 ||
-        *(u32 *)(state + 0x198) != 0) {
-        (*(ObjectCallbacks **)state)->mode = 0x76;
-        (*(ObjectCallbacks **)state)->set_enabled(state, -1);
+    if (object->flag18C != 0 || object->flag190 != 0x3F || object->flag194 != 0 ||
+        object->flag198 != 0) {
+        object->callbacks->mode = 0x76;
+        object->callbacks->set_enabled(object, -1);
     }
+    for (i = 0; i < object->count; i++) {
+        CycleEntry *entry = object->entries[i];
+        u32 first = entry->first;
+        u32 second = entry->second;
 
-    index = 0;
-    if (*(s32 *)(state + 0x144) > 0) {
-        command = 0x31;
-        cycle_slot = cycle;
-        entry_slot = state;
-        do {
-            CycleEntry *entry = *(CycleEntry **)(entry_slot + 0x148);
-
-            first = entry->first;
-            second = entry->second;
-            if (first >= 4 || *(void **)(state + 0xB4 + first * 4) == 0) {
-                (*(ObjectCallbacks **)state)->mode = command;
-                (*(ObjectCallbacks **)state)->argument = first;
-                (*(ObjectCallbacks **)state)->reset(state);
-            }
-            if (second >= 4 || *(void **)(state + 0xC4 + second * 4) == 0) {
-                (*(ObjectCallbacks **)state)->mode = command;
-                (*(ObjectCallbacks **)state)->argument = second;
-                (*(ObjectCallbacks **)state)->reset(state);
-            }
-            func_80058F2C(state, *(void **)(state + 0xB4 + first * 4),
-                          cycle + 0x28 + first * 4);
-            func_80058F2C(state, *(void **)(state + 0xC4 + second * 4),
-                          cycle + 0x38 + second * 4);
-            *(u32 *)(cycle_slot + 0x14) = 0;
-            entry_slot += 4;
-            index++;
-            cycle_slot += 4;
-        } while (index < *(s32 *)(state + 0x144));
+        if (first >= 4 || object->firsts[first] == 0) {
+            object->callbacks->mode = 0x31;
+            object->callbacks->argument = first;
+            object->callbacks->reset(object);
+        }
+        if (second >= 4 || object->seconds[second] == 0) {
+            object->callbacks->mode = 0x31;
+            object->callbacks->argument = second;
+            object->callbacks->reset(object);
+        }
+        func_80058F2C(object, object->firsts[first], &cycle->firsts[first]);
+        func_80058F2C(object, object->seconds[second], &cycle->seconds[second]);
+        cycle->pending[i] = 0;
     }
-
-    *(u32 *)(cycle + 0x0C) = 0;
-    *(u32 *)(cycle + 0x08) = 0;
-    *(u32 *)(cycle + 0x10) = 0;
-    *(u32 *)(cycle + 0x24) = *(u32 *)(state + 0x114);
+    cycle->field0C = 0;
+    cycle->field08 = 0;
+    cycle->field10 = 0;
+    cycle->field24 = object->field114;
 }

@@ -1,38 +1,46 @@
 #include "types.h"
 
-extern u8 D_800892A4[];
-extern u8 D_80088AF8;
-extern u8 D_80088AF9[];
-extern u8 D_80088AFA;
-extern u8 D_80088AFB[];
+/*
+ * play_event_queue_advance: moves the pending play event into the 30-entry event ring. When the
+ * ring is full the oldest entry is overwritten and its weight is added to the dropped total.
+ */
+
+typedef struct PlayEvent {
+    u8 kind;
+    u8 weight;
+    u8 arg0;
+    u8 arg1;
+} PlayEvent;
+
+typedef struct PlayEventQueue {
+    u8 dropped;
+    u8 count;
+    u8 head;
+    PlayEvent events[30];
+} PlayEventQueue;
+
+extern PlayEventQueue D_80088AF8;
+extern PlayEvent D_800892A4;
 
 void play_event_queue_advance(void)
 {
-    register u32 index __asm__("$5");
-    register u32 position __asm__("$4");
-    register u32 narrowed __asm__("$3");
-    register u8 *write_pointer __asm__("$6");
+    s32 slot;
+    u8 count;
 
-    if (D_800892A4[0] == 0) {
+    if (D_800892A4.kind == 0) {
         return;
     }
-    write_pointer = D_80088AF9;
-    position = *write_pointer;
-    __asm__("" : "=r"(position) : "0"(position));
-    narrowed = position & 0xFF;
-    if (narrowed < 30) {
-        register u32 next __asm__("$2") = position + 1;
-        index = narrowed;
-        *write_pointer = next;
+    count = D_80088AF8.count;
+    if (count < 30) {
+        slot = count;
+        D_80088AF8.count = count + 1;
     } else {
-        register u32 loaded __asm__("$2") = D_80088AFA;
-        __asm__("" : "=r"(loaded) : "0"(loaded));
-        index = loaded;
-        position = index + 1;
-        D_80088AF8 += D_80088AFB[index * 4 + 1];
-        D_80088AFA = (s32)position % 30;
+        u8 head = D_80088AF8.head;
+
+        D_80088AF8.dropped += D_80088AF8.events[head].weight;
+        slot = head;
+        D_80088AF8.head = (slot + 1) % 30;
     }
-    narrowed = index << 2;
-    __builtin_memcpy(D_80088AFB + narrowed, D_800892A4, 4);
-    D_800892A4[0] = 0;
+    D_80088AF8.events[slot] = D_800892A4;
+    D_800892A4.kind = 0;
 }

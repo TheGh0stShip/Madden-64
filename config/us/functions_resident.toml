@@ -69,7 +69,7 @@ functions = [
     { name = "func_8000B140", vram = 0x8000b140, size = 0x44 }, # leaf
     { name = "func_8000B184", vram = 0x8000b184, size = 0x54 }, # leaf
     { name = "display_texture_parameters_set", vram = 0x8000b1d8, size = 0x104 }, # c
-    { name = "display_texture_cache_initialize", vram = 0x8000b2e0, size = 0x334 }, # asm
+    { name = "display_texture_cache_initialize", vram = 0x8000b2e0, size = 0x334 }, # c
     { name = "display_system_shutdown", vram = 0x8000b614, size = 0xe4 }, # c
     { name = "display_surface_create", vram = 0x8000b6f8, size = 0xac }, # c
     { name = "func_8000B7A4", vram = 0x8000b7a4, size = 0x40 }, # c
@@ -84,7 +84,7 @@ functions = [
     { name = "func_8000BEE8", vram = 0x8000bee8, size = 0x10 }, # stub
     { name = "func_8000BEF8", vram = 0x8000bef8, size = 0x10 }, # stub
     { name = "display_frame_context_initialize", vram = 0x8000bf08, size = 0x358 }, # asm
-    { name = "display_frame_build", vram = 0x8000c260, size = 0x530 }, # asm
+    { name = "display_frame_build", vram = 0x8000c260, size = 0x530 }, # c
     { name = "object_display_segment_emit", vram = 0x8000c790, size = 0x80 }, # c
     { name = "object_display_segment_enable", vram = 0x8000c810, size = 0x88 }, # c
     { name = "func_8000C898", vram = 0x8000c898, size = 0x8 }, # stub
@@ -189,7 +189,7 @@ functions = [
     { name = "func_8000F8EC", vram = 0x8000f8ec, size = 0x48 }, # c
     { name = "display_object_process", vram = 0x8000f934, size = 0x1070 }, # asm
     { name = "display_material_setup", vram = 0x800109a4, size = 0x110 }, # c
-    { name = "display_camera_vector_compute", vram = 0x80010ab4, size = 0x1c4 }, # asm
+    { name = "display_camera_vector_compute", vram = 0x80010ab4, size = 0x1c4 }, # c
     { name = "display_scene_render", vram = 0x80010c78, size = 0x5b0 }, # asm
     { name = "func_80011228", vram = 0x80011228, size = 0x10 }, # stub
     { name = "func_80011238", vram = 0x80011238, size = 0x10 }, # stub
@@ -221,7 +221,7 @@ functions = [
     { name = "func_800160B4", vram = 0x800160b4, size = 0x10 }, # c
     { name = "resource_stream_decode", vram = 0x800160c4, size = 0x4dc }, # asm
     { name = "resource_stream_process", vram = 0x800165a0, size = 0x25c }, # asm
-    { name = "resource_stream_update", vram = 0x800167fc, size = 0x1d8 }, # asm
+    { name = "resource_stream_update", vram = 0x800167fc, size = 0x1d8 }, # c
     { name = "func_800169D4", vram = 0x800169d4, size = 0x10 }, # stub
     { name = "func_800169E4", vram = 0x800169e4, size = 0x30 }, # c
     { name = "func_80016A14", vram = 0x80016a14, size = 0x10 }, # c
@@ -310,7 +310,7 @@ functions = [
     { name = "func_8001B5B8", vram = 0x8001b5b8, size = 0x8 }, # stub
     { name = "resource_buffers_process", vram = 0x8001b5c0, size = 0x178 }, # asm
     { name = "packed_position_apply", vram = 0x8001b738, size = 0x88 }, # c
-    { name = "ui_resource_update", vram = 0x8001b7c0, size = 0x444 }, # asm
+    { name = "ui_resource_update", vram = 0x8001b7c0, size = 0x444 }, # c
     { name = "ui_resource_render", vram = 0x8001bc04, size = 0x840 }, # asm
     { name = "func_8001C444", vram = 0x8001c444, size = 0x50 }, # leaf
     { name = "func_8001C494", vram = 0x8001c494, size = 0x50 }, # leaf
@@ -465,7 +465,7 @@ functions = [
     { name = "menu_mode_process", vram = 0x800291d4, size = 0x1f8 }, # asm
     { name = "menu_cursor_state_initialize", vram = 0x800293cc, size = 0xc8 }, # c
     { name = "func_80029494", vram = 0x80029494, size = 0x78 }, # leaf
-    { name = "menu_cursor_update", vram = 0x8002950c, size = 0x298 }, # asm
+    { name = "menu_cursor_update", vram = 0x8002950c, size = 0x298 }, # c
     { name = "func_800297A4", vram = 0x800297a4, size = 0x38 }, # leaf
     { name = "func_800297DC", vram = 0x800297dc, size = 0x20 }, # leaf
     { name = "func_800297FC", vram = 0x800297fc, size = 0x5c }, # c
@@ -486,11 +486,11 @@ functions = [
     { name = "func_8002AA8C", vram = 0x8002aa8c, size = 0x10c }, # c
     { name = "team_best_slot_find", vram = 0x8002ab98, size = 0xd0 }, # c
     { name = "gameplay_interface_dispatch", vram = 0x8002ac68, size = 0x550 }, # asm
-    { name = "gameplay_interface_configure", vram = 0x8002b1b8, size = 0x18c }, # asm
+    { name = "gameplay_interface_configure", vram = 0x8002b1b8, size = 0x18c }, # c
     { name = "func_8002B344", vram = 0x8002b344, size = 0x110 }, # c
     { name = "gameplay_interface_prepare", vram = 0x8002b454, size = 0x198 }, # asm
     { name = "func_8002B5EC", vram = 0x8002b5ec, size = 0x38 }, # leaf
-    { name = "gameplay_interface_update", vram = 0x8002b624, size = 0x24c }, # asm
+    { name = "gameplay_interface_update", vram = 0x8002b624, size = 0x24c }, # c
     { name = "gameplay_interface_process", vram = 0x8002b870, size = 0x1a8 }, # asm
     { name = "gameplay_interface_finalize", vram = 0x8002ba18, size = 0x198 }, # asm
     { name = "packed_field_process", vram = 0x8002bbb0, size = 0x2ac }, # asm
@@ -572,8 +572,7 @@ functions = [
     { name = "func_80030194", vram = 0x80030194, size = 0x4c }, # leaf
     { name = "func_800301E0", vram = 0x800301e0, size = 0x18 }, # leaf
     { name = "func_800301F8", vram = 0x800301f8, size = 0x5c }, # c
-    { name = "func_80030258", vram = 0x80030258, size = 0x8 }, # asm
-    { name = "runtime_callback_dispatch", vram = 0x80030260, size = 0x3c0 }, # asm
+    { name = "func_80030258", vram = 0x80030258, size = 0x3c8 }, # c boundary-repaired
     { name = "func_80030620", vram = 0x80030620, size = 0x120 }, # c
     { name = "func_80030740", vram = 0x80030740, size = 0x38 }, # leaf
     { name = "func_80030778", vram = 0x80030778, size = 0x10c }, # c
@@ -590,7 +589,7 @@ functions = [
     { name = "controller_axes_resolve", vram = 0x80031040, size = 0xec }, # c
     { name = "display_offsets_accumulate", vram = 0x8003112c, size = 0xa4 }, # c
     { name = "runtime_callback_process", vram = 0x800311d0, size = 0x1dc }, # asm
-    { name = "runtime_callback_update", vram = 0x800313ac, size = 0x21c }, # asm
+    { name = "runtime_callback_update", vram = 0x800313ac, size = 0x21c }, # c
     { name = "runtime_state_update", vram = 0x800315c8, size = 0x210 }, # asm
     { name = "func_800317D8", vram = 0x800317d8, size = 0x108 }, # c
     { name = "func_800318E0", vram = 0x800318e0, size = 0x2c }, # leaf
@@ -604,8 +603,8 @@ functions = [
     { name = "func_80031A98", vram = 0x80031a98, size = 0x20 }, # c
     { name = "packed_command_measure", vram = 0x80031ab8, size = 0x168 }, # c
     { name = "func_80031C20", vram = 0x80031c20, size = 0x34 }, # leaf
-    { name = "runtime_flags_update", vram = 0x80031c54, size = 0x434 }, # asm
-    { name = "runtime_input_process", vram = 0x80032088, size = 0x410 }, # asm
+    { name = "runtime_flags_update", vram = 0x80031c54, size = 0x434 }, # c
+    { name = "runtime_input_process", vram = 0x80032088, size = 0x410 }, # c
     { name = "func_80032498", vram = 0x80032498, size = 0x64 }, # c
     { name = "resource_pool_reset_wait", vram = 0x800324fc, size = 0xc4 }, # c
     { name = "math_tables_initialize", vram = 0x800325c0, size = 0x3c4 }, # asm
@@ -643,7 +642,7 @@ functions = [
     { name = "memory_table_create_with_data", vram = 0x800339b0, size = 0xf4 }, # c
     { name = "func_80033AA8", vram = 0x80033aa8, size = 0x68 }, # c
     { name = "func_80033B10", vram = 0x80033b10, size = 0x10 }, # stub
-    { name = "memory_arena_update", vram = 0x80033b20, size = 0x404 }, # asm
+    { name = "memory_arena_update", vram = 0x80033b20, size = 0x404 }, # c
     { name = "memory_arena_finalize", vram = 0x80033f24, size = 0x17c }, # c
     { name = "resource_scale_advance", vram = 0x800340a0, size = 0xb4 }, # c
     { name = "func_80034154", vram = 0x80034154, size = 0x10 }, # stub
@@ -788,7 +787,7 @@ functions = [
     { name = "audio_frame_record_copy", vram = 0x8003ad2c, size = 0x154 }, # c
     { name = "audio_frame_collision_resolve", vram = 0x8003ae80, size = 0x1ac }, # c
     { name = "audio_table_decode_primary", vram = 0x8003b02c, size = 0x374 }, # asm
-    { name = "audio_table_decode_secondary", vram = 0x8003b3a0, size = 0x30c }, # asm
+    { name = "audio_table_decode_secondary", vram = 0x8003b3a0, size = 0x30c }, # c
     { name = "func_8003B6AC", vram = 0x8003b6ac, size = 0x150 }, # c
     { name = "frame_value_combine", vram = 0x8003b7fc, size = 0x90 }, # asm
     { name = "func_8003B88C", vram = 0x8003b88c, size = 0x70 }, # leaf
@@ -857,7 +856,7 @@ functions = [
     { name = "func_8003EB78", vram = 0x8003eb78, size = 0x50 }, # c
     { name = "audio_slots_release_all", vram = 0x8003ebc8, size = 0xb4 }, # c
     { name = "audio_sequence_prepare", vram = 0x8003ec7c, size = 0x194 }, # c
-    { name = "audio_sequence_advance", vram = 0x8003ee10, size = 0x250 }, # asm
+    { name = "audio_sequence_advance", vram = 0x8003ee10, size = 0x250 }, # c
     { name = "func_8003F060", vram = 0x8003f060, size = 0x10c }, # c
     { name = "audio_slot_active_test", vram = 0x8003f16c, size = 0xc4 }, # c
     { name = "func_8003F230", vram = 0x8003f230, size = 0x5c }, # c
@@ -1194,10 +1193,10 @@ functions = [
     { name = "func_80055604", vram = 0x80055604, size = 0x8 }, # stub
     { name = "driver_callbacks_initialize", vram = 0x8005560c, size = 0x9c }, # c
     { name = "object_state_pattern_test", vram = 0x800556a8, size = 0xd8 }, # c
-    { name = "object_driver_update", vram = 0x80055780, size = 0x300 }, # asm
+    { name = "object_driver_update", vram = 0x80055780, size = 0x300 }, # c
     { name = "func_80055A80", vram = 0x80055a80, size = 0x13c }, # c
-    { name = "object_driver_process", vram = 0x80055bbc, size = 0x2d0 }, # asm
-    { name = "object_animation_apply", vram = 0x80055e8c, size = 0x204 }, # asm
+    { name = "object_driver_process", vram = 0x80055bbc, size = 0x2d0 }, # c
+    { name = "object_animation_apply", vram = 0x80055e8c, size = 0x204 }, # c
     { name = "func_80056090", vram = 0x80056090, size = 0x4c }, # c
     { name = "object_animation_activate", vram = 0x800560dc, size = 0xc0 }, # c
     { name = "func_8005619C", vram = 0x8005619c, size = 0x60 }, # c

@@ -48,20 +48,20 @@ heuristic boundary catalogues and are not equivalent measures.
 | overlay_2 | 567 | 548 | 199,184 | 164,492 |
 | overlay_4 | 336 | 262 | 124,000 | 80,068 |
 | overlay_5 | 380 | 356 | 123,640 | 91,104 |
-| resident | 1,361 | 1,239 | 378,060 | 298,172 |
+| resident | 1,360 | 1,262 | 378,060 | 313,556 |
 
 ### Size distribution
 
 | Function bytes | Candidates | Unmatched | Candidate bytes | Unmatched bytes |
 |---|---:|---:|---:|---:|
-| 000-0016 | 241 | 34 | 2,816 | 460 |
+| 000-0016 | 240 | 33 | 2,808 | 452 |
 | 000-0032 | 173 | 31 | 4,576 | 796 |
 | 000-0064 | 410 | 30 | 20,376 | 1,428 |
 | 000-0128 | 639 | 38 | 60,576 | 3,752 |
-| 000-0256 | 731 | 50 | 136,376 | 9,544 |
-| 000-0512 | 649 | 79 | 237,444 | 30,828 |
-| 000-1024 | 322 | 82 | 227,248 | 59,704 |
-| 1025+ | 185 | 65 | 354,268 | 130,404 |
+| 000-0256 | 731 | 47 | 136,376 | 8,948 |
+| 000-0512 | 649 | 74 | 237,444 | 28,560 |
+| 000-1024 | 322 | 72 | 227,256 | 52,756 |
+| 1025+ | 185 | 60 | 354,268 | 124,840 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 160
@@ -80,7 +80,7 @@ register dependency, and no contradictory boundary finding.
 
 | Module | Sweep candidates | Published candidates | Gap ranges | Gap bytes | Contradictory findings |
 |---|---:|---:|---:|---:|---:|
-| resident | 1,361 | 1,361 | 2 | 14,536 | 12 |
+| resident | 1,360 | 1,360 | 2 | 14,536 | 12 |
 | overlay_1 | 1,203 | 701 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
 | overlay_4 | 466 | 336 | 33 | 5,208 | 489 |
