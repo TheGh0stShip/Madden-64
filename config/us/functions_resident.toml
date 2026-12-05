@@ -214,7 +214,7 @@ functions = [
     { name = "render_world_pipeline", vram = 0x80013d84, size = 0x1ef8 }, # c
     { name = "func_80015C80", vram = 0x80015c80, size = 0x7c }, # c
     { name = "func_80015CFC", vram = 0x80015cfc, size = 0x30 }, # c
-    { name = "render_state_consume", vram = 0x80015d2c, size = 0x2a4 }, # asm
+    { name = "render_state_consume", vram = 0x80015d2c, size = 0x2a4 }, # c
     { name = "strided_state_consume", vram = 0x80015fd0, size = 0x84 }, # c
     { name = "func_80016054", vram = 0x80016054, size = 0x4c }, # c
     { name = "func_800160A0", vram = 0x800160a0, size = 0x14 }, # leaf
