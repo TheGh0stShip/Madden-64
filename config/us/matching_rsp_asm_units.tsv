@@ -1,2 +1,2 @@
 # gnu-as; ROM_START SIZE SOURCE FLAGS SHA256
-0x51AA8	0xCC	src/rsp/rspboot.s		1ba0243414cec468a9bd90fc91f5b5efa918208e2cf799ae54fb09673442c001
+0x51AA8	0xD0	src/rsp/rspboot.s		5759e9bb21f2e504bfbb3e5b75173cb81aa50c60b19e77bcee1d0f6fc34e8fa4

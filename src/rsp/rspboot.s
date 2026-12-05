@@ -85,6 +85,8 @@ wait_data_dma:
      nop
     j       load_text_pc
      nop
+/* The SDK pads the IMEM transfer to a 16-byte boundary. */
+.balign 16, 0
 rspbootTextEnd:
 
 .if rsp_imem + (load_task - rspbootTextStart) != load_task_pc
