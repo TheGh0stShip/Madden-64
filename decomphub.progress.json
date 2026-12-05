@@ -19,7 +19,7 @@
       "scope": "Byte-identical .s units retained as disassembly and reverse-engineering reference; excluded from C decompilation progress.",
       "measurement": {
         "kind": "ratio",
-        "completed": 68344,
+        "completed": 59036,
         "total": 1082496,
         "unit": "bytes"
       }
@@ -30,7 +30,7 @@
       "scope": "Byte-identical .c units with assembly constructs or function-specific compiler-output rewrites; excluded from C decompilation progress.",
       "measurement": {
         "kind": "ratio",
-        "completed": 3668,
+        "completed": 13064,
         "total": 1082496,
         "unit": "bytes"
       }

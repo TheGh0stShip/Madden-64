@@ -102,7 +102,7 @@ functions = [
     { name = "func_8000C990", vram = 0x8000c990, size = 0x1c }, # leaf
     { name = "func_8000C9AC", vram = 0x8000c9ac, size = 0x1c }, # c
     { name = "func_8000C9C8", vram = 0x8000c9c8, size = 0x58 }, # leaf
-    { name = "object_orientation_apply", vram = 0x8000ca20, size = 0x118 }, # asm
+    { name = "object_orientation_apply", vram = 0x8000ca20, size = 0x118 }, # c (assembly-assisted FIXMUL)
     { name = "func_8000CB38", vram = 0x8000cb38, size = 0x40 }, # leaf
     { name = "func_8000CB78", vram = 0x8000cb78, size = 0x18 }, # c
     { name = "func_8000CB90", vram = 0x8000cb90, size = 0x18 }, # c
@@ -514,9 +514,9 @@ functions = [
     { name = "func_8002CB50", vram = 0x8002cb50, size = 0x84 }, # leaf
     { name = "matrix_stack_duplicate", vram = 0x8002cbd4, size = 0x154 }, # c
     { name = "func_8002CD28", vram = 0x8002cd28, size = 0x1c }, # leaf
-    { name = "gameplay_record_update_primary", vram = 0x8002cd44, size = 0x204 }, # asm
-    { name = "gameplay_record_update_secondary", vram = 0x8002cf48, size = 0x204 }, # asm
-    { name = "gameplay_record_update_tertiary", vram = 0x8002d14c, size = 0x204 }, # asm
+    { name = "gameplay_record_update_primary", vram = 0x8002cd44, size = 0x204 }, # c (assembly-assisted FIXMUL)
+    { name = "gameplay_record_update_secondary", vram = 0x8002cf48, size = 0x204 }, # c (assembly-assisted FIXMUL)
+    { name = "gameplay_record_update_tertiary", vram = 0x8002d14c, size = 0x204 }, # c (assembly-assisted FIXMUL)
     { name = "func_8002D350", vram = 0x8002d350, size = 0x48 }, # leaf
     { name = "func_8002D398", vram = 0x8002d398, size = 0x48 }, # leaf
     { name = "func_8002D3E0", vram = 0x8002d3e0, size = 0x48 }, # leaf
@@ -529,7 +529,7 @@ functions = [
     { name = "matrix_stack_scale_fixed", vram = 0x8002d8d0, size = 0x144 }, # c
     { name = "matrix_stack_transform_vector", vram = 0x8002da14, size = 0x168 }, # c
     { name = "func_8002DB7C", vram = 0x8002db7c, size = 0x54 }, # leaf
-    { name = "gameplay_record_dispatch", vram = 0x8002dbd0, size = 0x198 }, # asm
+    { name = "gameplay_record_dispatch", vram = 0x8002dbd0, size = 0x198 }, # c (assembly-assisted FIXMUL)
     { name = "matrix_stack_transform_point", vram = 0x8002dd68, size = 0x168 }, # c
     { name = "func_8002DED0", vram = 0x8002ded0, size = 0x24 }, # leaf
     { name = "matrix_stack_export_fixed", vram = 0x8002def4, size = 0x128 }, # c
@@ -946,21 +946,21 @@ functions = [
     { name = "display_command_finalize", vram = 0x80042f50, size = 0x1a4 }, # asm
     { name = "func_800430F4", vram = 0x800430f4, size = 0x20 }, # leaf
     { name = "stream_position_resolve", vram = 0x80043114, size = 0xa8 }, # c
-    { name = "func_800431BC", vram = 0x800431bc, size = 0x124 }, # asm
-    { name = "func_800432E0", vram = 0x800432e0, size = 0x124 }, # asm
+    { name = "func_800431BC", vram = 0x800431bc, size = 0x124 }, # c (assembly-assisted FIXMUL)
+    { name = "func_800432E0", vram = 0x800432e0, size = 0x124 }, # c (assembly-assisted FIXMUL)
     { name = "rectangle_overlap_test", vram = 0x80043404, size = 0x84 }, # c
     { name = "box_vertices_fixed_build", vram = 0x80043488, size = 0xb0 }, # c
     { name = "transformed_points_outside_count", vram = 0x80043538, size = 0xd8 }, # c
     { name = "func_80043610", vram = 0x80043610, size = 0x38 }, # c
     { name = "func_80043648", vram = 0x80043648, size = 0x34 }, # c
-    { name = "display_context_update", vram = 0x8004367c, size = 0x238 }, # asm
+    { name = "display_context_update", vram = 0x8004367c, size = 0x238 }, # c (assembly-assisted FIXMUL)
     { name = "object_vector_resolve", vram = 0x800438b4, size = 0xe8 }, # c
-    { name = "display_context_process", vram = 0x8004399c, size = 0x184 }, # asm
+    { name = "display_context_process", vram = 0x8004399c, size = 0x184 }, # c (assembly-assisted FIXMUL)
     { name = "display_frame_dispatch", vram = 0x80043b20, size = 0x25c }, # asm
     { name = "func_80043D7C", vram = 0x80043d7c, size = 0x100 }, # c
     { name = "func_80043E7C", vram = 0x80043e7c, size = 0x100 }, # c
-    { name = "display_frame_update", vram = 0x80043f7c, size = 0x18c }, # asm
-    { name = "func_80044108", vram = 0x80044108, size = 0x168 }, # asm
+    { name = "display_frame_update", vram = 0x80043f7c, size = 0x18c }, # c (assembly-assisted FIXMUL)
+    { name = "func_80044108", vram = 0x80044108, size = 0x168 }, # c (assembly-assisted FIXMUL)
     { name = "texture_scale_configure", vram = 0x80044270, size = 0x84 }, # c
     { name = "func_800442F4", vram = 0x800442f4, size = 0x70 }, # c
     { name = "grid_record_initialize", vram = 0x80044364, size = 0xc0 }, # c
