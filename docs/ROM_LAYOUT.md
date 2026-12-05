@@ -91,28 +91,22 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 1,326 source units and match 483,975 bytes of the
+The ranges below link from 1,953 source units and match 658,063 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
 compiled from the resident data source. The retail payload is read after
 linking, for the byte comparison.
 
+Run the Kit Python environment with `tools/verify_resident_windows.py` to
+rebuild the resident ranges and compare their digests against the raw and
+composite images. The verifier independently compiles the resident data
+source for each compiler-generated companion table.
+
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
-| Resident | `0x80028744–0x80028A57` | 1 | 788 |
-| Resident | `0x8002A358–0x8002BBAF` | 14 | 6,232 |
-| Resident | `0x8002BE5C–0x8002C107` | 4 | 684 |
-| Resident | `0x8003AE80–0x8003B02B` | 1 | 428 |
-| Resident | `0x8003D8F4–0x8003DB27` | 1 | 564 |
-| Resident | `0x80044530–0x80044693` | 1 | 356 |
-| Resident | `0x800457F0–0x80045A87` | 5 | 664 |
-| Resident | `0x8004F9E8–0x80050E9F` | 9 | 5,304 |
-| Resident | `0x80054768–0x800561FB` | 29 | 6,804 |
-| Resident | `0x80056A88–0x80058D73` | 17 | 8,940 |
-| Resident | `0x8005DE58–0x8005F863` | 14 | 6,668 |
-| Resident | `0x80060370–0x8006492B` | 66 | 17,852 |
+| Resident | [265 linked ranges](../config/us/linked_resident_windows.tsv) | 789 | 229,372 |
 | Overlay 1 | `0x8008B8E8–0x8008CEA3` | 2 | 5,564 |
 | Overlay 1 | `0x8008D1EC–0x8008F317` | 4 | 8,492 |
 | Overlay 1 | `0x8008F414–0x8008F5FF` | 3 | 492 |
