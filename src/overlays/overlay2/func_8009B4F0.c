@@ -1,4 +1,5 @@
 #include "types.h"
+#include "overlay2_stat_format.h"
 
 typedef struct {
     s16 kind;
@@ -59,11 +60,6 @@ typedef struct {
 } Name;
 
 typedef struct {
-    s32 value;
-    s32 unk4;
-} Pair;
-
-typedef struct {
     u8 pad00[0x2C];
     s32 x2C;
     s32 x30;
@@ -102,7 +98,6 @@ extern s16 D_8006B9E0;
 extern s16 D_8006B9E4[];
 extern s32 D_800892D8[8];
 extern s32 D_80088090;
-extern Pair D_800BFFE8[];
 extern Name D_800C4AD4[];
 extern u8 D_800C4B44[];
 extern s32 D_800C017C[];
@@ -210,7 +205,7 @@ void func_8009B4F0(Obj *obj) {
     anim.sprite = sprite;
     func_800DD82C(&anim);
     for (i = 0; i < 6; i++) {
-        obj->tail.fields.data.x154[i] = D_800BFFE8[i].value;
+        obj->tail.fields.data.x154[i] = (s32)D_800BFFE4[i].label;
     }
     obj->tail.fields.data.named.x168 = &D_800C4AD4[D_8007A288];
     obj->tail.fields.x16C = D_800C017C[D_800C4B44[D_8007A288]];

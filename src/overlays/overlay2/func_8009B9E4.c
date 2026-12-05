@@ -1,4 +1,5 @@
 #include "types.h"
+#include "overlay2_stat_format.h"
 
 typedef struct {
     s32 sprite;
@@ -27,11 +28,6 @@ typedef struct {
     u8 id_hi;
     u8 id_lo;
 } Player;
-
-typedef struct {
-    s32 value;
-    s32 unk4;
-} Pair;
 
 typedef struct {
     u8 pad00[0x24];
@@ -68,7 +64,6 @@ extern u8 D_8007A284[];
 extern u8 D_800C5D38[];
 extern u8 D_800C5D40[];
 extern s32 D_800E6B78[];
-extern Pair D_800BFFE8[];
 extern u8 D_800C4EDE;
 extern SlotTable D_800C4AD2;
 extern u8 D_800C0178[];
@@ -132,7 +127,7 @@ void func_8009B9E4(void *arg0, s32 arg1, s16 input) {
     }
     if (right != D_800BDFB0) {
         for (i = 0; i < 6; i++) {
-            screen->unk154[i] = D_800BFFE8[i + right].value;
+            screen->unk154[i] = (s32)D_800BFFE4[i + right].label;
             func_8001EC20(group, i + 0x38);
         }
         D_800BDFB0 = right;

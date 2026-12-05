@@ -1,6 +1,6 @@
 #include "types.h"
+#include "overlay2_stat_format.h"
 typedef struct { u8 pad00[0xE]; u8 group; } Player;
-typedef struct { u8 pad00[4]; u8 text; u8 kind; u8 pad06[2]; } StatFormat;
 typedef struct { u8 pad00[0x320]; u16 x320; } Roster;
 typedef struct { u8 pad00[8]; u16 x08; } Panel;
 typedef struct { u8 pad00[0xC]; Panel *panel; } Group;
@@ -12,7 +12,6 @@ extern s8 D_800C0160[];
 extern s8 D_800C0161[];
 extern u16 D_800C4B5C[][49];
 extern Roster *D_8008B2B0[];
-extern StatFormat D_800BFFE0[];
 extern Roster *D_800C5094;
 extern s16 D_800C507C;
 extern u8 D_800C5CE8;
@@ -58,11 +57,11 @@ s32 func_8009B0F4(s32 id, Obj *obj) {
     D_800C4B5C[D_8007A288][found] = id;
     D_8007A28C[id] = 0xFF;
     func_80032F3C(0, D_8008B2B0[group]);
-    D_8008B2B0[group] = func_800D40A4(0x1C100014, 0x63, &D_800BFFE0[0].text, D_800BFFE0[0].kind, 0, D_8007A28C, group);
+    D_8008B2B0[group] = func_800D40A4(0x1C100014, 0x63, &D_800BFFE4[0].format, D_800BFFE4[0].kind, 0, D_8007A28C, group);
     if (group == D_800C5CE8) {
         panel = obj->group->panel;
         func_80032F3C(0, D_800C5094);
-        D_800C5094 = func_800D40A4(0x1C100014, 0x63, &D_800BFFE0[D_800C507C].text, D_800BFFE0[D_800C507C].kind, 0, D_8007A28C, D_800C5CE8);
+        D_800C5094 = func_800D40A4(0x1C100014, 0x63, &D_800BFFE4[D_800C507C].format, D_800BFFE4[D_800C507C].kind, 0, D_8007A28C, D_800C5CE8);
         func_800DB0AC(panel, 0, 0);
         panel->x08 = D_800C5094->x320;
         func_800DB478(panel);

@@ -1,6 +1,6 @@
 #include "types.h"
+#include "overlay2_stat_format.h"
 
-typedef struct { u8 pad00[4]; u8 text; u8 kind; u8 pad06[2]; } StatFormat;
 typedef struct { u8 pad00[0x320]; u16 x320; } Roster;
 typedef struct { s32 value; s32 unk4; } Pair;
 typedef struct { u8 name[13]; } Name;
@@ -63,8 +63,6 @@ extern Pair *D_800BFF28;
 extern Pair *D_800BFF30;
 extern s32 D_800BFF64;
 extern s32 D_800BFF7C[];
-extern StatFormat D_800BFFE0[];
-extern Pair D_800BFFE8[];
 extern s8 D_800C00E4[];
 extern SlotTable D_800C4AD2;
 extern Name D_800C4AD4[];
@@ -116,10 +114,10 @@ void func_8009989C(Screen *screen) {
     func_80092B98();
     func_80092B98();
     while (i < 0x17) {
-        D_8008B2B0[i] = func_800D40A4(0x1C100014, 0x63, &D_800BFFE0[0].text, D_800BFFE0[0].kind, 0, D_8007A28C, i);
+        D_8008B2B0[i] = func_800D40A4(0x1C100014, 0x63, &D_800BFFE4[0].format, D_800BFFE4[0].kind, 0, D_8007A28C, i);
         i++;
     }
-    D_800C5094 = func_800D40A4(0x1C100014, 0x63, &D_800BFFE0[D_800C507C].text, D_800BFFE0[D_800C507C].kind, 0, D_8007A28C, D_800C5CE8);
+    D_800C5094 = func_800D40A4(0x1C100014, 0x63, &D_800BFFE4[D_800C507C].format, D_800BFFE4[D_800C507C].kind, 0, D_8007A28C, D_800C5CE8);
     D_800BFEFC.unk1 = D_800C5094->x320;
     i = 0;
     func_80094080();
@@ -136,7 +134,7 @@ void func_8009989C(Screen *screen) {
     i = 0;
     pairs = D_800C5064;
     while (i < 0xF) {
-        pairs[i].value = D_800BFFE8[i].value;
+        pairs[i].value = (s32)D_800BFFE4[i].label;
         pairs[i].unk4 = 0;
         i++;
     }
@@ -168,7 +166,7 @@ void func_8009989C(Screen *screen) {
     screen->unk30 = time;
     func_800D6060(0x658, &D_800BFEFC, screen);
     while (i < 5) {
-        screen->unk74[D_800C00E4[i]] = D_800BFFE8[i].value;
+        screen->unk74[D_800C00E4[i]] = (s32)D_800BFFE4[i].label;
         i++;
     }
     menu->unk44 = 0;

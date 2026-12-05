@@ -1,9 +1,11 @@
 /* overlay_2 tail_data 0x800BD8C8..0x800C5D52: generated from results/data-ledger.tsv by tools/gen.py */
 #include "types.h"
+#include "overlay2_stat_format.h"
 
 /* Vtx_t: N64 GBI vertex (position, flag, texture coordinates, RGBA or normal+alpha). */
 typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx_t;
 
+extern char D_8006D610[4];
 extern u8 D_8006BD24[];
 extern u8 D_8006BD28[];
 extern u8 D_8006BD30[];
@@ -54,21 +56,21 @@ extern u8 D_8006D538[];
 extern u8 D_8006D53C[];
 extern u8 D_8006D540[];
 extern u8 D_8006D5C4[];
-extern u8 D_8006D5CC[];
-extern u8 D_8006D5D0[];
-extern u8 D_8006D5D4[];
-extern u8 D_8006D5D8[];
-extern u8 D_8006D5DC[];
-extern u8 D_8006D5E0[];
-extern u8 D_8006D5E4[];
-extern u8 D_8006D5E8[];
-extern u8 D_8006D5EC[];
-extern u8 D_8006D5F0[];
-extern u8 D_8006D5F4[];
-extern u8 D_8006D5F8[];
-extern u8 D_8006D5FC[];
-extern u8 D_8006D600[];
-extern u8 D_8006D604[];
+extern char D_8006D5CC[4];
+extern char D_8006D5D0[4];
+extern char D_8006D5D4[4];
+extern char D_8006D5D8[4];
+extern char D_8006D5DC[4];
+extern char D_8006D5E0[4];
+extern char D_8006D5E4[4];
+extern char D_8006D5E8[4];
+extern char D_8006D5EC[4];
+extern char D_8006D5F0[4];
+extern char D_8006D5F4[4];
+extern char D_8006D5F8[4];
+extern char D_8006D5FC[4];
+extern char D_8006D600[4];
+extern char D_8006D604[4];
 extern u8 D_8008C3A8[];
 extern u8 D_8008C3BC[];
 extern u8 D_8008C3CC[];
@@ -1379,37 +1381,25 @@ void *D_800BFF90[18] = { &D_8006D4EC, &D_8006D4F0, &D_8006D4F4, &D_8006D4F8, &D_
 s16 D_800BFFD8[3] = { 0, 0, 0 };
 s16 D_800BFFDE = 0;
 s32 D_800BFFE0 = 0;
-struct D_800BFFE4_s { u8 f_800bffe4; u8 f_800bffe5[3]; } D_800BFFE4 = { 0, { 255, 0, 0 } }; /* members: D_800BFFE4, D_800BFFE5 */
-struct D_800BFFE8_s { u8 f_800bffe8[5]; u8 f_800bffed[2]; } D_800BFFE8 = { { 128, 6, 214, 16, 0 }, { 2, 0 } }; /* members: D_800BFFE8, D_800BFFED */
-u8 D_800BFFEF = 0;
-struct D_800BFFF0_s { u8 f_800bfff0[5]; u8 f_800bfff5[3]; } D_800BFFF0 = { { 128, 6, 213, 204, 0 }, { 3, 0, 0 } }; /* members: D_800BFFF0, D_800BFFF5 */
-s16 D_800BFFF8 = -32762;
-s16 D_800BFFFA = -10800;
-u8 D_800BFFFC = 0;
-u8 D_800BFFFD = 4;
-u8 D_800BFFFE = 0;
-u8 D_800BFFFF = 0;
-u8 D_800C0000 = 128;
-u8 D_800C0001 = 6;
-u8 D_800C0002 = 213;
-u8 D_800C0003 = 212;
-u8 D_800C0004 = 0;
-u8 D_800C0005 = 5;
-u8 D_800C0006 = 0;
-u8 D_800C0007 = 0; /* inferred aggregate type; byte-exact typed C */
-struct D_800C0008_s { u8 f_800c0008; u8 f_800c0009[2]; } D_800C0008 = { 128, { 6, 213 } }; /* members: D_800C0008, D_800C0009 */
-u8 D_800C000B = 216; /* inferred aggregate type; byte-exact typed C */
-struct D_800C000C_s { u8 f_800c000c; u8 f_800c000d[2]; } D_800C000C = { 0, { 6, 0 } }; /* members: D_800C000C, D_800C000D */
-u8 D_800C000F = 0; /* inferred aggregate type; byte-exact typed C */
-s32 D_800C0010[2] = { -2147035684, 458752 };
-s32 D_800C0018[2] = { -2147035680, 524288 };
-s32 D_800C0020[4] = { -2147035676, 589824, -2147035672, 655360 };
-s16 D_800C0030[7] = { -32762, -10772, 11, 0, -32762, -10768, 12 };
-s16 D_800C003E = 0;
-s32 D_800C0040[4] = { -2147035660, 851968, -2147035656, 917504 };
-s32 D_800C0050[2] = { -2147035652, 983040 };
-s32 D_800C0058[2] = { -2147035648, 1048576 };
-void *D_800C0060[4] = { &D_8006D604, 0, 0, 0 };
+Overlay2StatFormat D_800BFFE4[16] = {
+    { 0, 0xFF, { 0, 0 }, D_8006D610 },
+    { 0, 2, { 0, 0 }, D_8006D5CC },
+    { 0, 3, { 0, 0 }, D_8006D5D0 },
+    { 0, 4, { 0, 0 }, D_8006D5D4 },
+    { 0, 5, { 0, 0 }, D_8006D5D8 },
+    { 0, 6, { 0, 0 }, D_8006D5DC },
+    { 0, 7, { 0, 0 }, D_8006D5E0 },
+    { 0, 8, { 0, 0 }, D_8006D5E4 },
+    { 0, 9, { 0, 0 }, D_8006D5E8 },
+    { 0, 10, { 0, 0 }, D_8006D5EC },
+    { 0, 11, { 0, 0 }, D_8006D5F0 },
+    { 0, 12, { 0, 0 }, D_8006D5F4 },
+    { 0, 13, { 0, 0 }, D_8006D5F8 },
+    { 0, 14, { 0, 0 }, D_8006D5FC },
+    { 0, 15, { 0, 0 }, D_8006D600 },
+    { 0, 16, { 0, 0 }, D_8006D604 },
+};
+u8 D_800C0064[12] = { 0 };
 s32 D_800C0070[4] = { 0, 0, 0, 0 };
 struct D_800C0080_s { s16 f_800c0080[5]; s16 f_800c008a[19]; } D_800C0080 = { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }; /* members: D_800C0080, D_800C008A */
 s32 D_800C00B0[13] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
