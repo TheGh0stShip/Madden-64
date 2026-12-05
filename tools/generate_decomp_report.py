@@ -331,7 +331,7 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 "id": "matching-code",
                 "label": "Matching decompiled C code",
                 "scope": (
-                    "USA Rev 0 (N8ME) loader, resident executable, and both "
+                    "USA Rev 0 (N8ME) loader, resident executable, and four "
                     "executable overlays; only byte-identical code compiled "
                     "from .c sources counts."
                 ),
@@ -365,8 +365,9 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 "id": "assembly-assisted-reference",
                 "label": "Assembly-assisted C reference coverage",
                 "scope": (
-                    "Byte-identical .c units containing instruction-emitting "
-                    "inline assembly; excluded from C decompilation progress."
+                    "Byte-identical .c units with assembly constructs or "
+                    "function-specific compiler-output rewrites; excluded "
+                    "from C decompilation progress."
                 ),
                 "measurement": {
                     "kind": "ratio",
@@ -414,7 +415,7 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 "label": "C-decompiled function candidates",
                 "scope": (
                     "Audited candidate boundaries across the loader, resident "
-                    "image, and both executable overlays; a function counts "
+                    "image, and four executable overlays; a function counts "
                     "only when its complete machine code is reproduced from "
                     "a compiled .c source."
                 ),
