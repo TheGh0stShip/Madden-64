@@ -1,5 +1,7 @@
 #include "types.h"
 
+typedef struct UiSlot UiSlot;
+
 typedef struct {
     s8 id;
     u8 pad1[3];
@@ -32,7 +34,7 @@ typedef struct {
     s16 unk18;
     s16 unk1A;
     u8 pad1C[0x28];
-    s32 unk44;
+    UiSlot *unk44;
 } PanelC9718;
 
 typedef struct {
@@ -98,7 +100,7 @@ extern void func_8000BE80(void);
 extern void func_8000CDC0(void);
 extern void func_8000DA98(s32);
 extern void func_800167FC(s32, void *);
-extern void func_8001EC20(s32, s32);
+extern void func_8001EC20(UiSlot *, s32);
 extern void func_8001F2B4(s32, RecordC9718 *);
 extern void func_8001F81C(s32, u16);
 extern void func_80032F3C(s32, void *);
@@ -114,7 +116,7 @@ extern StateC9718 *func_800DD634(void);
 extern void func_800DE84C(void *);
 extern void func_800DF72C(void);
 extern void *func_800E0124(RootC9718 *);
-extern s32 func_800E0170(RootC9718 *);
+extern void *func_800E0170(u8 *);
 extern TableC9718 *overlay5_flagged_operation_dispatch(s32, s32, EntryC9718 *, s16, ListC9718 *);
 extern void overlay5_indexed_assignment_update(s16, s32);
 extern s32 overlay5_linked_index_get(void *);
@@ -158,7 +160,7 @@ extern s16 D_800E7A98;
 void func_800C9718(OwnerC9718 *owner, s32 unused, s32 mode) {
     RootC9718 *root;
     PanelC9718 *panel;
-    s32 handle;
+    UiSlot *handle;
     s32 first;
     s32 row;
     s32 page;
@@ -173,7 +175,7 @@ void func_800C9718(OwnerC9718 *owner, s32 unused, s32 mode) {
 
     root = owner->unk0;
     panel = owner->unk24->unkC;
-    handle = func_800E0170(root);
+    handle = func_800E0170((u8 *)root);
     overlay5_record_extents_get(panel, &first, &row, &page);
     if (row != D_8007214C) {
         if (D_8008B25C->count > 0) {

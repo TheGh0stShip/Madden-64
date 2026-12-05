@@ -1,7 +1,10 @@
 #include "types.h"
 
+typedef struct UiSlot UiSlot;
+typedef struct UiIndexOwner UiIndexOwner;
+
 typedef struct { s32 ids[200]; s16 count; } Roster;
-typedef struct { u8 pad00[8]; s16 x08; u8 pad0A[0x3A]; s32 x44; } Panel;
+typedef struct { u8 pad00[8]; s16 x08; u8 pad0A[0x3A]; UiSlot *x44; } Panel;
 typedef struct { u8 pad00[0xC]; Panel *panel; } Group;
 typedef struct { u8 pad00[0x14]; s32 flags; } Flags;
 typedef struct { u8 pad00[0xC]; void *next; } Level2;
@@ -55,8 +58,8 @@ extern void *D_800E5EB8[];
 
 void func_80017B80(void *);
 void func_80017C24(void *);
-s32 func_8001EC20(s32, s32);
-void func_8001ECAC(s32, s32, s32);
+void func_8001EC20(UiSlot *, s32);
+void func_8001ECAC(UiIndexOwner *, s32, s16);
 void func_8001F25C(s32, s16, s32);
 void func_8001F848(s32, s32, s32);
 void func_8001FA0C(void);
@@ -78,7 +81,7 @@ void func_800DD4B8(void);
 State *func_800DD634(void);
 void func_800DE84C(void *);
 void func_800DF72C(void);
-s32 func_800E0170(Root *);
+void *func_800E0170(u8 *);
 s32 *func_800E0124(Root *);
 s16 func_800E0138(s32 *);
 
@@ -89,7 +92,7 @@ void func_800B26A8(Obj *arg0, s32 arg1, s16 arg2) {
     State *state;
     Obj *obj;
     Panel *panel;
-    s32 handle;
+    UiSlot *handle;
     s8 i;
     u8 *text;
     u8 *p;
@@ -104,7 +107,7 @@ void func_800B26A8(Obj *arg0, s32 arg1, s16 arg2) {
     }
     obj = arg0;
     panel = obj->group->panel;
-    handle = func_800E0170(obj->root);
+    handle = func_800E0170((u8 *)obj->root);
     func_800DB44C(panel, &left, &value, &right);
     if (value != D_800BDFAC) {
         if (D_800C5094->count > 0) {
@@ -144,11 +147,11 @@ void func_800B26A8(Obj *arg0, s32 arg1, s16 arg2) {
         D_800BDFB0 = right;
     }
     if (func_800E0124(obj->root) == D_800BFA7C) {
-        func_8001ECAC(handle, 0x38, 6);
-        func_8001ECAC(handle, 0x39, 0);
+        func_8001ECAC((UiIndexOwner *)handle, 0x38, 6);
+        func_8001ECAC((UiIndexOwner *)handle, 0x39, 0);
     } else {
-        func_8001ECAC(handle, 0x39, 6);
-        func_8001ECAC(handle, 0x38, 0);
+        func_8001ECAC((UiIndexOwner *)handle, 0x39, 6);
+        func_8001ECAC((UiIndexOwner *)handle, 0x38, 0);
     }
     switch (arg2) {
         case 13:

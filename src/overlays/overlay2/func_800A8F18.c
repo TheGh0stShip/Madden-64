@@ -1,5 +1,7 @@
 #include "types.h"
 
+typedef struct UiSlot UiSlot;
+
 typedef struct {
     s8 id;
     u8 pad1[3];
@@ -28,7 +30,7 @@ typedef struct {
     s16 unk18;
     s16 unk1A;
     u8 pad1C[0x28];
-    s32 unk44;
+    UiSlot *unk44;
 } Menu;
 
 typedef struct {
@@ -129,7 +131,7 @@ extern s16 D_800E7A98;
 
 void func_8000D834(s32, s32);
 void func_800167FC(s32, char *);
-void func_8001EC20(s32, s32);
+void func_8001EC20(UiSlot *, s32);
 void func_8001F25C(s32, s32, s32);
 void func_8001F2B4(s32, Player *);
 void *func_80022A3C(s32, u16);
@@ -160,12 +162,12 @@ void func_800DF72C(void);
 void func_800DF814(Root *, u8 *);
 u8 *func_800E0124(Root *);
 u32 func_800E0138(u8 *);
-s32 func_800E0170(Root *);
+void *func_800E0170(u8 *);
 
 void func_800A8F18(Screen *screen, s32 controller, s16 button) {
     Root *root;
     Menu *menu;
-    s32 list;
+    UiSlot *list;
     Player *player;
     Res *res;
     u8 *p;
@@ -180,7 +182,7 @@ void func_800A8F18(Screen *screen, s32 controller, s16 button) {
 
     root = screen->root;
     menu = screen->node->menu;
-    list = func_800E0170(root);
+    list = func_800E0170((u8 *)root);
     func_800DB44C(menu, &col, &row, &extra);
     if (row != D_800BDFAC) {
         if (D_800C5094->count > 0) {
