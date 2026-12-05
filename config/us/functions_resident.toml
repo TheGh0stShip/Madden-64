@@ -323,8 +323,8 @@ functions = [
     { name = "ui_text_block_render", vram = 0x8001ca8c, size = 0x5fc }, # asm
     { name = "func_8001D088", vram = 0x8001d088, size = 0x158 }, # c
     { name = "text_line_render", vram = 0x8001d1e0, size = 0x120 }, # c
-    { name = "ui_text_line_update", vram = 0x8001d300, size = 0x1d4 }, # asm
-    { name = "ui_text_line_finalize", vram = 0x8001d4d4, size = 0x1d4 }, # asm
+    { name = "ui_text_line_update", vram = 0x8001d300, size = 0x1d4 }, # c
+    { name = "ui_text_line_finalize", vram = 0x8001d4d4, size = 0x1d4 }, # c
     { name = "ui_text_layout_update", vram = 0x8001d6a8, size = 0x1f0 }, # asm
     { name = "ui_text_update", vram = 0x8001d898, size = 0x1f8 }, # asm
     { name = "ui_text_layout_forward", vram = 0x8001da90, size = 0x508 }, # asm

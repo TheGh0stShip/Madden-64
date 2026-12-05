@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 3,025 source units and match 1,103,386 bytes of the
+The ranges below link from 3,027 source units and match 1,104,322 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -129,7 +129,7 @@ resolve each pointer within its compiled object's extent.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | [2 linked ranges](../config/us/linked_boot_windows.tsv) | 7 | 700 |
-| Resident | [79 linked ranges](../config/us/linked_resident_windows.tsv) | 1,215 | 421,520 |
+| Resident | [78 linked ranges](../config/us/linked_resident_windows.tsv) | 1,217 | 422,456 |
 | Overlay 1 | [21 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,020 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
 | Overlay 4 | [27 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,684 |
@@ -139,6 +139,11 @@ The resident range starting at `0x8002BE5C` checks four independently
 compiled switch tables totaling 164 bytes. It now links with the preceding
 four packed-field handlers at `0x8002B624`. The type dispatcher passes
 the stats row explicitly to each handler, as the matching callers do.
+
+The resident window at `0x8001D088` links the two packed glyph-line
+renderers and four adjacent units. Their input byte cursor aliases the
+writable font storage used by callers. The standard KMC schedule keeps
+the palette stores before the glyph header reads.
 
 The resident range starting at `0x8001E4B0` includes both matching
 menu glyph writers. Each keeps the sampled pixel as an unsigned 16-bit

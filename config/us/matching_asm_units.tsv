@@ -47,8 +47,6 @@
 0x2DD4C	0x204	src/code/gameplay_record_update_tertiary.s	-O2 -G0 -mips3 -mgp32 -mfp32	4e68c6d4bcf65e6e633f8fd36adfd9fa42a2f9c69ee0f65c09b3948382547f7d
 0x3D00C	0x200	src/code/audio_stream_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	e2905fad917ec54a4b1ed4707ed27c5223fc010463a9692baef68ce332d0a75f
 0x29DD4	0x1F8	src/code/menu_mode_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	32acffb7892567d36a15c97b0ced5e8dce0f7fb60ca96f225b224a011445f616
-0x1DF00	0x1D4	src/code/ui_text_line_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	1dd1f510c70fc094d6ce675c29feb7fd1c41ccc75abcc53f877d9e39d3e5e6fb
-0x1E0D4	0x1D4	src/code/ui_text_line_finalize.s	-O2 -G0 -mips3 -mgp32 -mfp32	28b725715d6f3fc92cc79b5d765e9cd2294191129fa50138e110b7182d696a21
 0x2E7D0	0x198	src/code/gameplay_record_dispatch.s	-O2 -G0 -mips3 -mgp32 -mfp32	54cad0ef6ae1a5bd008b7657d91bffdd1aae6793ffb13e9f2c4cc2e01a4e210b
 0x44B7C	0x18C	src/code/display_frame_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	49bc5f02a4f3b851176da35ff998e6b682c09fee29258dbd9a347dc12ce067d3
 0x4459C	0x184	src/code/display_context_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	9dc57a8e25f3c2f97fdd1826a4fb9fb5a6bd476b58acdb1ced3ac69869930210
