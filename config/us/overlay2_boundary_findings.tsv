@@ -20,3 +20,7 @@ address	kind	function	detail
 0x800BA6F0	false_split	func_800BA6F0	8-byte global load belongs to the body formerly catalogued at 0x800BA6F8; the direct call targets 0x800BA6F0 and none target 0x800BA6F8
 0x800BAD04	false_split	func_800BAD04	8-byte global load belongs to the body formerly catalogued at 0x800BAD0C; the direct call targets 0x800BAD04 and none target 0x800BAD0C
 0x800BAE88	false_split	func_800BAE88	8-byte global load belongs to the body formerly catalogued at 0x800BAE90; the direct call targets 0x800BAE88 and none target 0x800BAE90
+0x8009CA14	confirmed_start	0x8009CA14	dispatch pointer at 0x800C0214 enters the full function, whose prelude copies the original argument and loads the first lookup argument from D_800C502C
+0x800B2D54	confirmed_start	0x800B2D54	dispatch pointer at 0x800BFA0C enters the full function, whose prelude loads the second call argument from D_800C5094
+0x800B3080	confirmed_start	0x800B3080	dispatch pointer at 0x800BFAFC enters the full function, whose prelude loads the switch input from D_80087962
+0x800B6C88	confirmed_start	0x800B6C88	dispatch pointer at 0x800BFDB4 enters the full function, whose prelude loads the initial selection from D_800C5016

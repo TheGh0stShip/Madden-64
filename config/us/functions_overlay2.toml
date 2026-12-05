@@ -160,7 +160,7 @@ functions = [
     { name = "func_8009C128", vram = 0x8009c128, size = 0x1d4 }, # c
     { name = "func_8009C2FC", vram = 0x8009c2fc, size = 0x694 }, # c
     { name = "func_8009C990", vram = 0x8009c990, size = 0x84 }, # c
-    { name = "func_8009CA20", vram = 0x8009ca20, size = 0x1f0 }, # c
+    { name = "func_8009CA14", vram = 0x8009ca14, size = 0x1fc }, # c boundary-corrected
     { name = "func_8009CC10", vram = 0x8009cc10, size = 0x58 }, # c
     { name = "func_8009CC68", vram = 0x8009cc68, size = 0x3c }, # c
     { name = "func_8009CCA4", vram = 0x8009cca4, size = 0x108 }, # c
@@ -448,11 +448,11 @@ functions = [
     { name = "func_800B1ED0", vram = 0x800b1ed0, size = 0x98 }, # c
     { name = "func_800B1F68", vram = 0x800b1f68, size = 0x740 }, # c
     { name = "func_800B26A8", vram = 0x800b26a8, size = 0x6ac }, # c
-    { name = "func_800B2D5C", vram = 0x800b2d5c, size = 0x138 }, # c
+    { name = "func_800B2D54", vram = 0x800b2d54, size = 0x140 }, # c boundary-corrected
     { name = "func_800B2E94", vram = 0x800b2e94, size = 0x24 }, # leaf
     { name = "func_800B2EB8", vram = 0x800b2eb8, size = 0x170 }, # uncatalogued-head
     { name = "func_800B3028", vram = 0x800b3028, size = 0x58 }, # c
-    { name = "func_800B3088", vram = 0x800b3088, size = 0x188 }, # c
+    { name = "func_800B3080", vram = 0x800b3080, size = 0x190 }, # c boundary-corrected
     { name = "func_800B3210", vram = 0x800b3210, size = 0x1c4 }, # c
     { name = "func_800B33D4", vram = 0x800b33d4, size = 0x184 }, # c
     { name = "func_800B3558", vram = 0x800b3558, size = 0x1a8 }, # c
@@ -507,7 +507,7 @@ functions = [
     { name = "func_800B6398", vram = 0x800b6398, size = 0xe4 }, # c
     { name = "func_800B647C", vram = 0x800b647c, size = 0x2f4 }, # c
     { name = "func_800B6770", vram = 0x800b6770, size = 0x518 }, # c
-    { name = "func_800B6C90", vram = 0x800b6c90, size = 0x16c }, # c
+    { name = "func_800B6C88", vram = 0x800b6c88, size = 0x174 }, # c boundary-corrected
     { name = "func_800B6DFC", vram = 0x800b6dfc, size = 0x38 }, # c
     { name = "func_800B6E34", vram = 0x800b6e34, size = 0x194 }, # c
     { name = "func_800B6FC8", vram = 0x800b6fc8, size = 0x1d8 }, # c

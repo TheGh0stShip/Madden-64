@@ -248,8 +248,7 @@ address	kind	function	detail
 0x800DDC84	cross_branch	0x800DDC20	branch to 0x800DDD3C inside 0x800DDD10
 0x800DDD10	late_start	0x800DDD10	reads v0 set by the preceding bytes
 0x800DDD78	branch_outside	0x800DDD10	branch to 0x800DDBE0 outside any entry
-0x800DDEF4	in_text_data		0x1C bytes of non-code inside text
-0x800DDEF4	rejected_start		sweep seed: falls into the next function
+0x800DDEF4	confirmed_start	0x800DDEF4	linked 0x800DC654 has three direct callers and a complete counted clearing loop; 0x800DDF10 was the loop's return and delay slot
 0x800DE1A0	cross_branch	0x800DDFCC	branch to 0x800DE238 inside 0x800DE1FC
 0x800DE1B0	cross_branch	0x800DDFCC	branch to 0x800DE278 inside 0x800DE1FC
 0x800DE1D4	branch_to_entry	0x800DDFCC	branch into the start of 0x800DE1FC

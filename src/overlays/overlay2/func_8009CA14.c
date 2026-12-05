@@ -16,11 +16,11 @@ s16 func_8009D710(s32);
 s16 func_8009D82C(s32);
 s16 func_8009D948(s32);
 
-void func_8009CA20(s32 team, u32 kind, u8 *dst) {
-    s32 index;
+void func_8009CA14(s32 team, u32 kind, u8 *dst) {
+    s32 index = D_800C502C;
     Slot *slot;
 
-    slot = func_8009D69C(team, index);
+    slot = func_8009D69C(index, team);
     switch (kind) {
     case 0:
         func_8002E65C(dst, func_8009D6F0(slot->unk1));

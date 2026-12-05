@@ -1,4 +1,14 @@
 address	kind	function	detail
+0x8009DC40	confirmed_start	0x8009DC40	complete 0x2F8-byte C function at linked 0x8009951C
+0x800A13F8	confirmed_start	0x800A13F8	complete 0x2D8-byte C function at linked 0x8009CCD4
+0x800ACC04	confirmed_start	0x800ACC04	complete 0x7E0-byte C function at linked 0x800A84E0
+0x800AD124	merged_false_fragment	0x800ACC04	assembly reference block inside the complete function
+0x800AD184	merged_false_fragment	0x800ACC04	assembly reference block inside the complete function
+0x800AD36C	merged_false_fragment	0x800ACC04	assembly reference block inside the complete function
+0x800AD3A8	merged_false_fragment	0x800ACC04	assembly reference block inside the complete function
+0x800AF798	confirmed_start	0x800AF798	complete 0x25C-byte C function at linked 0x800AB074
+0x800AF858	merged_false_fragment	0x800AF798	assembly reference block inside the complete function
+0x800AF8E0	merged_false_fragment	0x800AF798	assembly reference block inside the complete function
 0x800B18A8	uncatalogued_head	0x800B18A8	stack-frame prologue begins here; the formerly separate rows through 0x800B1A80 are control-flow blocks sharing its saved-register frame and epilogue
 0x800B18DC	merged_false_fragment	0x800B18A8	uses s0-s3 and the stack frame established at 0x800B18A8
 0x800B1964	merged_false_fragment	0x800B18A8	control-flow block inside the 0x800B18A8 frame
@@ -483,14 +493,6 @@ address	kind	function	detail
 0x800ABCA0	late_start	0x800ABCA0	reads t0 set by the preceding bytes
 0x800ABD04	cross_branch	0x800ABCA0	branch to 0x800ABDA0 inside 0x800ABD44
 0x800ABD44	late_start	0x800ABD44	reads at set by the preceding bytes
-0x800ACC04	in_text_data		0x520 bytes of non-code inside text
-0x800AD184	late_start	0x800AD184	reads v0,t1 set by the preceding bytes
-0x800AD208	branch_outside	0x800AD184	branch to 0x800AD0E0 outside any entry
-0x800AD2A8	cross_branch	0x800AD184	branch to 0x800AD374 inside 0x800AD36C
-0x800AD2B4	cross_branch	0x800AD184	branch to 0x800AD374 inside 0x800AD36C
-0x800AD2BC	cross_branch	0x800AD184	branch to 0x800AD374 inside 0x800AD36C
-0x800AD3A8	cross_branch	0x800AD3A8	branch to 0x800AD280 inside 0x800AD184
-0x800AD3A8	late_start	0x800AD3A8	reads v0 set by the preceding bytes
 0x800AD3E4	in_text_data		0x20 bytes of non-code inside text
 0x800AD404	late_start	0x800AD404	reads v1,v0 set by the preceding bytes
 0x800AD418	branch_outside	0x800AD404	branch to 0x800AD4C4 outside any entry
@@ -548,8 +550,6 @@ address	kind	function	detail
 0x800AF254	cross_branch	0x800AF250	branch to 0x800AF320 inside 0x800AF304
 0x800AF2C8	in_text_data		0x3C bytes of non-code inside text
 0x800AF330	cross_branch	0x800AF304	branch to 0x800AEEB8 inside 0x800AEB2C
-0x800AF83C	branch_to_entry	0x800AF798	branch into the start of 0x800AF858
-0x800AF8E0	late_start	0x800AF8E0	reads v1,v0 set by the preceding bytes
 0x800AF9F4	in_text_data		0x3C bytes of non-code inside text
 0x800AF9F4	rejected_start		sweep seed: falls into the next function
 0x800B051C	cross_branch	0x800B0468	branch to 0x800B0C34 inside 0x800B0870
@@ -863,22 +863,13 @@ address	kind	function	detail
 0x800C1368	falls_through	0x800C1368	preceding code continues into this entry
 0x800C1538	in_text_data		0x44 bytes of non-code inside text
 0x800C15C4	in_text_data		0xDC bytes of non-code inside text
-0x800C16E0	in_text_data		0x158 bytes of non-code inside text
-0x800C1838	late_start	0x800C1838	reads v0,v1 set by the preceding bytes
-0x800C1A6C	branch_outside	0x800C1838	branch to 0x800C1808 outside any entry
-0x800C1A8C	shared_epilogue	0x800C1838	branch to epilogue at 0x800C1D84 in 0x800C1D58
-0x800C1AD8	cross_branch	0x800C1838	branch to 0x800C1D6C inside 0x800C1D58
-0x800C1B38	cross_branch	0x800C1838	branch to 0x800C1D6C inside 0x800C1D58
-0x800C1B54	cross_branch	0x800C1838	branch to 0x800C1D6C inside 0x800C1D58
-0x800C1BBC	branch_outside	0x800C1838	branch to 0x800C1C54 outside any entry
-0x800C1BCC	branch_to_entry	0x800C1838	branch into the start of 0x800C1BEC
-0x800C1BDC	branch_to_entry	0x800C1838	branch into the start of 0x800C1CD4
-0x800C1BEC	interior_alias	0x800C1BEC	label reached only by branches from 0x800C1BCC
-0x800C1C54	in_text_data		0x30 bytes of non-code inside text
-0x800C1C54	rejected_start		sweep seed: falls into the next function
-0x800C1C84	late_start	0x800C1C84	reads v1 set by the preceding bytes; not referenced
-0x800C1CD4	interior_alias	0x800C1CD4	label reached only by branches from 0x800C1BDC
-0x800C1D7C	cross_branch	0x800C1D58	branch to 0x800C1AAC inside 0x800C1838
+0x800C16E0	confirmed_start	0x800C16E0	complete 0x6D8-byte C function at linked 0x800BCFBC
+0x800C1838	merged_false_fragment	0x800C16E0	assembly reference block inside the complete function
+0x800C1BE0	merged_false_fragment	0x800C16E0	assembly reference block inside the complete function
+0x800C1BEC	merged_false_fragment	0x800C16E0	assembly reference block inside the complete function
+0x800C1C84	merged_false_fragment	0x800C16E0	assembly reference block inside the complete function
+0x800C1CD4	merged_false_fragment	0x800C16E0	assembly reference block inside the complete function
+0x800C1D58	merged_false_fragment	0x800C16E0	assembly reference block inside the complete function
 0x800C1E1C	in_text_data		0x30 bytes of non-code inside text
 0x800C1E58	in_text_data		0x60 bytes of non-code inside text
 0x800C1EC0	in_text_data		0x38 bytes of non-code inside text

@@ -172,7 +172,7 @@ functions = [
     { name = "func_8009DA94", vram = 0x8009da94, size = 0x8 }, # stub
     { name = "func_8009DA9C", vram = 0x8009da9c, size = 0xb4 }, # asm
     { name = "func_8009DB50", vram = 0x8009db50, size = 0xf0 }, # c
-    { name = "func_8009DC40", vram = 0x8009dc40, size = 0x2f8 }, # asm
+    { name = "func_8009DC40", vram = 0x8009dc40, size = 0x2f8 }, # c (linked 0x8009951C)
     { name = "func_8009DF38", vram = 0x8009df38, size = 0xe4 }, # c boundary-corrected
     { name = "func_8009E01C", vram = 0x8009e01c, size = 0x1c4 }, # rekey-genuine-row
     { name = "func_8009E1E0", vram = 0x8009e1e0, size = 0x118 }, # c
@@ -212,7 +212,7 @@ functions = [
     { name = "func_800A112C", vram = 0x800a112c, size = 0x54 }, # leaf
     { name = "func_800A1180", vram = 0x800a1180, size = 0x15c }, # c
     { name = "func_800A12DC", vram = 0x800a12dc, size = 0x11c }, # c
-    { name = "func_800A13F8", vram = 0x800a13f8, size = 0x2d8 }, # asm
+    { name = "func_800A13F8", vram = 0x800a13f8, size = 0x2d8 }, # c (linked 0x8009CCD4)
     { name = "func_800A1844", vram = 0x800a1844, size = 0x140 }, # asm
     { name = "func_800A1984", vram = 0x800a1984, size = 0x38 }, # asm
     { name = "func_800A19BC", vram = 0x800a19bc, size = 0xd8 }, # asm
@@ -368,10 +368,7 @@ functions = [
     { name = "func_800ACA0C", vram = 0x800aca0c, size = 0x120 }, # c
     { name = "func_800ACB2C", vram = 0x800acb2c, size = 0x74 }, # leaf
     { name = "func_800ACBA0", vram = 0x800acba0, size = 0x64 }, # c
-    { name = "func_800AD124", vram = 0x800ad124, size = 0x60 }, # asm
-    { name = "func_800AD184", vram = 0x800ad184, size = 0x1e8 }, # asm
-    { name = "func_800AD36C", vram = 0x800ad36c, size = 0x3c }, # asm
-    { name = "func_800AD3A8", vram = 0x800ad3a8, size = 0x3c }, # asm
+    { name = "func_800ACC04", vram = 0x800acc04, size = 0x7e0 }, # c (linked 0x800A84E0)
     { name = "func_800AD3E4", vram = 0x800ad3e4, size = 0x1c8 }, # uncatalogued-head
     { name = "func_800AD5AC", vram = 0x800ad5ac, size = 0x100 }, # c boundary-corrected
     { name = "func_800AD6AC", vram = 0x800ad6ac, size = 0x54 }, # c
@@ -414,9 +411,7 @@ functions = [
     { name = "func_800AF5F8", vram = 0x800af5f8, size = 0x1c }, # leaf
     { name = "func_800AF614", vram = 0x800af614, size = 0xc0 }, # c
     { name = "func_800AF6D4", vram = 0x800af6d4, size = 0xc4 }, # c
-    { name = "func_800AF798", vram = 0x800af798, size = 0xc0 }, # asm
-    { name = "func_800AF858", vram = 0x800af858, size = 0x88 }, # asm
-    { name = "func_800AF8E0", vram = 0x800af8e0, size = 0x114 }, # asm
+    { name = "func_800AF798", vram = 0x800af798, size = 0x25c }, # c (linked 0x800AB074)
     { name = "func_800AF9F4", vram = 0x800af9f4, size = 0x11c }, # c boundary-corrected
     { name = "func_800AFB10", vram = 0x800afb10, size = 0xa0 }, # c
     { name = "percent_suffix_append", vram = 0x800afbb0, size = 0x54 }, # C
@@ -656,12 +651,7 @@ functions = [
     { name = "func_800C15C4", vram = 0x800c15c4, size = 0xf8 }, # c boundary-corrected
     { name = "func_800C16BC", vram = 0x800c16bc, size = 0x14 }, # leaf
     { name = "func_800C16D0", vram = 0x800c16d0, size = 0x10 }, # c
-    { name = "func_800C1838", vram = 0x800c1838, size = 0x3a8 }, # asm
-    { name = "call_800BD634_zero", vram = 0x800c1be0, size = 0xc }, # asm
-    { name = "func_800C1BEC", vram = 0x800c1bec, size = 0x68 }, # asm
-    { name = "func_800C1C84", vram = 0x800c1c84, size = 0x50 }, # asm
-    { name = "func_800C1CD4", vram = 0x800c1cd4, size = 0x84 }, # asm
-    { name = "func_800C1D58", vram = 0x800c1d58, size = 0x60 }, # asm
+    { name = "func_800C16E0", vram = 0x800c16e0, size = 0x6d8 }, # c (linked 0x800BCFBC)
     { name = "func_800C1DB8", vram = 0x800c1db8, size = 0x38 }, # leaf
     { name = "func_800C1DF0", vram = 0x800c1df0, size = 0x2c }, # leaf
     { name = "func_800C1E1C", vram = 0x800c1e1c, size = 0x3c }, # c boundary-corrected

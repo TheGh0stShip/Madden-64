@@ -13,6 +13,7 @@ typedef struct {
 typedef struct { u8 v; } ByteS;
 
 extern u8 D_80087960;
+extern u16 D_80087962;
 extern u8 D_80087965;
 extern u8 D_80087966;
 extern u8 D_80087967;
@@ -38,8 +39,8 @@ void func_800B3558(s32, s32, Unk800B3088 *, s32);
 void func_800B3700(s32, s32, Unk800B3088 *, s32);
 void func_800D5C1C(s32, Unk800B3088 *, void *);
 
-void func_800B3088(Unk800B3088 *arg0) {
-    s32 mode;
+void func_800B3080(Unk800B3088 *arg0) {
+    s32 mode = D_80087962;
 
     switch (mode) {
     case 180:

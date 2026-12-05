@@ -35,8 +35,8 @@ extern void *D_800C3A90[][3][22];
 extern void *D_800C3CA0[22];
 extern u16 D_800C5016;
 
-void func_800B6C90(void *arg0) {
-    s16 value;
+void func_800B6C88(void *arg0) {
+    s16 value = D_800C5016;
     StateB6C90 *state;
     TeamB6C90 *team;
     s32 handle;

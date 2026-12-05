@@ -22,13 +22,14 @@ extern s32 D_8008931C;
 extern void *D_800C3A18;
 extern void *D_800C3A20;
 extern u16 D_800C4EE0;
+extern void *D_800C5094;
 extern u16 D_800C5CD8;
 
-void func_800B2D5C(s32 arg0) {
+void func_800B2D54(s32 arg0) {
     s32 value;
     void *state;
 
-    func_80032F3C(0);
+    func_80032F3C(0, D_800C5094);
     state = func_800DD634();
     D_800892B4 = D_800C5CD8;
     func_80017C24(FIELD(D_80087938, s32, 0x50));

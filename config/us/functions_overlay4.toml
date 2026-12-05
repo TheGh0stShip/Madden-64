@@ -240,7 +240,7 @@ functions = [
     { name = "func_800DDE00", vram = 0x800dde00, size = 0x60 }, # c
     { name = "func_800DDE60", vram = 0x800dde60, size = 0x44 }, # leaf
     { name = "func_800DDEA4", vram = 0x800ddea4, size = 0x50 }, # leaf
-    { name = "func_800DDF10", vram = 0x800ddf10, size = 0x8 }, # stub
+    { name = "func_800DDEF4", vram = 0x800ddef4, size = 0x24 }, # c boundary-corrected
     { name = "func_800DDF18", vram = 0x800ddf18, size = 0xb4 }, # c
     { name = "func_800DDFCC", vram = 0x800ddfcc, size = 0x2c8 }, # merged-false-fragments
     { name = "func_800DE294", vram = 0x800de294, size = 0x3b0 }, # uncatalogued-head
