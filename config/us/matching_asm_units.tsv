@@ -17,7 +17,6 @@
 0xCB08	0x358	src/code/display_frame_context_initialize.s	-O2 -G0 -mips3 -mgp32 -mfp32	f9b465a7804ab800a612b84ce4ed14db0f4b3861266749e45976cdaf0bcab16f
 0x11878	0x5B0	src/code/display_scene_render.s	-O2 -G0 -mips3 -mgp32 -mfp32	adb6a1bbbf7e8e055b979de41bf349a877ef7a8d2510eccda5c73bc36e205316
 0x16CC4	0x4DC	src/code/resource_stream_decode.s	-O2 -G0 -mips3 -mgp32 -mfp32	013790c958fb87843e64c65cd9b77762cda321e368ef2344fb7ffedbd9db9465
-0x30538	0x330	src/code/bitstream_record_decode.s	-O2 -G0 -mips3 -mgp32 -mfp32	293141820cae715f5d34fba3254c8644f3afb608b7539251ed7db73760f9926a
 0x1D68C	0x5FC	src/code/ui_text_block_render.s	-O2 -G0 -mips3 -mgp32 -mfp32	a28d396cadc704c53621bf93af7871a4ae0db1461d8ef8d366374ea9833730e1
 0x1E690	0x508	src/code/ui_text_layout_forward.s	-O2 -G0 -mips3 -mgp32 -mfp32	79557dffbe6289089b3a91e444df3f316e1828d31a79b716f99c434fb38e1e45
 0x1EB98	0x518	src/code/ui_text_layout_reverse.s	-O2 -G0 -mips3 -mgp32 -mfp32	92a03370be82eb1c3a0f4e060559bc29658722b6f002b3e47c3663dd1dbe9470

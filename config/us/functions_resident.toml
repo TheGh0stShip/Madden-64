@@ -559,7 +559,7 @@ functions = [
     { name = "runtime_command_update", vram = 0x8002f594, size = 0x2a4 }, # asm
     { name = "global_runtime_state_initialize", vram = 0x8002f838, size = 0xf8 }, # c
     { name = "func_8002F930", vram = 0x8002f930, size = 0x8 }, # stub
-    { name = "bitstream_record_decode", vram = 0x8002f938, size = 0x330 }, # asm
+    { name = "bitstream_record_decode", vram = 0x8002f938, size = 0x330 }, # c
     { name = "runtime_command_finalize", vram = 0x8002fc68, size = 0x1a8 }, # asm
     { name = "func_8002FE10", vram = 0x8002fe10, size = 0x48 }, # c
     { name = "func_8002FE58", vram = 0x8002fe58, size = 0x4c }, # c
