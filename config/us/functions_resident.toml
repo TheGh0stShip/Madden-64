@@ -370,7 +370,7 @@ functions = [
     { name = "menu_slots_threshold_update", vram = 0x800209bc, size = 0xac }, # c
     { name = "menu_selection_confirm", vram = 0x80020a68, size = 0x80 }, # asm
     { name = "menu_option_dispatch", vram = 0x80020ae8, size = 0x90 }, # c
-    { name = "menu_screen_update", vram = 0x80020b78, size = 0x500 }, # asm
+    { name = "menu_screen_update", vram = 0x80020b78, size = 0x500 }, # c
     { name = "menu_input_activation_update", vram = 0x80021078, size = 0x104 }, # c
     { name = "menu_input_poll", vram = 0x8002117c, size = 0xa0 }, # c
     { name = "game_mode_update", vram = 0x8002121c, size = 0x1c8 }, # asm
@@ -740,7 +740,7 @@ functions = [
     { name = "func_800373B4", vram = 0x800373b4, size = 0xfc }, # c
     { name = "func_800374B0", vram = 0x800374b0, size = 0x40 }, # leaf
     { name = "frame_attribute_set", vram = 0x800374f0, size = 0xa4 }, # c
-    { name = "audio_voice_update", vram = 0x80037594, size = 0x568 }, # asm
+    { name = "audio_voice_update", vram = 0x80037594, size = 0x568 }, # c
     { name = "func_80037AFC", vram = 0x80037afc, size = 0x3c }, # leaf
     { name = "audio_record_remap", vram = 0x80037b38, size = 0xf4 }, # c
     { name = "func_80037C2C", vram = 0x80037c2c, size = 0x108 }, # c

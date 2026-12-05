@@ -19,12 +19,10 @@
 0x1E690	0x508	src/code/ui_text_layout_forward.s	-O2 -G0 -mips3 -mgp32 -mfp32	79557dffbe6289089b3a91e444df3f316e1828d31a79b716f99c434fb38e1e45
 0x1EB98	0x518	src/code/ui_text_layout_reverse.s	-O2 -G0 -mips3 -mgp32 -mfp32	92a03370be82eb1c3a0f4e060559bc29658722b6f002b3e47c3663dd1dbe9470
 0x20908	0x4B0	src/code/menu_player_state_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	7cf76afec18d4f470d14ad7f13ada531cf62d2a411f17defabee73a39a33fdbc
-0x21778	0x500	src/code/menu_screen_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	a22be73d74c2053add03cc95a312dd9e3397503be160e515867407108784b7f9
 0x26ED0	0x1608	src/code/gameplay_event_dispatch.s	-O2 -G0 -mips3 -mgp32 -mfp32	a2a455d3b3234fb80631784fc5e62c865f63ef9b041f523955c2e723ecc85fda
 0x19140	0x1258	src/code/ui_scene_render.s	-O2 -G0 -mips3 -mgp32 -mfp32	cc5d2902d9874ce4437a85cbbafcfe11bd5496c90a6c6ee7d38d169c4407375c
 0x1C804	0x840	src/code/ui_resource_render.s	-O2 -G0 -mips3 -mgp32 -mfp32	cfc5b16f09ff577675ac008c9c4af607ee40091cdd278cbd332c483b016d8642
 0x224D4	0x604	src/code/game_session_initialize.s	-O2 -G0 -mips3 -mgp32 -mfp32	1211479c47001b386db964b39a88ad29117e54cce72f6528cefac932977127bc
-0x38194	0x568	src/code/audio_voice_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	c901e4237158096c6dec79b9f7f0db7a565ccc237f8dd19ff73685799eda4d9b
 0x10534	0x1070	src/code/display_object_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	2b8d50ecd697654af8797b353ff0ab83018aff665d1debd7177e159846ef7892
 0x12764	0xC50	src/code/render_command_dispatch.s	-O2 -G0 -mips3 -mgp32 -mfp32	c4344c589a0abeb25c7558f71c7e842a767e4d05ad194d2d79ee5576bc17e9e5
 0xFC38	0x294	src/code/object_resource_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	522575978ca10ad3c658dfbf37587fd7df443ca4a8c18e1c8897346b096093bc
