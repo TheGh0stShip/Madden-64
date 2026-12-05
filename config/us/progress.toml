@@ -11,7 +11,7 @@ total_functions = 3234
 
 [progress]
 matched_data = 155472
-matched_functions = 3056
+matched_functions = 3059
 loader_manifests = [
   "config/us/matching_loader_kmc_units.tsv",
   "config/us/matching_loader_asm_units.tsv",

@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,290 source units and match 801,650 bytes of the
+The ranges below link from 2,293 source units and match 805,786 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -108,7 +108,7 @@ data source independently for companion tables that lie outside those ranges.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
-| Resident | [263 linked ranges](../config/us/linked_resident_windows.tsv) | 795 | 231,204 |
+| Resident | [263 linked ranges](../config/us/linked_resident_windows.tsv) | 797 | 232,084 |
 | Overlay 1 | [111 linked ranges](../config/us/linked_overlay1_windows.tsv) | 347 | 150,088 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
 | Overlay 4 | [58 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 132 | 42,784 |
@@ -119,7 +119,7 @@ data source independently for companion tables that lie outside those ranges.
 | Overlay 4 | `0x800DC604–0x800DC653` | 1 | 80 |
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
-| Overlay 5 | [3 linked ranges](../config/us/linked_overlay5_windows.tsv) | 45 | 14,284 |
+| Overlay 5 | [4 linked ranges](../config/us/linked_overlay5_windows.tsv) | 46 | 17,540 |
 | Overlay 5 | `0x800C5F50–0x800C616C` | 1 | 541 |
 | Overlay 5 | `0x800C6170–0x800C8593` | 23 | 9,252 |
 | Overlay 5 | `0x800C8598–0x800C8DAB` | 19 | 2,068 |
@@ -138,6 +138,10 @@ data source independently for companion tables that lie outside those ranges.
 
 The resident range starting at `0x8002BE5C` checks four independently
 compiled switch tables totaling 164 bytes.
+
+The resident range starting at `0x8001E4B0` includes both matching
+menu glyph writers. Each keeps the sampled pixel as an unsigned 16-bit
+value before updating either nibble of the destination.
 
 The resident window starting at `0x80036540` includes the packed-record
 reader and its caller. The caller selects the packed path using the
@@ -191,6 +195,11 @@ The Overlay 5 range starting at `0x800E12A0` checks four resident slices
 totaling 116 bytes. The result selector owns an 11-entry switch table at
 `0x80002EF8`. The compiler also emits four trailing alignment bytes, so the
 manifest declares the table's 44 owned bytes.
+
+The Overlay 5 initializer at `0x800D6BA4` checks its 32-byte initializer
+against the resident object at `0x800021E0`. The selected-resource pointer
+has one slot, and the manifest records the compiler options needed to
+preserve the two field readbacks during resource setup.
 
 In the early Overlay 5 ranges, the constructor at `0x800C925C` establishes
 the `D_8008512C` resource pointer that the release routine reads. The
