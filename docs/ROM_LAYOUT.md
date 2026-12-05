@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,251 source units and match 758,807 bytes of the
+The ranges below link from 2,253 source units and match 762,631 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -107,7 +107,7 @@ resident data source independently for each compiler-generated companion table.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
-| Resident | [265 linked ranges](../config/us/linked_resident_windows.tsv) | 789 | 229,372 |
+| Resident | [266 linked ranges](../config/us/linked_resident_windows.tsv) | 790 | 229,708 |
 | Overlay 1 | [112 linked ranges](../config/us/linked_overlay1_windows.tsv) | 344 | 149,652 |
 | Overlay 2 | `0x8008B8E8–0x8008B917` | 1 | 48 |
 | Overlay 2 | `0x8008B9FC–0x8008BA57` | 1 | 92 |
@@ -139,7 +139,7 @@ resident data source independently for each compiler-generated companion table.
 | Overlay 4 | `0x800DC604–0x800DC653` | 1 | 80 |
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
-| Overlay 5 | [2 additional linked ranges](../config/us/linked_overlay5_windows.tsv) | 3 | 1,464 |
+| Overlay 5 | [3 linked ranges](../config/us/linked_overlay5_windows.tsv) | 45 | 14,284 |
 | Overlay 5 | `0x800C5F50–0x800C616C` | 1 | 541 |
 | Overlay 5 | `0x800C6170–0x800C8593` | 23 | 9,252 |
 | Overlay 5 | `0x800C8598–0x800C8DAB` | 19 | 2,068 |
@@ -154,7 +154,6 @@ resident data source independently for each compiler-generated companion table.
 | Overlay 5 | `0x800DE900–0x800E0B63` | 50 | 8,804 |
 | Overlay 5 | `0x800E0B68–0x800E10D3` | 10 | 1,388 |
 | Overlay 5 | `0x800E10D8–0x800E129B` | 3 | 452 |
-| Overlay 5 | `0x800E12A0–0x800E3713` | 41 | 9,332 |
 | Overlay 5 | `0x800E44B4–0x800E7C15` | 1 | 14,178 |
 
 The resident range starting at `0x8002BE5C` checks four independently
