@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 873 source units and match 319,719 bytes of the
+The ranges below link from 874 source units and match 319,935 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -129,8 +129,7 @@ linking, for the byte comparison.
 | Overlay 2 | `0x8008C3A4–0x8008C3A5` | 1 | 2 |
 | Overlay 2 | `0x8008C3A8–0x8008CE93` | 2 | 2,796 |
 | Overlay 2 | `0x8008CE98–0x8008CEAD` | 1 | 22 |
-| Overlay 2 | `0x8008CEB0–0x8009652B` | 101 | 38,524 |
-| Overlay 2 | `0x80096604–0x80099DF7` | 30 | 14,324 |
+| Overlay 2 | `0x8008CEB0–0x80099DF7` | 132 | 53,064 |
 | Overlay 2 | `0x8009AC70–0x800BD8C7` | 434 | 142,424 |
 | Overlay 4 | `0x800C6AD4–0x800C6FB3` | 1 | 1,248 |
 | Overlay 4 | `0x800CC5C4–0x800CCA7B` | 7 | 1,208 |
@@ -153,10 +152,12 @@ linking, for the byte comparison.
 | Overlay 5 | `0x800E2B44–0x800E3713` | 1 | 3,024 |
 | Overlay 5 | `0x800E44B4–0x800E7C15` | 1 | 14,178 |
 
-The Overlay 2 windows around `0x8009652C` link using declared symbols and
-compiler-built resident switch tables. The intervening routine still needs a
-source-link binding for `D_8008796F`. A separate Overlay 2 window starting
-at `0x8009AC70` links through the last declared text span using 49 independently
+The Overlay 2 range through `0x80099DF7` links using declared symbols and
+seven independently compiled initialized slices totaling 340 bytes.
+The settings routine at `0x8009652C` reads offset `0xF` through the same
+40-byte record that the adjacent load and save routines copy. A separate
+Overlay 2 window starting at `0x8009AC70` links through the last declared
+text span using 49 independently
 checked initialized slices totaling 3,123 bytes. The Overlay 5 routine at `0x800D5918`
 has a complete function frame and reads a fifth argument from the caller stack.
 Its caller remains unresolved in the surveyed images. The source link
