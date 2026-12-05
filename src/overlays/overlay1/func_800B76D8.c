@@ -51,7 +51,9 @@ void func_800A3164(void);
 void func_800B5028(u16);
 void func_800BF1C8(void);
 void func_8000CB78(u8 *, u32, u32);
-void func_800A2F10(Rec *, s32, s32, s32);
+struct Object;
+/* Catalogue func_800A7634, linked at 0x800A2F10 in Overlay 1. */
+void overlay1_object_set_state(struct Object *, s16, s16, s16);
 
 void func_800B2FB4(void) {
     D_80087AC4 = D_800718E8->unk_8;
@@ -79,5 +81,5 @@ void func_800B2FB4(void) {
     D_8007A234 = D_8008A5E0.unk_34;
     func_8000CB78((u8 *)D_80088090, (u32)func_800A3164, (u32)&D_8008A5E0);
     D_8008A5E0.unk_14 = D_80088090;
-    func_800A2F10(&D_8008A5E0, 0, 7, 0);
+    overlay1_object_set_state((struct Object *)&D_8008A5E0, 0, 7, 0);
 }

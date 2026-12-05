@@ -29,6 +29,25 @@ address	kind	function	detail
 0x8009AD68	merged_false_fragment	0x8009A760	assembly reference block inside the complete function
 0x8009DC40	confirmed_start	0x8009DC40	complete 0x2F8-byte C function at linked 0x8009951C
 0x800A13F8	confirmed_start	0x800A13F8	complete 0x2D8-byte C function at linked 0x8009CCD4
+0x800A27F0	confirmed_start	0x800A27F0	complete 0x88C-byte C function at linked 0x8009E0CC
+0x800A2800	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2834	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A289C	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A29C0	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A29E8	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2BAC	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2C98	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2CD0	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2D44	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2DB8	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2DFC	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2E24	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2E4C	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2E58	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2EB4	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2F10	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A2FF0	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
+0x800A3004	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
 0x800A36D0	confirmed_start	0x800A36D0	complete 0x21C-byte C function at linked 0x8009EFAC
 0x800A3704	merged_false_fragment	0x800A36D0	assembly reference block inside the complete function
 0x800ACC04	confirmed_start	0x800ACC04	complete 0x7E0-byte C function at linked 0x800A84E0
@@ -281,43 +300,6 @@ address	kind	function	detail
 0x800A269C	in_text_data		0x130 bytes of non-code inside text
 0x800A269C	rejected_start		sweep seed: falls into the next function
 0x800A27CC	late_start	0x800A27CC	reads v0 set by the preceding bytes
-0x800A27F0	in_text_data		0x10 bytes of non-code inside text
-0x800A2800	late_start	0x800A2800	reads v0 set by the preceding bytes
-0x800A287C	branch_to_entry	0x800A2834	branch into the start of 0x800A289C
-0x800A28F4	cross_branch	0x800A289C	branch to 0x800A2C2C inside 0x800A2BAC
-0x800A296C	cross_branch	0x800A289C	branch to 0x800A29EC inside 0x800A29E8
-0x800A29C0	late_start	0x800A29C0	reads v0,v1 set by the preceding bytes
-0x800A29D8	cross_branch	0x800A29C0	branch to 0x800A29EC inside 0x800A29E8
-0x800A29E8	late_start	0x800A29E8	reads at,v0 set by the preceding bytes
-0x800A2AA0	cross_branch	0x800A29E8	branch to 0x800A2BB8 inside 0x800A2BAC
-0x800A2AB0	cross_branch	0x800A29E8	branch to 0x800A2BB8 inside 0x800A2BAC
-0x800A2AC0	cross_branch	0x800A29E8	branch to 0x800A2BB8 inside 0x800A2BAC
-0x800A2B3C	branch_to_entry	0x800A29E8	branch into the start of 0x800A2BAC
-0x800A2C3C	cross_branch	0x800A2BAC	branch to 0x800A2CB8 inside 0x800A2C98
-0x800A2C84	cross_branch	0x800A2BAC	branch to 0x800A2CB8 inside 0x800A2C98
-0x800A2C98	late_start	0x800A2C98	reads at,v0,v1 set by the preceding bytes
-0x800A2CC8	cross_branch	0x800A2C98	branch to 0x800A2E20 inside 0x800A2DFC
-0x800A2CD0	cross_branch	0x800A2CD0	branch to 0x800A2D68 inside 0x800A2D44
-0x800A2CD0	late_start	0x800A2CD0	reads v0 set by the preceding bytes
-0x800A2D00	cross_branch	0x800A2CD0	branch to 0x800A2D4C inside 0x800A2D44
-0x800A2D14	cross_branch	0x800A2CD0	branch to 0x800A2D4C inside 0x800A2D44
-0x800A2D44	late_start	0x800A2D44	reads v1 set by the preceding bytes
-0x800A2D74	cross_branch	0x800A2D44	branch to 0x800A2E20 inside 0x800A2DFC
-0x800A2DAC	cross_branch	0x800A2D44	branch to 0x800A2DF8 inside 0x800A2DB8
-0x800A2DB8	late_start	0x800A2DB8	reads v0 set by the preceding bytes
-0x800A2DFC	late_start	0x800A2DFC	reads v0 set by the preceding bytes
-0x800A2E24	late_start	0x800A2E24	reads v1 set by the preceding bytes
-0x800A2E38	cross_branch	0x800A2E24	branch to 0x800A2E5C inside 0x800A2E58
-0x800A2E48	cross_branch	0x800A2E24	branch to 0x800A2E5C inside 0x800A2E58
-0x800A2E90	cross_branch	0x800A2E58	branch to 0x800A2EC4 inside 0x800A2EB4
-0x800A2EA4	cross_branch	0x800A2E58	branch to 0x800A2EC4 inside 0x800A2EB4
-0x800A2EB4	late_start	0x800A2EB4	reads v0 set by the preceding bytes
-0x800A2EF4	cross_branch	0x800A2EB4	branch to 0x800A2F78 inside 0x800A2F10
-0x800A2F04	cross_branch	0x800A2EB4	branch to 0x800A2F78 inside 0x800A2F10
-0x800A2F10	late_start	0x800A2F10	reads v0,v1 set by the preceding bytes
-0x800A2FF0	cross_branch	0x800A2FF0	branch to 0x800A3014 inside 0x800A3004
-0x800A2FF0	late_start	0x800A2FF0	reads v0,v1 set by the preceding bytes
-0x800A3004	late_start	0x800A3004	reads v0 set by the preceding bytes
 0x800A3238	in_text_data		0x24 bytes of non-code inside text
 0x800A3238	rejected_start		sweep seed: falls into the next function
 0x800A325C	falls_through	0x800A325C	preceding code continues into this entry
