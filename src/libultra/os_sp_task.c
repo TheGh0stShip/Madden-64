@@ -66,3 +66,9 @@ void osSpTaskLoad(OSTask* input) {
                              task->t.ucode_boot_size) == -1) {
     }
 }
+
+void osSpTaskStartGo(OSTask* task) {
+    while (__osSpDeviceBusy()) {
+    }
+    __osSpSetStatus(0x125);
+}

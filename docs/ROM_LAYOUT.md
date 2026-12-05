@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 3,039 source units and match 1,124,093 bytes of the
+The ranges below link from 3,038 source units and match 1,124,097 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -114,8 +114,8 @@ ledger. Resident data-pointer bindings are scoped to the compiled source
 that declares each pointer. Their fixture-checking replay covered 2,450
 relocations across the original resident record and all four composites.
 The link itself uses the declared addresses and compiles every emitted byte.
-The [alignment ledger](../config/us/linked_text_alignment.tsv) adds 384 bytes
-emitted after 56 verified function bodies. Each linked digest covers the
+The [alignment ledger](../config/us/linked_text_alignment.tsv) adds 388 bytes
+emitted after 57 verified code units. Each linked digest covers the
 compiled body and its observed alignment. Function bodies and C progress
 retain their original verified extents. The [section placement ledger](../config/us/linked_section_padding.tsv)
 adds 55 bytes across the resident image and Overlays 1, 2, and 4. The link
@@ -133,7 +133,7 @@ resolve each pointer within its compiled object's extent.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | [2 linked ranges](../config/us/linked_boot_windows.tsv) | 7 | 700 |
-| Resident | [69 linked ranges](../config/us/linked_resident_windows.tsv) | 1,229 | 442,172 |
+| Resident | [68 linked ranges](../config/us/linked_resident_windows.tsv) | 1,228 | 442,176 |
 | Overlay 1 | [19 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,028 |
 | Overlay 2 | [6 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,982 |
 | Overlay 4 | [25 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,696 |
@@ -351,7 +351,13 @@ bootstrap follows, including its final alignment.
 [SN Systems ELF conversion documentation](https://ultra64.ca/files/documentation/sn-systems/SN_Systems_PC_Development_System_for_the_Nintendo_64.pdf#page=32). All three SDK 1.21 graphics
 programs then link from their [RSP assembly sources](assembly-provenance.md)
 at `0x80050F78..0x80054768`. The source build keeps RSP execution addresses
-separate from resident storage placement.
+separate from resident storage placement. The combined SP task source emits
+the original four-byte compiler tail at `0x8004D9E4..0x8004D9E8`. The
+original Nintendo IRIX 2.0I `sptask.o` and `bcopy.o` together match
+`0x8004D6F8..0x8004DCF8` after relocation, with the zeros already in
+the task object's text section. The source retains the original function
+boundaries and leaves C byte credit unchanged.
+[Nintendo IRIX SDK archive](https://ultra64.ca/resources/software-test/).
 The expanded program rows
 sum to 1,237,968 bytes including the loader, and the code/data split above sums
 to the same value.
