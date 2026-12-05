@@ -44,9 +44,9 @@ heuristic boundary catalogues and are not equivalent measures.
 | Module | Functions | Matched | Candidate bytes | Matched bytes |
 |---|---:|---:|---:|---:|
 | boot_loader | 5 | 0 | 632 | 0 |
-| overlay_1 | 732 | 523 | 213,984 | 157,132 |
-| overlay_2 | 567 | 545 | 199,132 | 161,348 |
-| overlay_4 | 340 | 261 | 123,716 | 79,096 |
+| overlay_1 | 729 | 527 | 215,444 | 159,396 |
+| overlay_2 | 567 | 548 | 199,148 | 164,456 |
+| overlay_4 | 336 | 262 | 123,972 | 80,040 |
 | overlay_5 | 380 | 356 | 123,640 | 91,104 |
 | resident | 1,361 | 1,239 | 378,060 | 298,172 |
 
@@ -54,22 +54,22 @@ heuristic boundary catalogues and are not equivalent measures.
 
 | Function bytes | Candidates | Unmatched | Candidate bytes | Unmatched bytes |
 |---|---:|---:|---:|---:|
-| 000-0016 | 243 | 36 | 2,824 | 476 |
-| 000-0032 | 177 | 35 | 4,680 | 900 |
-| 000-0064 | 414 | 35 | 20,604 | 1,692 |
-| 000-0128 | 652 | 51 | 61,864 | 5,040 |
-| 000-0256 | 740 | 59 | 137,980 | 11,148 |
-| 000-0512 | 658 | 89 | 240,496 | 34,352 |
-| 000-1024 | 320 | 88 | 225,376 | 64,520 |
-| 1025+ | 181 | 68 | 345,340 | 134,184 |
+| 000-0016 | 243 | 35 | 2,836 | 472 |
+| 000-0032 | 174 | 32 | 4,604 | 824 |
+| 000-0064 | 412 | 33 | 20,500 | 1,588 |
+| 000-0128 | 650 | 49 | 61,680 | 4,856 |
+| 000-0256 | 737 | 56 | 137,416 | 10,584 |
+| 000-0512 | 659 | 89 | 240,932 | 34,352 |
+| 000-1024 | 322 | 85 | 227,580 | 62,128 |
+| 1025+ | 181 | 67 | 345,348 | 132,924 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 161
 - Matched-to-unmatched transferable families retained: 0
 - Conservative unmatched queue entries retained: 0
 - Program-region code bytes: 1,082,496
-- Bytes assigned to provisional candidate bodies: 1,039,164
-- Code bytes outside provisional candidate bodies: 43,332
+- Bytes assigned to provisional candidate bodies: 1,040,896
+- Code bytes outside provisional candidate bodies: 41,600
 
 Exact duplicate families with both matched and unmatched members are
 the first source-reuse targets. The conservative queue additionally
@@ -81,9 +81,9 @@ register dependency, and no contradictory boundary finding.
 | Module | Sweep candidates | Published candidates | Gap ranges | Gap bytes | Contradictory findings |
 |---|---:|---:|---:|---:|---:|
 | resident | 1,361 | 1,361 | 2 | 14,536 | 12 |
-| overlay_1 | 1,203 | 732 | 87 | 14,340 | 1,175 |
+| overlay_1 | 1,203 | 729 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
-| overlay_4 | 466 | 340 | 33 | 5,208 | 489 |
+| overlay_4 | 466 | 336 | 33 | 5,208 | 489 |
 | overlay_5 | 408 | 380 | 1 | 16 | 75 |
 
 These findings are an audit queue, not additional progress. They include

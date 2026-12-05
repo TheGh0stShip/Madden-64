@@ -190,13 +190,7 @@ address	kind	function	detail
 0x800DB4B0	in_text_data		0xA4 bytes of non-code inside text
 0x800DB4B0	rejected_start		sweep seed: falls into the next function
 0x800DB554	late_start	0x800DB554	reads v0 set by the preceding bytes
-0x800DB670	in_text_data		0x60 bytes of non-code inside text
-0x800DB670	rejected_start		sweep seed: falls into the next function
-0x800DB6EC	in_text_data		0x4C bytes of non-code inside text
-0x800DB738	late_start	0x800DB738	reads v1 set by the preceding bytes
-0x800DB74C	in_text_data		0x54 bytes of non-code inside text
-0x800DB7A0	falls_through	0x800DB7A0	preceding code continues into this entry
-0x800DB7D4	late_start	0x800DB7D4	reads v0,v1 set by the preceding bytes
+0x800DB670	confirmed_start	0x800DB670	resident dispatch pointer at 0x80072A40 targets linked 0x800D9DD0; compiler-matched frame and return through 0x800DBA20 subsume five former interior candidates
 0x800DBF08	in_text_data		0x30 bytes of non-code inside text
 0x800DBF08	rejected_start		sweep seed: falls into the next function
 0x800DBF38	falls_through	0x800DBF38	preceding code continues into this entry

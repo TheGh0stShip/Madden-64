@@ -181,22 +181,22 @@
         "matched_bytes": 0
       },
       "overlay_1": {
-        "functions": 732,
-        "bytes": 213984,
-        "matched_functions": 523,
-        "matched_bytes": 157132
+        "functions": 729,
+        "bytes": 215444,
+        "matched_functions": 527,
+        "matched_bytes": 159396
       },
       "overlay_2": {
         "functions": 567,
-        "bytes": 199132,
-        "matched_functions": 545,
-        "matched_bytes": 161348
+        "bytes": 199148,
+        "matched_functions": 548,
+        "matched_bytes": 164456
       },
       "overlay_4": {
-        "functions": 340,
-        "bytes": 123716,
-        "matched_functions": 261,
-        "matched_bytes": 79096
+        "functions": 336,
+        "bytes": 123972,
+        "matched_functions": 262,
+        "matched_bytes": 80040
       },
       "overlay_5": {
         "functions": 380,
@@ -214,9 +214,9 @@
     "catalogue_status": {
       "provisional": true,
       "program_code_bytes": 1082496,
-      "catalogue_body_bytes": 1039164,
-      "code_bytes_outside_catalogue_bodies": 43332,
-      "catalogue_candidates": 3385,
+      "catalogue_body_bytes": 1040896,
+      "code_bytes_outside_catalogue_bodies": 41600,
+      "catalogue_candidates": 3378,
       "boundary_audits": {
         "resident": {
           "text_bytes": 411132,
@@ -234,7 +234,7 @@
         "overlay_1": {
           "text_bytes": 1048576,
           "sweep_candidates": 1203,
-          "catalogue_candidates": 732,
+          "catalogue_candidates": 729,
           "in_text_data_ranges": 87,
           "in_text_data_bytes": 14340,
           "findings": {
@@ -267,7 +267,7 @@
         "overlay_4": {
           "text_bytes": 132728,
           "sweep_candidates": 466,
-          "catalogue_candidates": 340,
+          "catalogue_candidates": 336,
           "in_text_data_ranges": 33,
           "in_text_data_bytes": 5208,
           "findings": {
@@ -303,51 +303,51 @@
     "size_buckets": {
       "000-0016": {
         "functions": 243,
-        "bytes": 2824,
-        "matched_functions": 207,
-        "matched_bytes": 2348
+        "bytes": 2836,
+        "matched_functions": 208,
+        "matched_bytes": 2364
       },
       "000-0032": {
-        "functions": 177,
-        "bytes": 4680,
+        "functions": 174,
+        "bytes": 4604,
         "matched_functions": 142,
         "matched_bytes": 3780
       },
       "000-0064": {
-        "functions": 414,
-        "bytes": 20604,
+        "functions": 412,
+        "bytes": 20500,
         "matched_functions": 379,
         "matched_bytes": 18912
       },
       "000-0128": {
-        "functions": 652,
-        "bytes": 61864,
+        "functions": 650,
+        "bytes": 61680,
         "matched_functions": 601,
         "matched_bytes": 56824
       },
       "000-0256": {
-        "functions": 740,
-        "bytes": 137980,
+        "functions": 737,
+        "bytes": 137416,
         "matched_functions": 681,
         "matched_bytes": 126832
       },
       "000-0512": {
-        "functions": 658,
-        "bytes": 240496,
-        "matched_functions": 569,
-        "matched_bytes": 206144
+        "functions": 659,
+        "bytes": 240932,
+        "matched_functions": 570,
+        "matched_bytes": 206580
       },
       "000-1024": {
-        "functions": 320,
-        "bytes": 225376,
-        "matched_functions": 232,
-        "matched_bytes": 160856
+        "functions": 322,
+        "bytes": 227580,
+        "matched_functions": 237,
+        "matched_bytes": 165452
       },
       "1025+": {
         "functions": 181,
-        "bytes": 345340,
-        "matched_functions": 113,
-        "matched_bytes": 211156
+        "bytes": 345348,
+        "matched_functions": 114,
+        "matched_bytes": 212424
       }
     },
     "exact_duplicate_families": 28,

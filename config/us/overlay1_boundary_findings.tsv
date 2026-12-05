@@ -139,10 +139,7 @@ address	kind	function	detail
 0x80097CC8	in_text_data		0x60 bytes of non-code inside text
 0x80097E74	in_text_data		0x28 bytes of non-code inside text
 0x80097E74	rejected_start		sweep seed: falls into the next function
-0x80097F90	in_text_data		0xE0 bytes of non-code inside text
-0x80098070	shifted_duplicate	0x8009386C	+0x4724 duplicate coordinate inside the already owned 0x8009386C function
-0x80098088	shifted_duplicate	0x8009386C	+0x4724 duplicate coordinate inside the already owned 0x8009386C function
-0x800980FC	shifted_duplicate	0x8009386C	+0x4724 duplicate coordinate inside the already owned 0x8009386C function
+0x80097F90	confirmed_start	0x80097F90	byte-exact compiled C covers the complete 0x1B4-byte function at linked 0x8009386C
 0x80098144	in_text_data		0x14 bytes of non-code inside text
 0x80098164	late_start	0x80098164	reads v1 set by the preceding bytes
 0x80098178	late_start	0x80098178	reads v0 set by the preceding bytes
@@ -192,23 +189,22 @@ address	kind	function	detail
 0x8009B308	cross_branch	0x8009B2C4	branch to 0x8009B284 inside 0x8009B280
 0x8009B3B0	cross_branch	0x8009B2C4	branch to 0x8009B284 inside 0x8009B280
 0x8009B428	cross_branch	0x8009B2C4	branch to 0x8009B284 inside 0x8009B280
-0x8009B948	in_text_data		0x38 bytes of non-code inside text
-0x8009B97C	rejected_start		sweep seed: falls into the next function
-0x8009B980	late_start	0x8009B980	reads v1 set by the preceding bytes
-0x8009B9B4	in_text_data		0x88 bytes of non-code inside text
-0x8009BA3C	late_start	0x8009BA3C	reads at set by the preceding bytes
-0x8009BA7C	shared_epilogue	0x8009BA3C	branch to epilogue at 0x8009BC84 in 0x8009BC40
-0x8009BB00	late_start	0x8009BB00	reads v1,v0 set by the preceding bytes
+0x8009B948	confirmed_start	0x8009B948	byte-exact compiled C covers the complete 0x354-byte function at linked 0x80097224
+0x8009B980	merged_false_fragment	0x8009B948	assembly reference block inside the complete function
+0x8009BA3C	merged_false_fragment	0x8009B948	assembly reference block inside the complete function
+0x8009BB00	merged_false_fragment	0x8009B948	assembly reference block inside the complete function
+0x8009BBE4	merged_false_fragment	0x8009B948	assembly reference block inside the complete function
+0x8009BC40	merged_false_fragment	0x8009B948	assembly reference block inside the complete function
 0x8009BC9C	in_text_data		0x14 bytes of non-code inside text
 0x8009BCB0	start_in_delay_slot	0x8009BCB0	entry begins in the delay slot of a jump
+0x8009BCB4	confirmed_start	0x8009BCB4	linked entry 0x80097590 is called from 0x800BC35C and owns a complete 0x10-byte return
 0x8009BCC4	in_text_data		0x40 bytes of non-code inside text
 0x8009BD04	late_start	0x8009BD04	reads t0 set by the preceding bytes
 0x8009BD28	shared_epilogue	0x8009BD04	branch to epilogue at 0x8009BF9C in 0x8009BD60
 0x8009BD60	late_start	0x8009BD60	reads v1 set by the preceding bytes
-0x8009C08C	in_text_data		0x330 bytes of non-code inside text
-0x8009C08C	rejected_start		sweep seed: falls into the next function
-0x8009C3BC	late_start	0x8009C3BC	reads v1 set by the preceding bytes; not referenced
-0x8009C448	start_in_delay_slot	0x8009C448	entry begins in the delay slot of a jump
+0x8009C08C	confirmed_start	0x8009C08C	byte-exact compiled C covers the complete 0x3C0-byte function at linked 0x80097968
+0x8009C3BC	merged_false_fragment	0x8009C08C	assembly reference block inside the complete function
+0x8009C448	merged_false_fragment	0x8009C08C	assembly reference block inside the complete function
 0x8009C89C	in_text_data		0x64 bytes of non-code inside text
 0x8009C900	late_start	0x8009C900	reads v0,v1 set by the preceding bytes
 0x8009C984	branch_outside	0x8009C900	branch to 0x8009C8E0 outside any entry

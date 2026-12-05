@@ -4,6 +4,8 @@ address	kind	function	detail
 0x8008E074	false_split	func_8008E074	8-byte global load belongs to the body formerly catalogued at 0x8008E07C; two direct calls target 0x8008E074 and none target 0x8008E07C
 0x8008EE88	false_split	func_8008EE88	8-byte global load belongs to the body formerly catalogued at 0x8008EE90; the direct call targets 0x8008EE88 and none target 0x8008EE90
 0x800928C8	false_split	func_800928C8	8-byte global load belongs to the body formerly catalogued at 0x800928D0; the direct call targets 0x800928C8 and none target 0x800928D0
+0x8009B4F0	confirmed_start	0x8009B4F0	dispatch pointer at 0x800C0178 enters two global-load instructions before the frame setup formerly catalogued at 0x8009B4F8
+0x8009B9E4	confirmed_start	0x8009B9E4	dispatch pointer at 0x800C017C enters the D_8007A2B4 load formerly omitted before 0x8009B9EC
 0x8009CDAC	false_split	func_8009CDAC	8-byte global load belongs to the body formerly catalogued at 0x8009CDB4; four direct calls target 0x8009CDAC and none target 0x8009CDB4
 0x8009D710	false_split	func_8009D710	8-byte global load belongs to the body formerly catalogued at 0x8009D718; two direct calls target 0x8009D710 and none target 0x8009D718
 0x8009D82C	false_split	func_8009D82C	8-byte global load belongs to the body formerly catalogued at 0x8009D834; two direct calls target 0x8009D82C and none target 0x8009D834

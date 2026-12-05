@@ -48,7 +48,7 @@ void func_80095150(Obj *, s32);
 void func_80033B20(Obj *, s32);
 void func_8009562C(Obj *);
 void func_80097578(Obj *, Obj *);
-void func_80097590(Obj *, u8, u8);
+void func_80097590(void *, u16, u16);
 void func_800BCB04(void);
 void func_800BCEA0(void);
 void func_800BCE14(void);

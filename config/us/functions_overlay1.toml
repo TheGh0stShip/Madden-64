@@ -87,6 +87,7 @@ functions = [
     { name = "func_80097D28", vram = 0x80097d28, size = 0x8 }, # stub
     { name = "func_80097D30", vram = 0x80097d30, size = 0x144 }, # c
     { name = "func_80097E74", vram = 0x80097e74, size = 0x11c }, # c boundary-corrected
+    { name = "func_80097F90", vram = 0x80097f90, size = 0x1b4 }, # c (linked 0x8009386C)
     { name = "func_80098144", vram = 0x80098144, size = 0x9c }, # c boundary-corrected
     { name = "func_800981E0", vram = 0x800981e0, size = 0x3a8 }, # rekey-genuine-row
     { name = "func_80098588", vram = 0x80098588, size = 0xa8 }, # c
@@ -145,19 +146,15 @@ functions = [
     { name = "func_8009B908", vram = 0x8009b908, size = 0x8 }, # stub
     { name = "func_8009B910", vram = 0x8009b910, size = 0x8 }, # stub
     { name = "fixed_record_transfer", vram = 0x8009b918, size = 0x30 }, # C
-    { name = "func_8009B980", vram = 0x8009b980, size = 0x34 }, # asm
-    { name = "func_8009BA3C", vram = 0x8009ba3c, size = 0xc4 }, # asm
-    { name = "func_8009BB00", vram = 0x8009bb00, size = 0xe4 }, # asm
-    { name = "func_8009BBE4", vram = 0x8009bbe4, size = 0x5c }, # asm
-    { name = "func_8009BC40", vram = 0x8009bc40, size = 0x5c }, # asm
+    { name = "func_8009B948", vram = 0x8009b948, size = 0x354 }, # c (linked 0x80097224)
     { name = "func_8009BC9C", vram = 0x8009bc9c, size = 0x18 }, # c boundary-corrected
+    { name = "func_8009BCB4", vram = 0x8009bcb4, size = 0x10 }, # c (linked 0x80097590)
     { name = "func_8009BCC4", vram = 0x8009bcc4, size = 0x2e8 }, # uncatalogued-head
     { name = "object_fields_clear_14", vram = 0x8009bfac, size = 0x44 }, # C
     { name = "object_buffers_release", vram = 0x8009bff0, size = 0x64 }, # C
     { name = "func_8009C054", vram = 0x8009c054, size = 0x8 }, # stub
     { name = "func_8009C05C", vram = 0x8009c05c, size = 0x30 }, # c
-    { name = "func_8009C3BC", vram = 0x8009c3bc, size = 0x8c }, # asm
-    { name = "func_8009C448", vram = 0x8009c448, size = 0x4 }, # asm
+    { name = "func_8009C08C", vram = 0x8009c08c, size = 0x3c0 }, # c (linked 0x80097968)
     { name = "func_8009C44C", vram = 0x8009c44c, size = 0x174 }, # c
     { name = "func_8009C5C0", vram = 0x8009c5c0, size = 0x1d4 }, # asm
     { name = "func_8009C794", vram = 0x8009c794, size = 0x18 }, # leaf

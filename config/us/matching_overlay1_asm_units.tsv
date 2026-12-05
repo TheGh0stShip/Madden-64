@@ -56,13 +56,6 @@
 0xB75C	0x5B8	src/overlays/overlay1/func_8009A760.s	-O2 -G0 -mips3 -mgp32 -mfp32	481ececed11531337e02a1bccbc9d2d536b7c93f0ad0edc04c032befd5601413
 0xBD14	0x50	src/overlays/overlay1/func_8009AD18.s	-O2 -G0 -mips3 -mgp32 -mfp32	e23ffbbd9d31fa04a3df96502053b87318757c23e061cd7962cd5e2b5fc9a77f
 0xBD64	0x114	src/overlays/overlay1/func_8009AD68.s	-O2 -G0 -mips3 -mgp32 -mfp32	8c4762c13b691e28fcbe85e6205ee1f6af8cba4725691c774bf5451b886159e5
-0xC97C	0x34	src/overlays/overlay1/func_8009B980.s	-O2 -G0 -mips3 -mgp32 -mfp32	6af3a4f5aeb4732a296f8d11f418a0218452482f5af33a2190f69a948611071c
-0xCA38	0xC4	src/overlays/overlay1/func_8009BA3C.s	-O2 -G0 -mips3 -mgp32 -mfp32	44973b698acf2ec4222c08bb3cd3ff42ccc2e524b57fdba6ddd9fd4fa1d6b790
-0xCAFC	0xE4	src/overlays/overlay1/func_8009BB00.s	-O2 -G0 -mips3 -mgp32 -mfp32	24a124e116ecd8234829abb96c37172c5e5b1e4e86c50e5a065f306782958a50
-0xCBE0	0x5C	src/overlays/overlay1/func_8009BBE4.s	-O2 -G0 -mips3 -mgp32 -mfp32	3c735b11e981405b6429ac555c9b93d4413541a7015cb068db0a05941c30d13f
-0xCC3C	0x5C	src/overlays/overlay1/func_8009BC40.s	-O2 -G0 -mips3 -mgp32 -mfp32	980f4b9e8ae3a2edd01978cef7bf506f16c807748f4df6c54ef5777a8a231b91
-0xD3B8	0x8C	src/overlays/overlay1/func_8009C3BC.s	-O2 -G0 -mips3 -mgp32 -mfp32	bba5302b4538b3fe5fbe486b9b0f73e666e591d81bd0da2527715a1f8bdcea06
-0xD444	0x4	src/overlays/overlay1/func_8009C448.s	-O2 -G0 -mips3 -mgp32 -mfp32	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
 0xEC3C	0x2F8	src/overlays/overlay1/func_8009DC40.s	-O2 -G0 -mips3 -mgp32 -mfp32	2930c423740450e393b5609757c68a463bddef2607e47aa6b1176b1f74a3f120
 0xFFA8	0x164	src/overlays/overlay1/func_8009EFAC.s	-O2 -G0 -mips3 -mgp32 -mfp32	30f4fe1c70f5b1c3ab0813254efd288e01815b5ea8de461f1c580b8d88f3555c
 0x101D8	0x54	src/overlays/overlay1/func_8009F1DC.s	-O2 -G0 -mips3 -mgp32 -mfp32	887634e1f29041ece077568c93c97bc33cc0f6ae46038b1b67e10bbd7a6c2697
