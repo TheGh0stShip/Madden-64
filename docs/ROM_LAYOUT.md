@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,293 source units and match 805,786 bytes of the
+The ranges below link from 2,298 source units and match 807,262 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -119,22 +119,7 @@ data source independently for companion tables that lie outside those ranges.
 | Overlay 4 | `0x800DC604–0x800DC653` | 1 | 80 |
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
-| Overlay 5 | [4 linked ranges](../config/us/linked_overlay5_windows.tsv) | 46 | 17,540 |
-| Overlay 5 | `0x800C5F50–0x800C616C` | 1 | 541 |
-| Overlay 5 | `0x800C6170–0x800C8593` | 23 | 9,252 |
-| Overlay 5 | `0x800C8598–0x800C8DAB` | 19 | 2,068 |
-| Overlay 5 | `0x800C8E1C–0x800CA507` | 18 | 5,868 |
-| Overlay 5 | `0x800CA5CC–0x800CDAE3` | 33 | 13,592 |
-| Overlay 5 | `0x800CDAE4–0x800CDDD7` | 2 | 756 |
-| Overlay 5 | `0x800CDFF0–0x800D0CEB` | 21 | 11,516 |
-| Overlay 5 | `0x800D2068–0x800D209B` | 1 | 52 |
-| Overlay 5 | `0x800D20A0–0x800D6BA3` | 65 | 19,204 |
-| Overlay 5 | `0x800D785C–0x800DAF1B` | 29 | 14,016 |
-| Overlay 5 | `0x800DAF20–0x800DE8FB` | 52 | 14,812 |
-| Overlay 5 | `0x800DE900–0x800E0B63` | 50 | 8,804 |
-| Overlay 5 | `0x800E0B68–0x800E10D3` | 10 | 1,388 |
-| Overlay 5 | `0x800E10D8–0x800E129B` | 3 | 452 |
-| Overlay 5 | `0x800E44B4–0x800E7C15` | 1 | 14,178 |
+| Overlay 5 | [11 linked ranges](../config/us/linked_overlay5_windows.tsv) | 379 | 135,515 |
 
 The resident range starting at `0x8002BE5C` checks four independently
 compiled switch tables totaling 164 bytes.
@@ -178,9 +163,11 @@ entries and the compiled resident and Overlay 5 data declarations. The
 callback table also names the still-unmatched Overlay 2 entry
 `0x80099DF8` and two independently linked Overlay 5 entries.
 
-The Overlay 5 range starting
-at `0x800D20A0` checks eight independently compiled resident slices totaling
-400 bytes. The routine at `0x800D5918`
+The Overlay 5 verifier now checks all declared program spans. Its range
+at `0x800D20A0` includes independently reproduced resident tables with
+code and data references. One table points into its own compiled literal
+section. The tail data refers to three independently linked Overlay 2
+callbacks. The routine at `0x800D5918`
 has a complete function frame and reads a fifth argument from the caller stack.
 Its caller remains unresolved in the surveyed images. The source link
 starting at `0x800D785C` also checks four independently compiled resident

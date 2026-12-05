@@ -1,0 +1,4 @@
+# Overlay 2 callback entries used by the Overlay 5 tables beginning at 0x800E5EE4.
+D_800A8500 = 0x800A8500; // type:code evidence:overlay2-linked-entry
+D_800A8528 = 0x800A8528; // type:code evidence:overlay2-linked-entry
+D_800A85C8 = 0x800A85C8; // type:code evidence:overlay2-linked-entry

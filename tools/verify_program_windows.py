@@ -14,7 +14,7 @@ from n64dk.match.manifest import DIGEST
 from n64dk.match.source_image import _prepare, gaps, link_windows
 from n64dk.match.toolchain import load_config
 
-from link_programs import BASES, CONFIG, ROOT, handwritten_ranges, image_symbols, overlay2_data_symbols, source_spans
+from link_programs import BASES, CONFIG, ROOT, handwritten_ranges, image_symbols, program_data_symbols, source_spans
 from verify_data import read_manifest
 
 
@@ -64,7 +64,8 @@ def reproduce_companions(span, compiled, data_owner, data_section, relocations, 
                 continue
             if kind != R_MIPS_32 or position + 4 > end:
                 raise ValueError(f"{unit.name}: unsupported companion relocation at +0x{position:X}")
-            if symbol.section == data_section.index:
+            local_data = symbol.section == data_section.index
+            if local_data:
                 value = data_owner.unit.vram + symbol.value
             elif re.match(r"D_[0-9A-Fa-f]{8}\Z", symbol.name):
                 value = int(symbol.name[2:], 16)
@@ -73,8 +74,9 @@ def reproduce_companions(span, compiled, data_owner, data_section, relocations, 
             slot = position - offset
             implicit, = unpack_from(">I", independent, slot)
             pointer = (value + (implicit if addend is None else addend)) & 0xFFFFFFFF
-            if not unit.vram <= pointer < unit.vram + unit.size:
-                raise ValueError(f"{unit.name}: companion pointer 0x{pointer:08X} is outside the routine")
+            if not (unit.vram <= pointer < unit.vram + unit.size or
+                    local_data and address <= pointer < address + size):
+                raise ValueError(f"{unit.name}: companion pointer 0x{pointer:08X} is outside the routine and its data")
             pack_into(">I", independent, slot, pointer)
         if independent != native[:size]:
             raise ValueError(f"{unit.name}: compiler data disagrees with its resident source")
@@ -115,8 +117,7 @@ def main():
         if len(row) != count or gaps(start, end - start, row):
             raise ValueError(f"{image} manifest no longer owns 0x{start:08X}..0x{end:08X}")
         selected.extend(row)
-    if image == "overlay2":
-        symbols = {**overlay2_data_symbols(selected, data_rows, cfg), **symbols}
+    symbols = {**program_data_symbols(image, selected, data_rows, cfg), **symbols}
 
     with TemporaryDirectory(prefix="madden64-program-windows-") as directory:
         work = Path(directory)

@@ -154,23 +154,26 @@ def image_symbols(name: str, extra: list[Path]) -> dict[str, int]:
     return dict(known)
 
 
-def overlay2_data_symbols(spans: list[SourceSpan], data_rows: list[dict], cfg) -> dict[str, int]:
-    """Resolve the Overlay 2 tail's pointers against its bank and the two donor data objects."""
-    if not any(span.unit.name == "src/data/overlay_2/tail_data.c" for span in spans):
+def program_data_symbols(image: str, spans: list[SourceSpan], data_rows: list[dict], cfg) -> dict[str, int]:
+    """Resolve overlay tail pointers using bank-local code and compiled data exports."""
+    donors = {
+        "overlay2": (("resident", "src/data/resident/data.c"), ("overlay5", "src/data/overlay_5/tail_data.c")),
+        "overlay5": (("resident", "src/data/resident/data.c"),),
+    }
+    if image not in donors or not any(
+        span.unit.name == f"src/data/overlay_{image[-1]}/tail_data.c" for span in spans
+    ):
         return {}
     # Legacy data declarations name code entries by address. Each alias below
     # is tied to a source span in this bank that is checked by the same link.
     known = {f"D_{span.unit.vram:08X}": span.unit.vram
              for span in spans if span.section == ".text"}
-    with TemporaryDirectory(prefix="madden64-overlay2-data-") as directory:
+    with TemporaryDirectory(prefix=f"madden64-{image}-data-") as directory:
         work = Path(directory)
-        for image, source in (
-            ("resident", "src/data/resident/data.c"),
-            ("overlay5", "src/data/overlay_5/tail_data.c"),
-        ):
-            donors, _ = source_spans(image, BASES[image], {}, data_rows)
-            owner = next(span for span in donors if span.unit.name == source)
-            elf, bases, name = _prepare(owner, cfg, work / image)
+        for donor, source in donors[image]:
+            candidates, _ = source_spans(donor, BASES[donor], {}, data_rows)
+            owner = next(span for span in candidates if span.unit.name == source)
+            elf, bases, name = _prepare(owner, cfg, work / donor)
             section = elf.section(name)
             for symbol in elf.symbols:
                 if (symbol.bind != 1 or symbol.section != section.index or
@@ -178,8 +181,8 @@ def overlay2_data_symbols(spans: list[SourceSpan], data_rows: list[dict], cfg) -
                     continue
                 address = bases[name] + symbol.value
                 if known.setdefault(symbol.name, address) != address:
-                    raise ValueError(f"{image}: conflicting data export {symbol.name}")
-    known.update(symbols.load([CONFIG / "symbol_addrs_overlay2_tail.txt"]))
+                    raise ValueError(f"{donor}: conflicting data export {symbol.name}")
+    known.update(symbols.load([CONFIG / f"symbol_addrs_{image}_tail.txt"]))
     return known
 
 
@@ -214,8 +217,7 @@ def main() -> None:
         for part, base, spans in layouts:
             shared = ((BASES["resident"], linked["resident"]),) if "resident" in linked else ()
             declared = image_symbols(part.name, args.symbols)
-            if part.name == "overlay2":
-                declared = {**overlay2_data_symbols(spans, data_rows, cfg), **declared}
+            declared = {**program_data_symbols(part.name, spans, data_rows, cfg), **declared}
             linked[part.name] = link_image(base, part.payload_size, spans, cfg,
                                             declared, shared)
         args.output.mkdir(parents=True, exist_ok=True)
