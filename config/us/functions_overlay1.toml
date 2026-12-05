@@ -207,7 +207,7 @@ functions = [
     { name = "func_800A6B80", vram = 0x800a6b80, size = 0x370 }, # c (linked 0x800A245C)
     { name = "func_800A6EF0", vram = 0x800a6ef0, size = 0x34 }, # c (linked 0x800A27CC)
     { name = "func_800A6F24", vram = 0x800a6f24, size = 0x34 }, # rekey-genuine-row
-    { name = "func_800A6F58", vram = 0x800a6f58, size = 0x68 }, # asm
+    { name = "func_800A6F58", vram = 0x800a6f58, size = 0x68 }, # c (linked 0x800A2834)
     { name = "func_800A6FC0", vram = 0x800a6fc0, size = 0x124 }, # c boundary-corrected
     { name = "stack_result_query", vram = 0x800a70e4, size = 0x28 }, # C
     { name = "func_800A710C", vram = 0x800a710c, size = 0x1c4 }, # asm
