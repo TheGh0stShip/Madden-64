@@ -1,4 +1,5 @@
 #include "types.h"
+#include "penalty_rule.h"
 
 typedef struct {
     u8 unk_00[8];
@@ -13,12 +14,6 @@ typedef struct {
 } Overlay5Entry;
 
 typedef struct {
-    char *unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} Overlay5Name;
-
-typedef struct {
     s32 count;
     char *items[3];
 } Overlay5Result;
@@ -31,7 +26,6 @@ typedef struct {
 
 extern char D_80001F54[];
 extern char D_80001F58[];
-extern Overlay5Name D_80069ED8[];
 extern char D_8006BDCC[];
 extern char D_8006BFA0[];
 extern char D_8006C01C[];
@@ -81,7 +75,7 @@ void func_800D1478(Overlay5Entry *entry, s32 value) {
         func_8002E65C(entry->unk_AB, D_8006BDCC);
         func_8002E688(entry->unk_AB, D_80001F54);
         if (entry->unk_12A < 19) {
-            func_8002E688(entry->unk_AB, D_80069ED8[entry->unk_12A].unk_00);
+            func_8002E688(entry->unk_AB, D_80069ED4[entry->unk_12A].label);
         }
         func_8002E688(entry->unk_AB, D_8006C16C);
         break;

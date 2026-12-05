@@ -1,4 +1,5 @@
 #include "types.h"
+#include "penalty_rule.h"
 
 /*
  * menu_player_update: refreshes the three player meters, rolls whether the player can queue another
@@ -20,7 +21,6 @@ extern void func_8001FA50(s32 index, s16 value);
 extern u16 func_80031A1C(u16 maximum);
 extern void func_800A18B4(void *object);
 extern void func_800293CC(void);
-extern s8 D_80069ED7[];
 extern void *D_80069E88[];
 extern s16 D_80087A80;
 extern u32 D_80080C10;
@@ -53,7 +53,7 @@ s32 menu_player_update(player_arg, first, second, third)
     }
     value = (s16)func_8001FA38(player);
     value = func_80031A1C((100 - value * 3) * remaining);
-    if (remaining * D_80069ED7[player * 12] < (u16)value) {
+    if (remaining * D_80069ED4[player].chance < (u16)value) {
         return 0;
     }
     slot = D_80087A80;

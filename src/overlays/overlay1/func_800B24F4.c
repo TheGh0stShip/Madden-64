@@ -1,6 +1,8 @@
+#include "penalty_rule.h"
+
 typedef struct {
     int unk0;
-    int unk4;
+    char *unk4;
     char *unk8;
     char *unkC;
     int unk10;
@@ -42,11 +44,6 @@ typedef struct {
 } UnkTeam;
 
 typedef struct {
-    int unk0;
-    char pad4[0x8];
-} Unk80069ED8;
-
-typedef struct {
     char pad0[0x20];
     int unk20;
 } Unk20;
@@ -81,7 +78,6 @@ extern UnkTeam D_80080D50[];
 extern int D_80080C10;
 extern short D_80088AE4;
 extern short D_800895D2;
-extern Unk80069ED8 D_80069ED8[];
 extern short D_80087768;
 extern unsigned short D_8008777C;
 extern short D_8008777E;
@@ -173,7 +169,7 @@ void func_800ADDD0(int arg0, unsigned short arg1, unsigned short arg2, unsigned 
     }
     D_8006B98C.unk10 = func_800AD124(ctx->unk4);
     func_8003DDF8(D_8006E164, &D_8006B98C, &D_8006B948, 500, D_800895D2);
-    D_8006B98C.unk4 = D_80069ED8[ctx->unk0].unk0;
+    D_8006B98C.unk4 = D_80069ED4[ctx->unk0].label;
     D_8006B98C.unk10 = D_8006B948.unk4;
     D_8006B98C.unk8 = D_80085A58;
     if (D_80087768 == -2) {

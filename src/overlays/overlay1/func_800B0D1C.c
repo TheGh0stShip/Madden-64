@@ -1,4 +1,5 @@
 #include "types.h"
+#include "penalty_rule.h"
 
 typedef struct {
     u8 data[0x28];
@@ -13,20 +14,13 @@ typedef struct {
 
 typedef struct {
     s32 kind;
-    s32 first;
+    char *first;
     void *second;
     void *unk_C;
     void *unk_10;
     s32 unk_14;
     s32 unk_18;
 } PlayerPair;
-
-typedef struct {
-    s32 unk_0;
-    u16 unk_4;
-    u16 pad6;
-    s32 pad8;
-} PlayEntry;
 
 typedef struct {
     u8 pad0[0x1E];
@@ -41,7 +35,6 @@ typedef struct {
     s32 unk_C;
 } PlayRequest;
 
-extern PlayEntry D_80069ED8[];
 extern u8 D_8006B948[];
 extern PlayerPair D_8006B98C;
 extern s16 D_8006B9C2;
@@ -92,7 +85,7 @@ void func_800AC5F8(PlayRequest *req) {
     D_8006B98C.unk_18 = D_8008AF88;
     func_800363F4(D_80088472, (u16)func_80031A1C(2) + 8, D_8006B9D4);
     handle = func_800AE680();
-    func_800B7DD8(1, D_80069ED8[req->unk_4].unk_4, req->unk_8, 0, 0);
+    func_800B7DD8(1, D_80069ED4[req->unk_4].presentation, req->unk_8, 0, 0);
     if (req->unk_4 == 2) {
         if (D_80088AE4 == 0) {
             func_80041E54(0xC);
@@ -115,7 +108,7 @@ void func_800AC5F8(PlayRequest *req) {
         }
     }
     t2 = team;
-    D_8006B98C.first = D_80069ED8[req->unk_4].unk_0;
+    D_8006B98C.first = D_80069ED4[req->unk_4].label;
     D_8006B98C.second = D_80085A58;
     anim = D_8006E16C;
     func_800167FC(D_80080CFC[t2].players[D_80080CFC[t2].order[req->unk_8->unk_1F]].data[0xD], D_80085A58);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "penalty_rule.h"
 
 typedef struct {
     s16 count;
@@ -9,11 +10,6 @@ typedef struct {
 typedef struct {
     TeamEvent ev[2131];
 } TeamEvents;
-
-typedef struct {
-    u8 flags;
-    u8 pad01[11];
-} ModeInfo;
 
 typedef struct {
     u8 pad00[0x1E];
@@ -35,7 +31,6 @@ extern u16 D_800880C4;
 extern u16 D_800880C6;
 extern s32 D_8008B05C;
 extern u16 D_8008A740[];
-extern ModeInfo D_80069ED6[];
 extern u8 D_800892A4[];
 extern u8 D_800892A5;
 extern u8 D_800892A6;
@@ -73,7 +68,7 @@ void menu_state_render(void) {
             margin = -D_8008B05C;
         }
     }
-    flags = D_80069ED6[D_8008A740[0]].flags;
+    flags = D_80069ED4[D_8008A740[0]].flags;
     if (flags & 2) {
         func_80025AB8();
         func_800AD5D0(0, 0, 0, 0);

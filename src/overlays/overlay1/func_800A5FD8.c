@@ -1,4 +1,5 @@
 #include "types.h"
+#include "penalty_rule.h"
 
 typedef struct {
     u8 pad00[0x1C];
@@ -14,12 +15,6 @@ typedef struct {
     u8 pad65[0x4B];
 } Player;
 
-typedef struct {
-    u8 player;
-    u8 pad01[0xB];
-} Formation;
-
-extern Formation D_80069EDE[];
 extern s32 D_8007A07C;
 extern Motion *D_80086178;
 extern Player D_80087138[];
@@ -47,7 +42,7 @@ void func_800A5FD8(s32 arg0) {
     if (func_80093F0C() != 0) {
         func_80034D30(arg0, 2, 0);
     }
-    slot = D_80069EDE[*play].player;
+    slot = D_80069ED4[*play].player_slot;
     best = -1;
     bestDist = 0x7FFFFFFF;
     if (D_80087138[slot].kind == 0x34) {
