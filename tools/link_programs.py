@@ -154,9 +154,22 @@ def image_symbols(name: str, extra: list[Path]) -> dict[str, int]:
     return dict(known)
 
 
+def compiled_data_exports(owner: SourceSpan, cfg, work: Path) -> dict[str, tuple[int, int]]:
+    """Read symbol addresses and bounded object sizes from a declared data owner."""
+    elf, bases, name = _prepare(owner, cfg, work)
+    section = elf.section(name)
+    return {
+        symbol.name: (bases[name] + symbol.value, symbol.size)
+        for symbol in elf.symbols
+        if symbol.bind == 1 and symbol.type == 1 and symbol.section == section.index
+        and symbol.name.startswith("D_") and 0 <= symbol.value < symbol.value + symbol.size <= owner.unit.size
+    }
+
+
 def program_data_symbols(image: str, spans: list[SourceSpan], data_rows: list[dict], cfg) -> dict[str, int]:
     """Resolve overlay tail pointers using bank-local code and compiled data exports."""
     donors = {
+        "overlay1": (("resident", "src/data/resident/data.c"),),
         "overlay2": (("resident", "src/data/resident/data.c"), ("overlay5", "src/data/overlay_5/tail_data.c")),
         "overlay5": (("resident", "src/data/resident/data.c"),),
     }
@@ -173,16 +186,12 @@ def program_data_symbols(image: str, spans: list[SourceSpan], data_rows: list[di
         for donor, source in donors[image]:
             candidates, _ = source_spans(donor, BASES[donor], {}, data_rows)
             owner = next(span for span in candidates if span.unit.name == source)
-            elf, bases, name = _prepare(owner, cfg, work / donor)
-            section = elf.section(name)
-            for symbol in elf.symbols:
-                if (symbol.bind != 1 or symbol.section != section.index or
-                        not symbol.name.startswith("D_") or not 0 <= symbol.value < owner.unit.size):
-                    continue
-                address = bases[name] + symbol.value
-                if known.setdefault(symbol.name, address) != address:
-                    raise ValueError(f"{donor}: conflicting data export {symbol.name}")
-    known.update(symbols.load([CONFIG / f"symbol_addrs_{image}_tail.txt"]))
+            for symbol, (address, _) in compiled_data_exports(owner, cfg, work / donor).items():
+                if known.setdefault(symbol, address) != address:
+                    raise ValueError(f"{donor}: conflicting data export {symbol}")
+    tail_symbols = CONFIG / f"symbol_addrs_{image}_tail.txt"
+    if tail_symbols.is_file():
+        known.update(symbols.load([tail_symbols]))
     return known
 
 

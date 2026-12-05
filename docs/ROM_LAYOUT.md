@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,300 source units and match 808,978 bytes of the
+The ranges below link from 2,603 source units and match 914,378 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -105,20 +105,20 @@ raw and composite images. Use `--image overlay1`, `--image overlay2`,
 links disjoint ranges in the same image together, and compiles the resident
 data source independently for companion tables that lie outside those ranges.
 
+Overlay 1 and Overlay 4 now replay every declared source span through these
+ledgers. Their per-unit bindings preserve the calls observed in each physical
+bank even where the same name has a different catalogue address. Overlay 1's
+12,416-byte initialized tail uses ten external string objects exported by the
+compiled resident data. The overlay tables that refer to resident objects
+resolve each pointer within its compiled object's extent.
+
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
 | Resident | [262 linked ranges](../config/us/linked_resident_windows.tsv) | 798 | 232,768 |
-| Overlay 1 | [111 linked ranges](../config/us/linked_overlay1_windows.tsv) | 347 | 150,088 |
+| Overlay 1 | [22 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,016 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
-| Overlay 4 | [59 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 133 | 43,816 |
-| Overlay 4 | `0x800C6AD4–0x800C6FB3` | 1 | 1,248 |
-| Overlay 4 | `0x800CC5C4–0x800CCA7B` | 7 | 1,208 |
-| Overlay 4 | `0x800CDBD0–0x800CE507` | 1 | 2,360 |
-| Overlay 4 | `0x800CFC44–0x800CFE27` | 1 | 484 |
-| Overlay 4 | `0x800DC604–0x800DC653` | 1 | 80 |
-| Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
-| Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
+| Overlay 4 | [30 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,672 |
 | Overlay 5 | [11 linked ranges](../config/us/linked_overlay5_windows.tsv) | 379 | 135,515 |
 
 The resident range starting at `0x8002BE5C` checks four independently

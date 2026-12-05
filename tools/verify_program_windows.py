@@ -14,7 +14,10 @@ from n64dk.match.manifest import DIGEST
 from n64dk.match.source_image import _prepare, gaps, link_windows
 from n64dk.match.toolchain import load_config
 
-from link_programs import BASES, CONFIG, ROOT, handwritten_ranges, image_symbols, program_data_symbols, source_spans
+from link_programs import (
+    BASES, CONFIG, ROOT, compiled_data_exports, handwritten_ranges, image_symbols,
+    program_data_symbols, source_spans,
+)
 from verify_data import read_manifest
 
 
@@ -40,7 +43,8 @@ def read_windows(path, base):
     return windows
 
 
-def reproduce_companions(span, compiled, data_owner, data_section, relocations, symbols, owned_windows=()):
+def reproduce_companions(span, compiled, data_owner, data_section, relocations, symbols, owned_windows=(),
+                         external_objects=None):
     elf, bases, primary = compiled
     unit = span.unit
     witnesses = []
@@ -65,8 +69,11 @@ def reproduce_companions(span, compiled, data_owner, data_section, relocations, 
             if kind != R_MIPS_32 or position + 4 > end:
                 raise ValueError(f"{unit.name}: unsupported companion relocation at +0x{position:X}")
             local_data = symbol.section == data_section.index
+            external = external_objects.get(symbol.name) if external_objects else None
             if local_data:
                 value = data_owner.unit.vram + symbol.value
+            elif external is not None:
+                value, _ = external
             elif re.match(r"D_[0-9A-Fa-f]{8}\Z", symbol.name):
                 value = int(symbol.name[2:], 16)
             else:
@@ -74,9 +81,10 @@ def reproduce_companions(span, compiled, data_owner, data_section, relocations, 
             slot = position - offset
             implicit, = unpack_from(">I", independent, slot)
             pointer = (value + (implicit if addend is None else addend)) & 0xFFFFFFFF
-            if not (unit.vram <= pointer < unit.vram + unit.size or
-                    local_data and address <= pointer < address + size):
-                raise ValueError(f"{unit.name}: companion pointer 0x{pointer:08X} is outside the routine and its data")
+            local_pointer = local_data and address <= pointer < address + size
+            external_pointer = external is not None and external[0] <= pointer < external[0] + external[1]
+            if not (unit.vram <= pointer < unit.vram + unit.size or local_pointer or external_pointer):
+                raise ValueError(f"{unit.name}: companion pointer 0x{pointer:08X} is outside the routine and the verified data objects")
             pack_into(">I", independent, slot, pointer)
         if independent != native[:size]:
             raise ValueError(f"{unit.name}: compiler data disagrees with its resident source")
@@ -125,12 +133,14 @@ def main():
         owner_section = owner_elf.section(owner_section_name)
         relocations = [(offset, kind, owner_elf.symbols[index], addend)
                        for offset, kind, index, addend in owner_elf.relocations(owner_section)]
+        typed_owner = next(span for span in resident if span.unit.name == "src/data/resident/data.c")
+        external_objects = compiled_data_exports(typed_owner, cfg, work / "resident-data")
         witnesses = []
         for span in selected:
             if span.section == ".text" and any(name in (*COMPARED, ".rdata") for name in span.unit.spec.section_bases):
                 compiled = _prepare(span, cfg, work / f"{span.unit.vram:08X}")
                 witnesses.extend(reproduce_companions(
-                    span, compiled, data_owner, owner_section, relocations, symbols, placements,
+                    span, compiled, data_owner, owner_section, relocations, symbols, placements, external_objects,
                 ))
         linked = link_windows(tuple((start, end - start) for start, end in placements),
                               selected, cfg, symbols, tuple(witnesses))
