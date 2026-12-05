@@ -1,4 +1,5 @@
 #include "types.h"
+#include "overlay2_roster_validation_strings.h"
 
 typedef struct {
     void *title;
@@ -61,8 +62,8 @@ void func_800D67B8(Dialog *);
 
 void func_800B5F9C(Screen *screen) {
     Dialog dialog;
-    char line1[] = "EACH TEAM MUST HAVE\0";
-    char line2[] = "A MINIMUM OF\0";
+    char line1[] = ROSTER_VALIDATION_HEADING;
+    char line2[] = ROSTER_VALIDATION_SUBHEADING;
     Info *info;
     s16 ok;
     s16 valid;

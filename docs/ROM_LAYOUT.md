@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 200 source units and match 66,596 bytes of the
+The ranges below link from 202 source units and match 67,654 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -106,6 +106,8 @@ linking, for the byte comparison.
 | Resident | `0x80056A88–0x80058D73` | 17 | 8,940 |
 | Resident | `0x8005DE58–0x8005F863` | 14 | 6,668 |
 | Resident | `0x80060370–0x8006492B` | 66 | 17,852 |
+| Overlay 2 | `0x8008C21C–0x8008C241` | 1 | 38 |
+| Overlay 2 | `0x800B5F9C–0x800B6397` | 1 | 1,020 |
 | Overlay 5 | `0x800DAF30–0x800DE8FB` | 51 | 14,796 |
 
 Once coverage is complete, `make rebuild-rom` links the payloads and packs
