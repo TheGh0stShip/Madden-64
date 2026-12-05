@@ -55,6 +55,22 @@ address	kind	function	detail
 0x800AD184	merged_false_fragment	0x800ACC04	assembly reference block inside the complete function
 0x800AD36C	merged_false_fragment	0x800ACC04	assembly reference block inside the complete function
 0x800AD3A8	merged_false_fragment	0x800ACC04	assembly reference block inside the complete function
+0x800AEA94	confirmed_start	0x800AEA94	complete 0x8D0-byte C function at linked 0x800AA370
+0x800AEA9C	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AEAAC	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AEABC	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AEAD0	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AEB2C	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AEEE0	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AEF20	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AEF60	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AEFF8	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AF07C	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AF104	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AF1D0	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AF1FC	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AF250	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
+0x800AF304	merged_false_fragment	0x800AEA94	assembly reference block inside the complete function
 0x800AF798	confirmed_start	0x800AF798	complete 0x25C-byte C function at linked 0x800AB074
 0x800AF858	merged_false_fragment	0x800AF798	assembly reference block inside the complete function
 0x800AF8E0	merged_false_fragment	0x800AF798	assembly reference block inside the complete function
@@ -495,28 +511,6 @@ address	kind	function	detail
 0x800AE908	stray_words		0x4 non-code bytes before 0x800AE90C
 0x800AE944	in_text_data		0x60 bytes of non-code inside text
 0x800AEA48	late_start	0x800AEA48	reads at set by the preceding bytes
-0x800AEA94	stray_words		0x8 non-code bytes before 0x800AEA9C
-0x800AEABC	late_start	0x800AEABC	reads v0,v1 set by the preceding bytes; not referenced
-0x800AEAC0	cross_branch	0x800AEABC	branch to 0x800AEB10 inside 0x800AEAD0
-0x800AEAD0	late_start	0x800AEAD0	reads v0 set by the preceding bytes
-0x800AEB1C	cross_branch	0x800AEAD0	branch to 0x800AEE88 inside 0x800AEB2C
-0x800AEB2C	late_start	0x800AEB2C	reads v0 set by the preceding bytes
-0x800AEEC0	cross_branch	0x800AEB2C	branch to 0x800AF320 inside 0x800AF304
-0x800AEEF8	cross_branch	0x800AEEE0	branch to 0x800AF320 inside 0x800AF304
-0x800AEF38	cross_branch	0x800AEF20	branch to 0x800AF320 inside 0x800AF304
-0x800AEF7C	cross_branch	0x800AEF60	branch to 0x800AF320 inside 0x800AF304
-0x800AEFAC	cross_branch	0x800AEF60	branch to 0x800AF314 inside 0x800AF304
-0x800AEFF0	stray_words		0x8 non-code bytes before 0x800AEFF8
-0x800AF00C	cross_branch	0x800AEFF8	branch to 0x800AF320 inside 0x800AF304
-0x800AF098	cross_branch	0x800AF07C	branch to 0x800AF320 inside 0x800AF304
-0x800AF0FC	stray_words		0x8 non-code bytes before 0x800AF104
-0x800AF118	cross_branch	0x800AF104	branch to 0x800AF320 inside 0x800AF304
-0x800AF168	in_text_data		0x68 bytes of non-code inside text
-0x800AF224	in_text_data		0x2C bytes of non-code inside text
-0x800AF250	late_start	0x800AF250	reads v0,v1 set by the preceding bytes
-0x800AF254	cross_branch	0x800AF250	branch to 0x800AF320 inside 0x800AF304
-0x800AF2C8	in_text_data		0x3C bytes of non-code inside text
-0x800AF330	cross_branch	0x800AF304	branch to 0x800AEEB8 inside 0x800AEB2C
 0x800AF9F4	in_text_data		0x3C bytes of non-code inside text
 0x800AF9F4	rejected_start		sweep seed: falls into the next function
 0x800B051C	cross_branch	0x800B0468	branch to 0x800B0C34 inside 0x800B0870

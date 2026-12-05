@@ -44,7 +44,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | Module | Functions | Matched | Candidate bytes | Matched bytes |
 |---|---:|---:|---:|---:|
 | boot_loader | 5 | 0 | 632 | 0 |
-| overlay_1 | 680 | 541 | 218,232 | 177,448 |
+| overlay_1 | 666 | 542 | 218,464 | 179,704 |
 | overlay_2 | 567 | 548 | 199,184 | 164,492 |
 | overlay_4 | 336 | 262 | 124,000 | 80,068 |
 | overlay_5 | 380 | 356 | 123,640 | 91,104 |
@@ -54,22 +54,22 @@ heuristic boundary catalogues and are not equivalent measures.
 
 | Function bytes | Candidates | Unmatched | Candidate bytes | Unmatched bytes |
 |---|---:|---:|---:|---:|
-| 000-0016 | 238 | 31 | 2,784 | 428 |
-| 000-0032 | 172 | 30 | 4,556 | 776 |
-| 000-0064 | 404 | 24 | 20,112 | 1,164 |
-| 000-0128 | 631 | 30 | 59,792 | 2,968 |
-| 000-0256 | 729 | 45 | 135,916 | 8,488 |
+| 000-0016 | 236 | 29 | 2,752 | 396 |
+| 000-0032 | 171 | 29 | 4,536 | 756 |
+| 000-0064 | 400 | 20 | 19,900 | 952 |
+| 000-0128 | 626 | 25 | 59,256 | 2,432 |
+| 000-0256 | 727 | 43 | 135,640 | 8,212 |
 | 000-0512 | 644 | 67 | 235,388 | 25,660 |
-| 000-1024 | 324 | 72 | 228,744 | 52,756 |
-| 1025+ | 186 | 60 | 356,456 | 124,840 |
+| 000-1024 | 323 | 71 | 227,796 | 51,808 |
+| 1025+ | 187 | 60 | 358,712 | 124,840 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 160
 - Matched-to-unmatched transferable families retained: 0
 - Conservative unmatched queue entries retained: 0
 - Program-region code bytes: 1,082,496
-- Bytes assigned to provisional candidate bodies: 1,043,748
-- Code bytes outside provisional candidate bodies: 38,748
+- Bytes assigned to provisional candidate bodies: 1,043,980
+- Code bytes outside provisional candidate bodies: 38,516
 
 Exact duplicate families with both matched and unmatched members are
 the first source-reuse targets. The conservative queue additionally
@@ -81,7 +81,7 @@ register dependency, and no contradictory boundary finding.
 | Module | Sweep candidates | Published candidates | Gap ranges | Gap bytes | Contradictory findings |
 |---|---:|---:|---:|---:|---:|
 | resident | 1,360 | 1,360 | 2 | 14,536 | 12 |
-| overlay_1 | 1,203 | 680 | 87 | 14,340 | 1,175 |
+| overlay_1 | 1,203 | 666 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
 | overlay_4 | 466 | 336 | 33 | 5,208 | 489 |
 | overlay_5 | 408 | 380 | 1 | 16 | 75 |
