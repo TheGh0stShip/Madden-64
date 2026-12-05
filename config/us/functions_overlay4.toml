@@ -25,10 +25,7 @@ functions = [
     { name = "func_800C81C0", vram = 0x800c81c0, size = 0xc8 }, # c
     { name = "func_800C8288", vram = 0x800c8288, size = 0xac }, # c
     { name = "func_800C8334", vram = 0x800c8334, size = 0x40 }, # c
-    { name = "func_800C8620", vram = 0x800c8620, size = 0x8 }, # fragment
-    { name = "func_800C8630", vram = 0x800c8630, size = 0x10 }, # fragment
-    { name = "func_800C8674", vram = 0x800c8674, size = 0xb8 }, # leaf falls_through
-    { name = "func_800C872C", vram = 0x800c872c, size = 0x128 }, # c
+    { name = "func_800C8374", vram = 0x800c8374, size = 0x4e0 }, # c boundary-corrected (linked 0x800C6AD4)
     { name = "func_800C8854", vram = 0x800c8854, size = 0x110 }, # c
     { name = "func_800C8964", vram = 0x800c8964, size = 0x208 }, # uncatalogued-head
     { name = "func_800C8B6C", vram = 0x800c8b6c, size = 0x9c }, # c

@@ -4,6 +4,9 @@ loader	src/data/loader/terminal_alignment.c	.rodata	0x80200688	0x8	af5570f5a1810
 resident	src/data/resident/in_text_overlay_load_records.c	.data	0x800420A0	0x10	8782ae56bbb0850683991020afc6b5fbe120336b4ea9d7919ba6dc8f94792361	16
 overlay_1	src/data/overlay1/func_8009932C_alignment.c	.rodata	0x80094FBC	0x4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119	4
 overlay_1	src/data/overlay1/allocation_prefix.c	.rodata	0x800B9574	0x4	095bd01e627e2efcc0ec8fa1b9d73eb30a6c77128fee13b7787512d1f60f8b5e	4
+overlay_2	src/data/overlay_2/team_edit_slot_positions.c	.rodata	0x8008BAEC	0x9	f323cb178d431780ff8dc626c27e4941859d1406ae49239040288cdf0672e50e	9
+overlay_2	src/data/overlay_2/team_edit_pad_slot_positions.c	.rodata	0x8008BAF8	0x9	439e4caafe77bde247df9c800bc0c10949fbcb326dda65d6c20678e77809125d	9
+overlay_2	src/data/overlay_2/team_edit_pad_positions.c	.rodata	0x8008BB04	0x4	e676e38cc04e7008bd0bde12bc5aee3db1b6a0da536f23c95675cd67393745c7	4
 overlay_2	src/data/overlay_2/roster_validation_strings.c	.rodata	0x8008C21C	0x26	4e9bb0074b057c8cd310841aa65fb3ede5259134dd99d6c0dd9db95a1208cdbc	38
 overlay_2	src/data/overlay_2/credit_strings.c	.rodata	0x8008C3A8	0x688	9a609dca719b7be2f03d68a34c9f7b347973372310da6168a6e1781b7116ce2c	1527
 overlay_2	src/data/overlay_2/menu_strings.c	.rodata	0x8008CA30	0x464	315609f255c81b939e8aa026ec7dd4e5c8ae86bcbf803d135caf06cbb1488c76	993
@@ -16,3 +19,9 @@ overlay_2	src/data/overlay_2/percent_format.c	.rodata	0x8008C10C	0x2	bbb3afa31af
 overlay_2	src/data/overlay_2/team_rank_data.c	.rodata	0x8008C244	0x34	94585ac70706d8101c0e5b1dd596bb1db2be54731829fbe187250dc9edc5631c	48
 overlay_2	src/data/overlay_2/weekly_award_labels.c	.rodata	0x8008C314	0x21	0e2183e06bfa2113ca549c79017aa5e81da29cf81650c8fc4fc116e55a22e052	33
 overlay_2	src/data/overlay_2/player_name_separator.c	.rodata	0x8008C3A4	0x2	869f1dfb999a452f497a4cf7f44db2d6ee661f74a9e7e05251bc1420e50672d4	2
+overlay_2	src/data/overlay_2/request_resource_ids.c	.rodata	0x8008B9FC	0x5A	b1e2c22f50a08ee937f48f56ef84e514cff7f3c06a77566e2ee47b23c8050558	90
+overlay_2	src/data/overlay_2/team_name_marks.c	.rodata	0x8008BA78	0x33	0cebf6ac1d636df1f5d91c5c9562bea3970241fa3f2429ea5008388b22b42eb5	48
+overlay_2	src/data/overlay_2/menu_resource_kinds.c	.rodata	0x8008BACC	0x20	476a269e0ee1eb1b51a3fe8708a7c7b0dd2a0025b176d7c70117621ca69a27d1	32
+overlay_2	src/data/overlay_2/team_editor_resource_kinds.c	.rodata	0x8008BB5C	0x30	93fb859987e811a6b51c2e76a19281655f68ad1906ef203e4380a9f4000ce7e2	48
+overlay_2	src/data/overlay_2/team_editor_ids.c	.rodata	0x8008BB90	0x20	02c1b2a600cadc6133cb2c316dcf59ff2ff5153801734efc5e28a3174013d539	32
+overlay_2	src/data/overlay_2/trade_dialog_defaults.c	.rodata	0x8008BF0C	0x10	8a3986808816bd00a0701f513a5fb2a7811e443b9339b0ef509ee143e31c5ffa	16

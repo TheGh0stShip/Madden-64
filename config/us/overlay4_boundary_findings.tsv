@@ -14,13 +14,13 @@ address	kind	function	detail
 0x800C8010	falls_through	0x800C8010	preceding code continues into this entry
 0x800C8050	stray_words		0x8 non-code bytes before 0x800C8058
 0x800C8058	late_start	0x800C8058	reads v0 set by the preceding bytes
-0x800C8374	in_text_data		0x2AC bytes of non-code inside text
-0x800C8374	rejected_start		sweep seed: falls into the next function
-0x800C8628	stray_words		0x8 non-code bytes before 0x800C8630
-0x800C8640	in_text_data		0x34 bytes of non-code inside text
-0x800C8674	late_start	0x800C8674	reads v0 set by the preceding bytes
-0x800C8728	shared_epilogue	0x800C8674	branch to epilogue at 0x800C882C in 0x800C872C
-0x800C8768	branch_outside	0x800C872C	branch to 0x800C8628 outside any entry
+0x800C8374	confirmed_start	0x800C8374	complete 0x4E0-byte exact C callback at linked 0x800C6AD4; two initialized pointers reach the start
+0x800C8620	merged_false_fragment	0x800C8374	interior branch block of the complete callback
+0x800C8630	merged_false_fragment	0x800C8374	interior branch block of the complete callback
+0x800C8674	merged_false_fragment	0x800C8374	interior branch block of the complete callback
+0x800C8728	internal_branch	0x800C8374	branch to callback epilogue at 0x800C882C
+0x800C872C	merged_false_fragment	0x800C8374	delay slot inside the complete callback
+0x800C8768	internal_branch	0x800C8374	branch to internal block at 0x800C8628
 0x800C8964	in_text_data		0x188 bytes of non-code inside text
 0x800C8964	rejected_start		sweep seed: falls into the next function
 0x800C8AEC	confirmed_start	0x800C8AEC	exact 0x19C-byte KMC C unit; preceding function returns at 0x800C8AE4 and this unit owns a complete epilogue

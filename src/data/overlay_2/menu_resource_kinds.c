@@ -1,0 +1,7 @@
+#include "types.h"
+
+typedef struct {
+    s32 v[8];
+} Kinds;
+
+const Kinds D_8008BACC = {{0x1D0, 0x1D8, 0x1E0, 0x1E8, 0x1F0, 0x1F8, 0x200, 0x208}};

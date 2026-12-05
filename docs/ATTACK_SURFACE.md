@@ -45,8 +45,8 @@ heuristic boundary catalogues and are not equivalent measures.
 |---|---:|---:|---:|---:|
 | boot_loader | 5 | 0 | 632 | 0 |
 | overlay_1 | 592 | 565 | 225,504 | 207,448 |
-| overlay_2 | 567 | 565 | 199,192 | 191,940 |
-| overlay_4 | 335 | 266 | 124,056 | 82,760 |
+| overlay_2 | 567 | 566 | 199,192 | 195,488 |
+| overlay_4 | 332 | 267 | 124,800 | 84,008 |
 | overlay_5 | 380 | 368 | 123,656 | 102,320 |
 | resident | 1,360 | 1,268 | 378,060 | 315,656 |
 
@@ -54,22 +54,22 @@ heuristic boundary catalogues and are not equivalent measures.
 
 | Function bytes | Candidates | Unmatched | Candidate bytes | Unmatched bytes |
 |---|---:|---:|---:|---:|
-| 000-0016 | 219 | 15 | 2,560 | 228 |
+| 000-0016 | 217 | 13 | 2,536 | 204 |
 | 000-0032 | 148 | 6 | 3,956 | 176 |
 | 000-0064 | 388 | 8 | 19,328 | 368 |
 | 000-0128 | 619 | 14 | 58,668 | 1,464 |
-| 000-0256 | 715 | 26 | 133,372 | 4,956 |
-| 000-0512 | 633 | 46 | 231,156 | 17,324 |
+| 000-0256 | 714 | 25 | 133,188 | 4,772 |
+| 000-0512 | 632 | 45 | 230,860 | 17,028 |
 | 000-1024 | 326 | 49 | 229,968 | 34,732 |
-| 1025+ | 191 | 43 | 372,092 | 91,728 |
+| 1025+ | 192 | 42 | 373,340 | 88,180 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 157
 - Matched-to-unmatched transferable families retained: 0
 - Conservative unmatched queue entries retained: 0
 - Program-region code bytes: 1,082,496
-- Bytes assigned to provisional candidate bodies: 1,051,100
-- Code bytes outside provisional candidate bodies: 31,396
+- Bytes assigned to provisional candidate bodies: 1,051,844
+- Code bytes outside provisional candidate bodies: 30,652
 
 Exact duplicate families with both matched and unmatched members are
 the first source-reuse targets. The conservative queue additionally
@@ -83,7 +83,7 @@ register dependency, and no contradictory boundary finding.
 | resident | 1,360 | 1,360 | 2 | 14,536 | 12 |
 | overlay_1 | 1,203 | 592 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
-| overlay_4 | 466 | 335 | 33 | 5,208 | 489 |
+| overlay_4 | 466 | 332 | 33 | 5,208 | 489 |
 | overlay_5 | 408 | 380 | 1 | 16 | 75 |
 
 These findings are an audit queue, not additional progress. They include

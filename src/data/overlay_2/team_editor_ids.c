@@ -1,0 +1,7 @@
+#include "types.h"
+
+typedef struct {
+    s32 unk_00[8];
+} IdList;
+
+const IdList D_8008BB90 = {{0x86, 0x87, 0x88, 0x89, 0x8A, 0x8B, 0x8C, 0x8D}};
