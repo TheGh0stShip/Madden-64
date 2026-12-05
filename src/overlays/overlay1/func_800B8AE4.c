@@ -85,7 +85,7 @@ typedef struct {
 } Save;
 
 s32 func_8000C8DC(s32);
-s16 func_8000C8EC(s32);
+s32 func_8000C8EC(s32);
 Save *func_80032E00(s32, s32);
 s16 func_800C157C(Player *);
 

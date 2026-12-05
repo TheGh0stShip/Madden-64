@@ -24,7 +24,7 @@ void func_8000C8DC(u8* object) {
     *(u16*)(object + 0x206) &= ~0x100;
 }
 
-u16 func_8000C8EC(u8* object) {
+s32 func_8000C8EC(u8* object) {
     return *(u16*)(object + 0x206) & 0x100;
 }
 
