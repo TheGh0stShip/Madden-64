@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct Overlay5ObjectSystem {
-    void *types;
+    void **types;
     void *current;
     void *field08;
     s16 field0C;
@@ -11,7 +11,7 @@ typedef struct Overlay5ObjectSystem {
     void *field14;
 } Overlay5ObjectSystem;
 
-extern u8 D_80072440[];
+extern void *D_80072440[7];
 extern Overlay5ObjectSystem *D_80072460;
 
 void *func_80032E00(s32 mode, s32 size);

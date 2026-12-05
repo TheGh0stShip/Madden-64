@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 965 source units and match 359,991 bytes of the
+The ranges below link from 1,153 source units and match 426,471 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -111,13 +111,46 @@ linking, for the byte comparison.
 | Resident | `0x80056A88–0x80058D73` | 17 | 8,940 |
 | Resident | `0x8005DE58–0x8005F863` | 14 | 6,668 |
 | Resident | `0x80060370–0x8006492B` | 66 | 17,852 |
+| Overlay 1 | `0x8008B8E8–0x8008CEA3` | 2 | 5,564 |
+| Overlay 1 | `0x8008D1EC–0x8008F317` | 4 | 8,492 |
+| Overlay 1 | `0x8008F414–0x8008F5FF` | 3 | 492 |
+| Overlay 1 | `0x80093110–0x800933BB` | 4 | 684 |
 | Overlay 1 | `0x80098178–0x800992AB` | 6 | 4,404 |
 | Overlay 1 | `0x80099BD4–0x8009A767` | 4 | 2,964 |
+| Overlay 1 | `0x8009B280–0x8009B78F` | 2 | 1,296 |
+| Overlay 1 | `0x8009BCB0–0x8009C3BB` | 3 | 1,804 |
+| Overlay 1 | `0x8009C448–0x8009C9E7` | 3 | 1,440 |
 | Overlay 1 | `0x8009F4D4–0x8009FC43` | 2 | 1,904 |
 | Overlay 1 | `0x800A03E4–0x800A10E3` | 6 | 3,328 |
+| Overlay 1 | `0x800A1A84–0x800A1CDB` | 2 | 600 |
 | Overlay 1 | `0x800A2EB4–0x800A365B` | 6 | 1,960 |
+| Overlay 1 | `0x800A6FCC–0x800A7513` | 3 | 1,352 |
+| Overlay 1 | `0x800A76E8–0x800A801F` | 2 | 2,360 |
+| Overlay 1 | `0x800A8CC0–0x800A8F87` | 2 | 712 |
+| Overlay 1 | `0x800A9330–0x800A9F97` | 4 | 3,176 |
+| Overlay 1 | `0x800B1E14–0x800B1E97` | 2 | 132 |
+| Overlay 1 | `0x800B22A4–0x800B2393` | 2 | 240 |
+| Overlay 1 | `0x800B28B4–0x800B2DF7` | 4 | 1,348 |
 | Overlay 1 | `0x800B3548–0x800B5027` | 6 | 6,880 |
+| Overlay 1 | `0x800B5028–0x800B59BF` | 3 | 2,456 |
+| Overlay 1 | `0x800B5D88–0x800B5E7F` | 4 | 248 |
+| Overlay 1 | `0x800B6CC0–0x800B6D6B` | 2 | 172 |
+| Overlay 1 | `0x800B7004–0x800B74FB` | 5 | 1,272 |
+| Overlay 1 | `0x800B7680–0x800B7A77` | 4 | 1,016 |
+| Overlay 1 | `0x800BAA80–0x800BAC0B` | 2 | 396 |
+| Overlay 1 | `0x800BB728–0x800BBA63` | 3 | 828 |
 | Overlay 1 | `0x800BC004–0x800BCB73` | 6 | 2,928 |
+| Overlay 1 | `0x800BCB74–0x800BCE9F` | 2 | 812 |
+| Overlay 1 | `0x800BCF98–0x800BD853` | 7 | 2,236 |
+| Overlay 1 | `0x800BDAE8–0x800BDF67` | 3 | 1,152 |
+| Overlay 1 | `0x800BE980–0x800BEF33` | 5 | 1,460 |
+| Overlay 1 | `0x800BF1C8–0x800BF96B` | 8 | 1,956 |
+| Overlay 1 | `0x800C0AE4–0x800C0BBB` | 2 | 216 |
+| Overlay 1 | `0x800C0C8C–0x800C1177` | 4 | 1,260 |
+| Overlay 1 | `0x800C12B4–0x800C13FF` | 3 | 332 |
+| Overlay 1 | `0x800C1EF8–0x800C1FA7` | 2 | 176 |
+| Overlay 1 | `0x800C20F0–0x800C218F` | 2 | 160 |
+| Overlay 1 | `0x800C2310–0x800C2D9F` | 2 | 2,704 |
 | Overlay 2 | `0x8008B8E8–0x8008B917` | 1 | 48 |
 | Overlay 2 | `0x8008B9FC–0x8008BA57` | 1 | 92 |
 | Overlay 2 | `0x8008BA78–0x8008BAAB` | 1 | 52 |
@@ -148,13 +181,16 @@ linking, for the byte comparison.
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
 | Overlay 5 | `0x800C5F50–0x800C616C` | 1 | 541 |
-| Overlay 5 | `0x800C708C–0x800C76A3` | 1 | 1,560 |
+| Overlay 5 | `0x800C6170–0x800C8593` | 23 | 9,252 |
 | Overlay 5 | `0x800C8598–0x800C8867` | 1 | 720 |
 | Overlay 5 | `0x800C8BB0–0x800C8BF7` | 1 | 72 |
 | Overlay 5 | `0x800CAC58–0x800CB433` | 1 | 2,012 |
+| Overlay 5 | `0x800D2068–0x800D209B` | 1 | 52 |
 | Overlay 5 | `0x800D20A0–0x800D6BA3` | 65 | 19,204 |
 | Overlay 5 | `0x800D785C–0x800DAF1B` | 29 | 14,016 |
 | Overlay 5 | `0x800DAF20–0x800DE8FB` | 52 | 14,812 |
+| Overlay 5 | `0x800DE900–0x800E0B63` | 50 | 8,804 |
+| Overlay 5 | `0x800E0B68–0x800E10D3` | 10 | 1,388 |
 | Overlay 5 | `0x800E1418–0x800E14CF` | 1 | 184 |
 | Overlay 5 | `0x800E2B44–0x800E3713` | 1 | 3,024 |
 | Overlay 5 | `0x800E44B4–0x800E7C15` | 1 | 14,178 |
