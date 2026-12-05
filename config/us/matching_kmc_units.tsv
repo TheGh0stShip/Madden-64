@@ -529,7 +529,7 @@
 0x33B3C	0x114	src/code/memory_pool_block_resize.c	--assembler=asn64 --symbol=D_8007A414:0x8007A414 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	9b1f069c34bee6f40757f33b538234c68986e9cf825423dd949b8b16871910bb
 0x33C50	0xDC	src/code/memory_block_split.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	7d191d556e18131a17dd055bae01e96cc4426f45758a5496d27b80cc7ae86cba
 0x33D2C	0x48	src/code/channel_maximum_size.c	--symbol=D_8007A40C:0x8007A40C -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	f0e03fca6c04ec52b78c4e897815eea8bbb878fe586a9a958a23ededab193230
-0x33D74	0xE4	src/code/memory_table_create.c	--assembler=asn64 --normalizer-enable-KMC-LATE-S0-SETUP -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	d93aa31398617c7a5dc375d4196d2177fafa7efeaac978191731b73cff6d689a
+0x33D74	0xE4	src/code/memory_table_create.c	--assembler=asn64 --symbol=D_8007A3FC:0x8007A3FC --symbol=func_80032E00:0x80032E00 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	d93aa31398617c7a5dc375d4196d2177fafa7efeaac978191731b73cff6d689a
 0x33E58	0x40	src/code/stream_release.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	bb64cf6d1bc5be58f89326314c0b4271d802f687eb0aaaa8b4931ac79e5a8325
 0x33E98	0x30	src/code/stream_block_pop.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	0c7601dade8f8fbaafb3cefecd0ea516976ec49f5dd43a9ce03d36e3e17bd5ad
 0x33EC8	0x40	src/code/stream_block_append.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	3f3ffdf9d3155144b80490fd4e2b882d1fd1ce8d4dbf072719b370a8100eef32
