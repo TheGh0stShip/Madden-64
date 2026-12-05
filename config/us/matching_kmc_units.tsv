@@ -413,7 +413,7 @@
 0x2C470	0x1A8	src/code/gameplay_interface_process.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	43dfd822e7ecf937299c3e23c025d69d103f18cca92c6534b28af8f069c1ffad
 0x2C618	0x198	src/code/gameplay_interface_finalize.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	36bb12cae0910cf3f3f732f590f131605dcc6e95fd84b4e7497971d4fea628b9
 0x2CA5C	0xB4	src/code/packed_field_variant_get.c	--assembler=asn64 --section-base=.rodata:0x80001288 -O2 -G0 -mips3 -mgp32 -mfp32	0e7ce1cd47421f4946aebbfe8e9254a61181abf4848eb452d0573de1389d3e0d
-0x2CB10	0x94	src/code/packed_field_primary_get.c	--assembler=asn64 --section-base=.rodata:0x800012B0 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	0f10e6075d1156b3ac6a086ce5495050445466dd8df8f604070e28baeaff02e
+0x2CB10	0x94	src/code/packed_field_primary_get.c	--assembler=asn64 --section-base=.rodata:0x800012B0 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	0f10e6075d1156b3ac6a086ce549505044546f6dd8df8f604070e28baeaff02e
 0x2CBA4	0x98	src/code/packed_field_secondary_get.c	--assembler=asn64 --section-base=.rodata:0x800012D0 -O2 -G0 -mips3 -mgp32 -mfp32	1615257ac4fae1693f3da2cdba1669bdc93a6865055650894d07b2f1453bb1c2
 0x2CC3C	0xCC	src/code/packed_field_extended_get.c	--assembler=asn64 --section-base=.rodata:0x800012F0 -O2 -G0 -mips3 -mgp32 -mfp32	7509e71f0c09bdd6a813532c8ef82487c77dfc5ba43d8124887fa6a5943b87f0
 0x2CD08	0xEC	src/code/team_secondary_stats_accumulate.c	--assembler=asn64 --symbol=D_8006B9D8:0x8006B9D8 --symbol=D_8006B9DC:0x8006B9DC --symbol=D_80080C90:0x80080C90 --symbol=frame_identifier_find:0x80028A58 --symbol=roster_stat_process:0x800241A0 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	ee20a9dafe069cf426fcd1622bc99625aef0a776ee4ae8b12dc00879bdef46a2
@@ -885,7 +885,7 @@
 0x463F0	0x8	src/code/late_noop_secondary.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	78aa5094d5ec7291c79f799c009d04f06c2f20187988e3dcc8d35ee5efdbb378
 0x463F8	0x44	src/code/runtime_range_allocate.c	--symbol=func_80032E00:0x80032E00 --symbol=D_80074D78:0x80074D78 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	7378a853ffb83aa81aac49222dc4aa3912a5f13935a11e1aecb3e2303f7e408f
 0x4643C	0xBC	src/code/audio_timeline_update.c	--assembler=asn64 --symbol=D_80074D78:0x80074D78 --symbol=D_8008A5B4:0x8008A5B4 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	deb1ddb393d931653cb4e5ee513b8a480b4b66f074f8964e483362911548db42
-0x464F8	0x30	src/code/late_resource_release.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	b8c473319d37265dbba5b21dafbf24827b7e8e116c574eb15dffdd0dae861b
+0x464F8	0x30	src/code/late_resource_release.c	--assembler=asn64 --symbol=D_80074D78:0x80074D78 --symbol=func_80032F3C:0x80032F3C -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	b8c473319d37265dbba5b21dafbfdf24827b7e8e116c574eb15dffdd0dae861b
 0x55368	0x150	src/code/object_state_process.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	30979702dd097b84d1799e2339779148fb740af50825c30d4e3c9422a34dcc3b
 0x554B8	0x130	src/code/object_stream_driver_process.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	9185523d2a740e8f25c6571a5398c8dadd5c469edef2b46e75c29e052585e129
 0x555E8	0x104	src/code/stream_chunk_process.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	ee9afc6d484e30a4d756eaa16f1f5ffbeef9f2ea0ba0db93e1a1b29cb6128c7e
