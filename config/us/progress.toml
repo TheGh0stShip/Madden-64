@@ -11,7 +11,7 @@ total_functions = 3232
 
 [progress]
 matched_data = 155472
-matched_functions = 3066
+matched_functions = 3067
 loader_manifests = [
   "config/us/matching_loader_kmc_units.tsv",
   "config/us/matching_loader_asm_units.tsv",
@@ -21,6 +21,7 @@ resident_functions = "config/us/functions_resident.toml"
 manifests = [
   "config/us/matching_ido_sources.tsv",
   "config/us/matching_asm_units.tsv",
+  "config/us/matching_startup_asm_units.tsv",
   "config/us/matching_rsp_asm_units.tsv",
   "config/us/matching_rsp_graphics_asm_units.tsv",
   "config/us/matching_kmc_units.tsv",

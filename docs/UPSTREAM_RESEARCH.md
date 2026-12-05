@@ -166,10 +166,10 @@ as an entry object, including [Mario Kart 64's linker layout](https://github.com
 and the [N64 decompilation project collection](https://github.com/n64decomp).
 
 The integrated Madden version preserves its actual stack top, BSS interval,
-and call target and matches `0x80000440..0x8000047B` byte for byte. The absolute
-call instruction is encoded explicitly because this GNU assembler path treats
-the numeric jump operand as a relocation against address zero; mnemonic form
-therefore did not reproduce the linked ROM word.
+and call target and matches `0x80000440..0x8000047B` byte for byte. The published
+SN Systems startup source establishes provenance for the full sequence. The
+reconstruction now links the mnemonic call using the matching thread startup
+symbol. [Startup proof](assembly-provenance.md#resident-psy-q-startup).
 
 ## Blocking ROM DMA transfer
 

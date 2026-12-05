@@ -49,9 +49,21 @@ C.  They are credited separately as proven handwritten assembly:
 | `src/libultra/os_get_count.s`, `os_set_compare.s` | `osGetCount`, `__osSetCompare` | [`getcount.s`](https://github.com/decompals/ultralib/blob/e24c836796df4bf520ff8b11a5c9d2cea3a66cbd/src/os/getcount.s), [`setcompare.s`](https://github.com/decompals/ultralib/blob/e24c836796df4bf520ff8b11a5c9d2cea3a66cbd/src/os/setcompare.s) |
 
 The row-level evidence, exact Madden ranges, and pinned links are maintained in
-`config/us/handwritten_asm_provenance.tsv`. It currently covers 19,116 bytes.
+`config/us/handwritten_asm_provenance.tsv`. It currently covers 19,176 bytes.
 The assembly-reference track remains broader: an `.s` file is not promoted to
 this proven-handwritten set merely because its bytes match the ROM.
+
+## Resident Psy-Q startup
+
+The resident entry at `0x80000440..0x8000047C` uses the handwritten SN Systems
+`SNMAIN.S` template preserved in the released Frogger 2 Nintendo 64 source.
+The source explicitly handles an empty BSS, increments the word pointer,
+clears the preceding word in the loop branch's delay slot, calls the game,
+and traps if that call returns. This sequence matches the complete Madden
+entry when assembled with stack top `0x803FFFF0`, BSS bounds
+`0x800776C0..0x8008B8E0`, and game entry `0x8002E6C8`. The GNU source keeps
+the call as a relocation to the matching resident thread startup routine.
+[Pinned SNMAIN.S source](https://github.com/HighwayFrogs/frogger2-n64/blob/883acffd611be1199d60bd2f889aaf8881801f02/N64/SNMAIN.S).
 
 ## RSP task bootstrap
 

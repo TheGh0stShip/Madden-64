@@ -99,6 +99,7 @@ match-asm: audit
 		--symbols config/us/symbol_addrs.txt \
 		build/us/matching_ido_asm_units.tsv=ido5.3 \
 		config/us/matching_asm_units.tsv=as \
+		config/us/matching_startup_asm_units.tsv=gnu-as \
 		config/us/matching_rsp_asm_units.tsv=gnu-as \
 		config/us/matching_rsp_graphics_asm_units.tsv=rsp-as
 	$(N64DK) match-batch --project . \

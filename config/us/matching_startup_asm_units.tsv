@@ -1,0 +1,2 @@
+# gnu-as; ROM_START SIZE SOURCE FLAGS SHA256
+0x1040	0x3C	src/runtime/program_entry.s	--symbol=func_8002E6C8:0x8002E6C8	9e26c5ef4301d640ffa5a4303b238bf4bf54993b42137833937b0ecbee0e5b67

@@ -1,4 +1,5 @@
 # ROM_START	SIZE	SOURCE	IDENTITY	UPSTREAM	EVIDENCE
+0x1040	0x3C	src/runtime/program_entry.s	SNMAIN	https://github.com/HighwayFrogs/frogger2-n64/blob/883acffd611be1199d60bd2f889aaf8881801f02/N64/SNMAIN.S	original handwritten Psy-Q startup template; same BSS loop, call, delay slots, and return trap, replayed with Madden's BSS and entry addresses
 0x11E0	0x74	src/boot/osInvalICache.s	osInvalICache	https://github.com/n64decomp/libreultra/blob/1aca5c13ca041cef86f8dc194b727361dad9c09b/src/os/invalicache.s	complete cache-control sequence matches upstream handwritten .s
 0x1260	0x28	src/boot/osWritebackDCacheAll.s	osWritebackDCacheAll	https://github.com/n64decomp/libreultra/blob/1aca5c13ca041cef86f8dc194b727361dad9c09b/src/os/writebackdcacheall.s	complete cache-control sequence matches upstream handwritten .s
 0x47518	0x60	src/libultra/os_get_int_mask.s	osGetIntMask	https://github.com/decompals/ultralib/blob/e24c836796df4bf520ff8b11a5c9d2cea3a66cbd/src/os/getintmask.s	complete COP0 and MI interrupt-mask sequence matches upstream handwritten .s
