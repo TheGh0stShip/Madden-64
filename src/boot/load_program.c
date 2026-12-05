@@ -13,10 +13,10 @@ void boot_load_program(void)
     s32 index;
     s32 previous;
     u32 entry;
-    register volatile u32 *pi_dram_address __asm__("$3");
-    register volatile u32 *pi_cart_address __asm__("$5");
-    register volatile u32 *pi_status __asm__("$6");
-    register u32 packed_address __asm__("$4");
+    register volatile u32 *pi_dram_address;
+    register volatile u32 *pi_cart_address;
+    register volatile u32 *pi_status;
+    u32 packed_address;
     u32 packed_offset;
 
     pi_dram_address = (volatile u32 *)0xa4500010;
@@ -28,8 +28,9 @@ void boot_load_program(void)
     *pi_cart_address = 0x0f;
     *pi_status = 1;
 
-    packed_offset = *(u32 *)packed_address;
-    decode_lz_type_1((u8 *)(packed_address + packed_offset), (u8 *)0x80000400);
+    packed_offset = *(volatile u32 *)packed_address;
+    packed_address += packed_offset;
+    decode_lz_type_1((u8 *)packed_address, (u8 *)0x80000400);
 
     index = 0x0f;
     destination = (s32 *)0x8000043c;

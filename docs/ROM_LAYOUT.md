@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 388 source units and match 156,301 bytes of the
+The ranges below link from 392 source units and match 175,267 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -100,6 +100,7 @@ linking, for the byte comparison.
 
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
+| Boot | `0x80200410–0x802004DB` | 1 | 204 |
 | Resident | `0x8002A358–0x8002BBAF` | 14 | 6,232 |
 | Resident | `0x8004F9E8–0x80050E9F` | 9 | 5,304 |
 | Resident | `0x80054768–0x800561FB` | 29 | 6,804 |
@@ -142,6 +143,7 @@ linking, for the byte comparison.
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
 | Overlay 5 | `0x800C5F50–0x800C616C` | 1 | 541 |
+| Overlay 5 | `0x800C708C–0x800C76A3` | 1 | 1,560 |
 | Overlay 5 | `0x800C8598–0x800C8867` | 1 | 720 |
 | Overlay 5 | `0x800C8BB0–0x800C8BF7` | 1 | 72 |
 | Overlay 5 | `0x800CAC58–0x800CB433` | 1 | 2,012 |
@@ -150,6 +152,8 @@ linking, for the byte comparison.
 | Overlay 5 | `0x800D785C–0x800D83F7` | 1 | 2,972 |
 | Overlay 5 | `0x800DAF30–0x800DE8FB` | 51 | 14,796 |
 | Overlay 5 | `0x800E1418–0x800E14CF` | 1 | 184 |
+| Overlay 5 | `0x800E2B44–0x800E3713` | 1 | 3,024 |
+| Overlay 5 | `0x800E44B4–0x800E7C15` | 1 | 14,178 |
 
 The Overlay 2 windows around `0x8009652C` link using declared symbols and
 compiler-built resident switch tables. The intervening routine still needs a
@@ -159,7 +163,9 @@ Its caller remains unresolved in the surveyed images.
 
 The Overlay 5 menu label block contains 39 referenced strings occupying
 492 bytes and 49 compiler-emitted alignment bytes between them. The preceding
-eight-byte header and three bytes after the last string remain unowned.
+eight-byte header and three bytes after the last string remain unowned. The
+menu option descriptors in the linked tail use C pointer fields for the labels
+and links. All 39 label addresses are emitted as source relocations in that tail.
 
 `config/us/matching_compiler_sections.tsv` gives compiler-emitted data its own
 placement and digest. Thirty-one Overlay 2 sections provide 2,109 bytes of

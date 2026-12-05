@@ -43,11 +43,11 @@ heuristic boundary catalogues and are not equivalent measures.
 
 | Module | Functions | Matched | Candidate bytes | Matched bytes |
 |---|---:|---:|---:|---:|
-| boot_loader | 5 | 0 | 632 | 0 |
+| boot_loader | 5 | 1 | 632 | 204 |
 | overlay_1 | 592 | 565 | 225,504 | 207,448 |
 | overlay_2 | 567 | 566 | 199,192 | 195,488 |
 | overlay_4 | 330 | 269 | 124,800 | 86,852 |
-| overlay_5 | 380 | 372 | 123,680 | 108,820 |
+| overlay_5 | 380 | 374 | 123,680 | 113,404 |
 | resident | 1,360 | 1,268 | 378,060 | 315,656 |
 
 ### Size distribution
@@ -58,10 +58,10 @@ heuristic boundary catalogues and are not equivalent measures.
 | 000-0032 | 148 | 6 | 3,956 | 176 |
 | 000-0064 | 387 | 8 | 19,264 | 368 |
 | 000-0128 | 620 | 14 | 58,740 | 1,464 |
-| 000-0256 | 714 | 25 | 133,196 | 4,772 |
+| 000-0256 | 714 | 24 | 133,196 | 4,568 |
 | 000-0512 | 631 | 43 | 230,512 | 16,188 |
 | 000-1024 | 325 | 46 | 229,372 | 32,644 |
-| 1025+ | 192 | 39 | 374,292 | 81,788 |
+| 1025+ | 192 | 37 | 374,292 | 77,204 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 157
