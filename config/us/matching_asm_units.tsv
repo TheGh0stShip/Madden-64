@@ -43,7 +43,6 @@
 0xDC1C	0x294	src/code/display_object_transform.s	-O2 -G0 -mips3 -mgp32 -mfp32	a9960ab350f2f21e8388ae87640a9711836d4bb6290310ed22ec03919fa1225f
 0xFC38	0x294	src/code/object_resource_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	522575978ca10ad3c658dfbf37587fd7df443ca4a8c18e1c8897346b096093bc
 0x26B44	0x258	src/code/gameplay_event_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	593790b783e860a6be29683accfd82d2c31b13f6293bc659b99a22e6e97a4752
-0x3667C	0x258	src/code/memory_block_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	a5f668f4cb6403757058a37502f7a2d42e3aea2b6d37405a8b51339f2ca0887f
 0x4190C	0x254	src/code/interface_runtime_prepare.s	-O2 -G0 -mips3 -mgp32 -mfp32	50b4af718c32cb97d8760beea5ea2aac8384a514ce9faf3271acd395337805dd
 0x37364	0x23C	src/code/memory_pool_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	0772237cd205e292cc9c11a831ba74f4cab293b0e1ed2345a5adeef0ab04df0b
 0x4427C	0x238	src/code/display_context_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	25527a2d1eb8bacc6038054e32d534cbfa0358454b62ba4e85a17f58131a94fe
@@ -52,7 +51,6 @@
 0x2DD4C	0x204	src/code/gameplay_record_update_tertiary.s	-O2 -G0 -mips3 -mgp32 -mfp32	4e68c6d4bcf65e6e633f8fd36adfd9fa42a2f9c69ee0f65c09b3948382547f7d
 0x3D00C	0x200	src/code/audio_stream_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	e2905fad917ec54a4b1ed4707ed27c5223fc010463a9692baef68ce332d0a75f
 0x29DD4	0x1F8	src/code/menu_mode_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	32acffb7892567d36a15c97b0ced5e8dce0f7fb60ca96f225b224a011445f616
-0x2A898	0x1F0	src/code/menu_record_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	8db15eab71898a8c05f7b3112c0b1f225f6bbaa21ec707688241f51447d96eed
 0x1DF00	0x1D4	src/code/ui_text_line_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	1dd1f510c70fc094d6ce675c29feb7fd1c41ccc75abcc53f877d9e39d3e5e6fb
 0x1E0D4	0x1D4	src/code/ui_text_line_finalize.s	-O2 -G0 -mips3 -mgp32 -mfp32	28b725715d6f3fc92cc79b5d765e9cd2294191129fa50138e110b7182d696a21
 0x1F0B0	0x1B8	src/code/ui_menu_primary.s	-O2 -G0 -mips3 -mgp32 -mfp32	f3fb131a69d6c490fff002466f427a361c6a2f3ee979e37f58561332760a2e6b
