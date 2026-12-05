@@ -146,8 +146,9 @@ linking, for the byte comparison.
 | Overlay 5 | `0x800CAC58–0x800CB433` | 1 | 2,012 |
 | Overlay 5 | `0x800D5654–0x800D57CB` | 1 | 376 |
 | Overlay 5 | `0x800D5918–0x800D5C1B` | 1 | 772 |
+| Overlay 5 | `0x800D5C1C–0x800D6BA3` | 21 | 3,976 |
 | Overlay 5 | `0x800D785C–0x800D83F7` | 1 | 2,972 |
-| Overlay 5 | `0x800DAF30–0x800DE8FB` | 51 | 14,796 |
+| Overlay 5 | `0x800DAF20–0x800DE8FB` | 52 | 14,812 |
 | Overlay 5 | `0x800E1418–0x800E14CF` | 1 | 184 |
 | Overlay 5 | `0x800E2B44–0x800E3713` | 1 | 3,024 |
 | Overlay 5 | `0x800E44B4–0x800E7C15` | 1 | 14,178 |
@@ -158,7 +159,10 @@ source-link binding for `D_8008796F`. A separate Overlay 2 window starting
 at `0x8009AC70` links through the last declared text span using 49 independently
 checked initialized slices totaling 3,123 bytes. The Overlay 5 routine at `0x800D5918`
 has a complete function frame and reads a fifth argument from the caller stack.
-Its caller remains unresolved in the surveyed images. The Overlay 5 switch routine
+Its caller remains unresolved in the surveyed images. The source link
+starting at `0x800DAF20` also checks a 36-byte resident dispatch table at
+`0x800024C0` against the independently compiled resident data owner. The
+Overlay 5 switch routine
 at `0x800D1CA8..0x800D2068` has a verified entry, return, and thirteen table
 slots. Its fixed-point case bodies remain outside the compiled C ranges.
 
