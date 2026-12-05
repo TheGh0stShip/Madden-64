@@ -1,4 +1,5 @@
 address	kind	function	detail
+0x800CD7E0	false_split	func_800CD7E0	8-byte load of D_8007A310 belongs to the switch body formerly catalogued at 0x800CD7E8; the resident dispatch table D_80072198 targets 0x800CD7E0
 0x800D1094	false_split	func_800D1094	8-byte global-address setup belongs to the body formerly catalogued at 0x800D109C; the only direct call targets 0x800D1094 and none target 0x800D109C
 0x800DCC14	false_split	func_800DCC14	8-byte global-address setup belongs to the body formerly catalogued at 0x800DCC1C; both direct calls target 0x800DCC14 and none target 0x800DCC1C
 0x800DD8C4	false_split	func_800DD8C4	8-byte global-address setup belongs to the body formerly catalogued at 0x800DD8CC; the only direct call targets 0x800DD8C4 and none target 0x800DD8CC

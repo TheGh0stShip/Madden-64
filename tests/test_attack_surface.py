@@ -41,8 +41,8 @@ class AttackSurfaceTests(unittest.TestCase):
         status = self.analysis["functions"]["catalogue_status"]
         self.assertTrue(status["provisional"])
         self.assertEqual(status["program_code_bytes"], 1082496)
-        self.assertEqual(status["catalogue_body_bytes"], 1047740)
-        self.assertEqual(status["code_bytes_outside_catalogue_bodies"], 34756)
+        self.assertEqual(status["catalogue_body_bytes"], 1047748)
+        self.assertEqual(status["code_bytes_outside_catalogue_bodies"], 34748)
         self.assertEqual(status["boundary_audits"]["resident"]["in_text_data_bytes"],
                          0x38C8)
         self.assertGreater(

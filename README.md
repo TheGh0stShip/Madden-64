@@ -112,7 +112,7 @@ project percentage. Current audited measures are:
 
 | Measure | Verified or identified | Scope | Progress |
 |---|---:|---:|---:|
-| Matching decompiled C code | 877,124 bytes | 1,082,496 bytes | 81.03% |
+| Matching decompiled C code | 877,132 bytes | 1,082,496 bytes | 81.03% |
 | Assembly-assisted C reference coverage | 7,256 bytes | 1,082,496 bytes | 0.67% |
 | Matching assembly reference coverage | 74,672 bytes | 1,082,496 bytes | 6.90% |
 | Evidence-typed initialized data | 155,472 bytes | 155,472 bytes | 100% |

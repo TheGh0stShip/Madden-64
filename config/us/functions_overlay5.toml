@@ -102,7 +102,7 @@ functions = [
     { name = "func_800CCB94", vram = 0x800ccb94, size = 0x244 }, # c
     { name = "func_800CCDD8", vram = 0x800ccdd8, size = 0x264 }, # c
     { name = "func_800CD03C", vram = 0x800cd03c, size = 0x7a4 }, # c
-    { name = "func_800CD7E8", vram = 0x800cd7e8, size = 0x2fc }, # c
+    { name = "func_800CD7E0", vram = 0x800cd7e0, size = 0x304 }, # c
     { name = "func_800CDAE4", vram = 0x800cdae4, size = 0x168 }, # c
     { name = "func_800CDC4C", vram = 0x800cdc4c, size = 0x18c }, # c
     { name = "func_800CDDD8", vram = 0x800cddd8, size = 0x218 }, # c
