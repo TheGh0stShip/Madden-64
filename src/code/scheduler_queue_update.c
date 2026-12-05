@@ -20,7 +20,7 @@ extern s32 resource_tnmf_resolve(void *key);
 extern void grid_handles_build(u16 bank, u16 sound, u16 channel, u16 index);
 extern void grid_row_handles_build(u16 bank, u16 sound, u16 channel);
 extern void func_8004445C(u16 channel);
-extern void func_80044530(s32 voice, u16 bank, u16 sound, u8 channel, u8 slot, s32 arg5);
+extern void func_80044530(u8 *destination, u16 handle, u16 sound, u8 alternate, u8 slot, u8 part);
 extern void func_800420B0(u16 bank, s32 arg1);
 extern void func_8004291C(void);
 extern u32 memory_pool_range_take(s32 pool, u32 size);
@@ -51,8 +51,8 @@ void scheduler_queue_update(u16 bank, s32 mode, u16 *sounds, u16 *channels)
         }
         grid_row_handles_build(D_8007A9A4, D_80074904[i], i);
         func_8004445C(i);
-        func_80044530(D_8007A908[i].voiceA, bank, sounds[i], channels[i], i, 0);
-        func_80044530(D_8007A908[i].voiceB, bank, sounds[i], channels[i], i, 1);
+        func_80044530((u8 *)D_8007A908[i].voiceA, bank, sounds[i], channels[i], i, 0);
+        func_80044530((u8 *)D_8007A908[i].voiceB, bank, sounds[i], channels[i], i, 1);
     }
     func_800420B0(bank, 0x1C);
     func_8004291C();

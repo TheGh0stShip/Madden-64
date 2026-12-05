@@ -36,7 +36,6 @@
 0x3E9F8	0x444	src/code/audio_bank_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	92da4e40e2ec40056a7d4fc1244b56178bc258cfe80ea1b305fbbf3823bcd837
 0x10534	0x1070	src/code/display_object_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	2b8d50ecd697654af8797b353ff0ab83018aff665d1debd7177e159846ef7892
 0x12764	0xC50	src/code/render_command_dispatch.s	-O2 -G0 -mips3 -mgp32 -mfp32	c4344c589a0abeb25c7558f71c7e842a767e4d05ad194d2d79ee5576bc17e9e5
-0x29344	0x314	src/code/frame_identifier_resolve.s	-O2 -G0 -mips3 -mgp32 -mfp32	1c3f0072ac5519edc3fdf0bf0d90ca1dfdabb5f9a3847a61ee6f000d3b328b7a
 0x2F660	0x310	src/code/gameplay_command_dispatch.s	-O2 -G0 -mips3 -mgp32 -mfp32	d47bd89424929d9e063bf1b90014a69e85f191ffdbf99a8c92b9dd951153e3c7
 0x2C7B0	0x2AC	src/code/packed_field_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	738906d22be55aa24e94d0c6d441f9fa83da39b279c3f5d8cdb70218489698d5
 0x1692C	0x2A4	src/code/render_state_consume.s	-O2 -G0 -mips3 -mgp32 -mfp32	69b6cbfc61bf5b8666b6511ff20e0193e02892f7860dcdeb5c3d33e5756530cc
@@ -63,4 +62,3 @@
 0x43DBC	0x124	src/code/func_800431BC.s	-O2 -G0 -mips3 -mgp32 -mfp32	16afa1c5266789d61ff676883384308f2d34d1d5151ebae772f2ac6f354f6598
 0x43EE0	0x124	src/code/func_800432E0.s	-O2 -G0 -mips3 -mgp32 -mfp32	cabbf35b645f3d96e48b9d01f66fba3ba9324a836a2b6e531e436499662f53b2
 0x44D08	0x168	src/code/func_80044108.s	-O2 -G0 -mips3 -mgp32 -mfp32	9bcee98ebd98e8333b0a3313b568d54af490b498e67bc88898db8429b0363e7d
-0x45130	0x164	src/code/func_80044530.s	-O2 -G0 -mips3 -mgp32 -mfp32	5a4b1c387e9e332a0c0c3ad74e8ff5f0ded094a862a59456fc23230bc2e3cfae

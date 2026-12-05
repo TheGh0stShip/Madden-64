@@ -456,7 +456,7 @@ functions = [
     { name = "packed_field_dispatch", vram = 0x800282c8, size = 0xa4 }, # c
     { name = "frame_resource_finalize", vram = 0x8002836c, size = 0x1ac }, # asm
     { name = "frame_resource_update", vram = 0x80028518, size = 0x22c }, # asm
-    { name = "frame_identifier_resolve", vram = 0x80028744, size = 0x314 }, # asm
+    { name = "frame_identifier_resolve", vram = 0x80028744, size = 0x314 }, # c
     { name = "frame_identifier_find", vram = 0x80028a58, size = 0xb0 }, # c
     { name = "func_80028B08", vram = 0x80028b08, size = 0x114 }, # c
     { name = "mode_resources_initialize", vram = 0x80028c1c, size = 0x8c }, # c
@@ -968,7 +968,7 @@ functions = [
     { name = "func_80044454", vram = 0x80044454, size = 0x8 }, # stub
     { name = "func_8004445C", vram = 0x8004445c, size = 0x74 }, # c
     { name = "func_800444D0", vram = 0x800444d0, size = 0x60 }, # c
-    { name = "func_80044530", vram = 0x80044530, size = 0x164 }, # asm
+    { name = "func_80044530", vram = 0x80044530, size = 0x164 }, # c
     { name = "grid_row_handles_build", vram = 0x80044694, size = 0xb0 }, # c
     { name = "indexed_range_submit", vram = 0x80044744, size = 0x80 }, # c
     { name = "grid_handles_build", vram = 0x800447c4, size = 0xa8 }, # c
