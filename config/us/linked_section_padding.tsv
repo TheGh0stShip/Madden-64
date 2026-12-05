@@ -1,0 +1,10 @@
+# IMAGE START END SECTION PREDECESSOR SUCCESSOR
+overlay2	0x8008B99C	0x8008B9A0	.rodata	src/overlays/overlay2/func_800A3EB8.c	src/overlays/overlay2/func_800A43B0.c
+overlay2	0x8008BC3C	0x8008BC40	.rodata	src/overlays/overlay2/func_800A80E8.c	src/overlays/overlay2/func_800A8330.c
+overlay2	0x8008BCEC	0x8008BCF0	.rodata	src/overlays/overlay2/func_800A8F18.c	src/overlays/overlay2/func_800A9FFC.c
+overlay2	0x8008BE04	0x8008BE08	.rodata	src/data/overlay_2/schedule_labels.c	src/overlays/overlay2/func_800AC174.c
+overlay2	0x8008BF24	0x8008BF28	.rodata	src/overlays/overlay2/func_800AFA50.c	src/overlays/overlay2/func_800AFD54.c
+overlay2	0x8008BFAF	0x8008BFB0	.rodata	src/overlays/overlay2/func_800B0BA0.c	src/overlays/overlay2/func_800B10D0.c
+overlay2	0x8008C022	0x8008C028	.rodata	src/overlays/overlay2/func_800B186C.c	src/overlays/overlay2/func_800B26A8.c
+overlay2	0x8008C12C	0x8008C130	.rodata	src/overlays/overlay2/func_800B3558.c	src/overlays/overlay2/func_800B3700.c
+overlay2	0x8008C14C	0x8008C150	.rodata	src/overlays/overlay2/func_800B3700.c	src/overlays/overlay2/func_800B3B44.c

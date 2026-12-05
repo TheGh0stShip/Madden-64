@@ -147,6 +147,28 @@ def resident_data_bindings() -> dict[str, dict[str, int]]:
     return result
 
 
+def section_placement_padding(image: str, spans: list[SourceSpan]) -> list[SourceSpan]:
+    """Declare reviewed gaps whose fill is checked against native ELF placement."""
+    starts = {(span.unit.vram, span.section): index for index, span in enumerate(spans)}
+    ends = {(span.unit.vram + span.unit.size, span.section): span.unit.name for span in spans}
+    path = CONFIG / "linked_section_padding.tsv"
+    for line in path.read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        module, start, end, section, predecessor, successor = line.split("\t")
+        if module != image:
+            continue
+        start, end = int(start, 0), int(end, 0)
+        index = starts.get((end, section))
+        if start >= end or index is None or ends.get((start, section)) != predecessor:
+            raise ValueError(f"{image}: missing adjacent sections at 0x{start:08X}..0x{end:08X}")
+        span = spans[index]
+        if span.unit.name != successor or span.alignment_padding:
+            raise ValueError(f"{image}: invalid section padding successor at 0x{end:08X}")
+        spans[index] = replace(span, alignment_padding=end - start)
+    return spans
+
+
 def source_spans(image: str, base: int, handwritten: dict, data_rows: list[dict]) -> tuple[list[SourceSpan], list[str]]:
     spans = []
     excluded = []
@@ -189,7 +211,7 @@ def source_spans(image: str, base: int, handwritten: dict, data_rows: list[dict]
         # instructions. Its compiled function owns those bytes in the link.
         prefix = 8 if image == "resident" and source == "src/data/resident/low_rodata.c" else 0
         spans.append(SourceSpan(unit, section, prefix))
-    return spans, excluded
+    return section_placement_padding(image, spans), excluded
 
 
 def image_symbols(name: str, extra: list[Path]) -> dict[str, int]:
