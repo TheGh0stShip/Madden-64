@@ -385,7 +385,7 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 "label": "Proven handwritten assembly",
                 "scope": (
                     "Byte-identical assembly whose identity and handwritten "
-                    "origin are established by pinned external .s sources; "
+                    "origin are established by external source or documented assembler evidence; "
                     "tracked separately and never credited as decompiled C."
                 ),
                 "measurement": {

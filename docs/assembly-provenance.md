@@ -49,14 +49,14 @@ C.  They are credited separately as proven handwritten assembly:
 | `src/libultra/os_get_count.s`, `os_set_compare.s` | `osGetCount`, `__osSetCompare` | [`getcount.s`](https://github.com/decompals/ultralib/blob/e24c836796df4bf520ff8b11a5c9d2cea3a66cbd/src/os/getcount.s), [`setcompare.s`](https://github.com/decompals/ultralib/blob/e24c836796df4bf520ff8b11a5c9d2cea3a66cbd/src/os/setcompare.s) |
 
 The row-level evidence, exact Madden ranges, and pinned links are maintained in
-`config/us/handwritten_asm_provenance.tsv`.  It currently covers 4,792 bytes.
+`config/us/handwritten_asm_provenance.tsv`. It currently covers 19,116 bytes.
 The assembly-reference track remains broader: an `.s` file is not promoted to
 this proven-handwritten set merely because its bytes match the ROM.
 
 ## RSP task bootstrap
 
-The 204-byte program at `0x80050EA8..0x80050F74` is the SDK's
-`rspboot`. Its task-header offsets, DMA polling, yield handling and
+The 208-byte range at `0x80050EA8..0x80050F78` contains the SDK's
+`rspboot` and its final four alignment bytes. Its task-header offsets, DMA polling, yield handling and
 jump to the loaded microcode agree with the independently reconstructed SDK
 assembly. The reference reconstruction and Madden source each assemble all
 51 instructions to the same bytes. The Nintendo reference identifies this
@@ -66,6 +66,42 @@ period RSP assembly workflow. [SDK reference reconstruction](https://github.com/
 Madden's GNU assembler recipe checks the RSP jump labels at their
 `0x04001000` execution origin. Its object has no relocations, so the
 resident source linker can place the same bytes in RDRAM unchanged.
+
+## SDK graphics microcode 1.21
+
+The original Nintendo OS/PC 2.0H SDK includes `GSPF3DEX.FIFO.O`,
+`GSPL3DEX.FIFO.O`, and `GSPF3DLX.REJ.FIFO.O` under `USR/LIB/PR`.
+The package changelog identifies these objects as the January 14, 1997
+version 1.21 release, also named in each object's embedded DMEM banner.
+All three original `.text` and `.data` sections match the raw resident
+record and all four overlay composites. The original `RSPBOOT.O` also
+matches the full bootstrap. The SDK ISO has SHA-256
+`c6ec53fe3da3ca7d3e26e489f70e72a56ed7af04ba2d84092916764a9395a0a5`.
+[Nintendo SDK archive](https://ultra64.ca/resources/software-test/).
+
+SGI's graphics microcode build example assembles `gmain.s` and the graphics
+overlay `.s` files with `rspasm`, combines their blocks with `buildtask`, and
+packages the resulting text and data with `rsp2elf`. Its first DMEM table
+records the assembler-defined IMEM destinations and the storage offsets and
+lengths filled by `buildtask`. All twelve graphics blocks here follow that
+layout. Their native RSP register operations, overlapping IMEM destinations,
+and SDK ELF layout corroborate the assembly origin. The archived SDK objects
+establish the identity and bytes. The `.s` files here reconstruct their executable
+instructions with local labels and explicit delay slots. [SGI graphics overlay recipe](https://ultra64.ca/files/documentation/silicon-graphics/SGI_Nintendo_64_RSP_Programmers_Guide.pdf#page=138).
+
+| Program | Madden text range | DMEM table in resident data | DMA blocks |
+| --- | --- | --- | ---: |
+| F3DEX | `0x80050F78..0x800523A8` | `0x80075D00` | 5 |
+| L3DEX | `0x800523A8..0x80053398` | `0x80076500` | 2 |
+| F3DLX.Rej | `0x80053398..0x80054768` | `0x80076D00` | 5 |
+
+The source object lane assembles the blocks in their stored order at the IMEM
+addresses supplied by the tables. The F3DLX.Rej source emits eight final
+alignment bytes outside its last DMA block, as present in the original SDK
+ELF text section. The [matching manifest](../config/us/matching_rsp_graphics_asm_units.tsv)
+pins each assembled text digest. The [resident window verifier](../tools/verify_program_windows.py)
+checks the linked output against both retail views. The SDK objects are
+reference evidence used for provenance and byte comparison.
 
 ## Assembler compatibility is not handwritten code
 

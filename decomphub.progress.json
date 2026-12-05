@@ -19,7 +19,7 @@
       "scope": "Byte-identical .s units retained as disassembly and reverse-engineering reference; excluded from C decompilation progress.",
       "measurement": {
         "kind": "ratio",
-        "completed": 65000,
+        "completed": 79320,
         "total": 1082496,
         "unit": "bytes"
       }
@@ -38,10 +38,10 @@
     {
       "id": "proven-handwritten-assembly",
       "label": "Proven handwritten assembly",
-      "scope": "Byte-identical assembly whose identity and handwritten origin are established by pinned external .s sources; tracked separately and never credited as decompiled C.",
+      "scope": "Byte-identical assembly whose identity and handwritten origin are established by external source or documented assembler evidence; tracked separately and never credited as decompiled C.",
       "measurement": {
         "kind": "ratio",
-        "completed": 4796,
+        "completed": 19116,
         "total": 1082496,
         "unit": "bytes"
       }

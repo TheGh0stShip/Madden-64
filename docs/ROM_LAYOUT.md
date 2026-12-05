@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 3,029 source units and match 1,105,438 bytes of the
+The ranges below link from 3,032 source units and match 1,119,797 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -129,9 +129,9 @@ resolve each pointer within its compiled object's extent.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | [2 linked ranges](../config/us/linked_boot_windows.tsv) | 7 | 700 |
-| Resident | [78 linked ranges](../config/us/linked_resident_windows.tsv) | 1,219 | 423,572 |
+| Resident | [77 linked ranges](../config/us/linked_resident_windows.tsv) | 1,222 | 437,896 |
 | Overlay 1 | [21 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,020 |
-| Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
+| Overlay 2 | [6 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,982 |
 | Overlay 4 | [27 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,684 |
 | Overlay 5 | [11 linked ranges](../config/us/linked_overlay5_windows.tsv) | 379 | 135,515 |
 
