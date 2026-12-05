@@ -361,7 +361,7 @@ functions = [
     { name = "menu_player_update", vram = 0x8001fa68, size = 0x200 }, # c
     { name = "menu_scroll_initialize", vram = 0x8001fc68, size = 0xa0 }, # c
     { name = "menu_player_state_update", vram = 0x8001fd08, size = 0x4b0 }, # asm
-    { name = "menu_animation_update", vram = 0x800201b8, size = 0x474 }, # asm
+    { name = "menu_animation_update", vram = 0x800201b8, size = 0x474 }, # c
     { name = "menu_state_render", vram = 0x8002062c, size = 0x30c }, # asm
     { name = "func_80020938", vram = 0x80020938, size = 0x54 }, # c
     { name = "func_8002098C", vram = 0x8002098c, size = 0x10 }, # stub
@@ -838,7 +838,7 @@ functions = [
     { name = "audio_profile_load", vram = 0x8003dbb0, size = 0xa4 }, # c
     { name = "func_8003DC54", vram = 0x8003dc54, size = 0x150 }, # c
     { name = "func_8003DDA4", vram = 0x8003dda4, size = 0x54 }, # leaf
-    { name = "audio_bank_process", vram = 0x8003ddf8, size = 0x444 }, # asm
+    { name = "audio_bank_process", vram = 0x8003ddf8, size = 0x444 }, # c
     { name = "func_8003E23C", vram = 0x8003e23c, size = 0x84 }, # c
     { name = "audio_name_find", vram = 0x8003e2c0, size = 0xc8 }, # c
     { name = "func_8003E388", vram = 0x8003e388, size = 0x58 }, # c
