@@ -47,8 +47,6 @@
 0x132F8	0x160	src/overlays/overlay1/func_800A22FC.s	-O2 -G0 -mips3 -mgp32 -mfp32	1768755ca1cfbf397ddd0015bcd714b759aa9da34603f6af4cfbaa2301282105
 0x13458	0x10	src/overlays/overlay1/func_800A245C.s	-O2 -G0 -mips3 -mgp32 -mfp32	06ae544c15d127b4d5d30e2459982953a62b519d5321d5d42dcde9b72ba608de
 0x13474	0x224	src/overlays/overlay1/func_800A2478.s	-O2 -G0 -mips3 -mgp32 -mfp32	91e8952c5a571a35ee47a0f014c897a46a70443ace6dc91949ded0b068583b95
-0x17C44	0xD0	src/overlays/overlay1/func_800A6C48.s	-O2 -G0 -mips3 -mgp32 -mfp32	68213f33cd81a6d7e74294b3c397bda619d324d34944b34a913f6492e9443d56
-0x17D14	0x1D8	src/overlays/overlay1/func_800A6D18.s	-O2 -G0 -mips3 -mgp32 -mfp32	8ebecf042573aba0bbb36484ad6fc2fc27e7fe0ae9fbd5cc7c09ccc88cee298b
 0x17F54	0x68	src/overlays/overlay1/func_800A6F58.s	-O2 -G0 -mips3 -mgp32 -mfp32	34207b8c4ad413ffd91b8927d95f6b5f15596e0d85633e2fdc213fd5751b078d
 0x194FC	0x6A8	src/overlays/overlay1/func_800A8500.s	-O2 -G0 -mips3 -mgp32 -mfp32	1ec54c849eae94f2cb9c5b2fbb20137247340d7021fa200454c77a78afae3058
 0x1B090	0x90	src/overlays/overlay1/func_800AA094.s	-O2 -G0 -mips3 -mgp32 -mfp32	5f1eaa5f48c803f57d82bee7525cc524f688139de06adf2599b03b40e5582684
@@ -68,7 +66,6 @@
 0x2FE24	0x21C	src/overlays/overlay1/func_800BEE28.s	-O2 -G0 -mips3 -mgp32 -mfp32	9a68c861195dad45dc9dcaa1148301521677db9490e0830ebf863a71a08b0186
 0x30040	0x160	src/overlays/overlay1/func_800BF044.s	-O2 -G0 -mips3 -mgp32 -mfp32	be078139c47c32b12b8016f049d5a31cd1607c6d8469ea3ee96c46cecb2019f2
 0x31588	0x19C	src/overlays/overlay1/func_800C058C.s	-O2 -G0 -mips3 -mgp32 -mfp32	7a09e5b32fb945763fe26070e2d87cf34596b4f204aa9746fffc038ec1e80432
-0x31CFC	0x3B0	src/overlays/overlay1/func_800C0D00.s	-O2 -G0 -mips3 -mgp32 -mfp32	6a940371c7852c7537f5010ff1dd9fcf469a951a1d122d3ce6cbc448b34a6833
 0x32F74	0x30	src/overlays/overlay1/func_800C1F78.s	-O2 -G0 -mips3 -mgp32 -mfp32	91153f32e4d4eac24b6ee9a45b36149fcf0b9445285ce30ea5203de927ef39ce
 0x32FA4	0xF0	src/overlays/overlay1/func_800C1FA8.s	-O2 -G0 -mips3 -mgp32 -mfp32	bb96e6ff4d2652bb9acaf7e4975f7d175de28c2cf229d3c80231b5e5111f82b1
 0x330EC	0x60	src/overlays/overlay1/func_800C20F0.s	-O2 -G0 -mips3 -mgp32 -mfp32	886923d133e523dfe26451d2f2132b2dfef0fb60b7631533cf91a83bbd472811
