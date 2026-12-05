@@ -17,6 +17,7 @@ typedef struct {
 } UnkDesc;
 
 extern u8 D_800908B8[];
+extern u8 *D_80086DD8;
 extern s8 D_80087AF2;
 extern Unk80086E30 D_80086E30;
 extern void *D_8008931C;
@@ -31,7 +32,7 @@ void func_8000D834(void *, void *);
 void *func_8000D8DC(s32, UnkDesc *);
 void func_80016FE4(void *);
 
-void func_800D565C(void) {
+void func_800D5654(void) {
     UnkDesc desc;
     Unk80086E30 *obj;
     u8 *cur;
@@ -39,6 +40,7 @@ void func_800D565C(void) {
     void *tmp;
     u16 t;
 
+    cur = D_80086DD8;
     if (cur == D_800908B8 || D_80087AF2 == 1) {
         obj = func_800DD634();
     } else {

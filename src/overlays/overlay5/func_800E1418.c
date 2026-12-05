@@ -4,7 +4,8 @@ extern s16 D_80084F6C;
 
 s16 func_800E1588(s32 index);
 
-void func_800E1420(s32 current) {
+void func_800E1418(void) {
+    s32 current = (u16)D_80084F6C;
     s16 original = current;
     s32 initial_limit = 4;
 

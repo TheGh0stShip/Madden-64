@@ -5,10 +5,9 @@
 #endif
 
 s32 func_80016FF4(void *);                      /* extern */
-s32 func_8002FFEC(s32 *);                   /* extern */
+extern void func_8002FFEC(s32 value);
 extern void *D_80071964;
 extern s8 D_80071968;
-extern s32 D_800948BC;
 
 void func_800948C4(void) {
     s32 temp_v1;
@@ -19,6 +18,6 @@ void func_800948C4(void) {
         return;
     }
     func_80016FF4(D_80071964);
-    func_8002FFEC(&D_800948BC);
+    func_8002FFEC((s32)func_800948C4);
     D_80071968 = 0;
 }

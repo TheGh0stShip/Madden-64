@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 253 source units and match 101,376 bytes of the
+The ranges below link from 386 source units and match 152,788 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -126,9 +126,8 @@ linking, for the byte comparison.
 | Overlay 2 | `0x8008C3A4–0x8008C3A5` | 1 | 2 |
 | Overlay 2 | `0x8008C3A8–0x8008CE93` | 2 | 2,796 |
 | Overlay 2 | `0x8008CE98–0x8008CEAD` | 1 | 22 |
-| Overlay 2 | `0x8008E6EC–0x8008EE87` | 1 | 1,948 |
-| Overlay 2 | `0x80096AD0–0x8009707B` | 1 | 1,452 |
-| Overlay 2 | `0x800977B4–0x80097D5F` | 1 | 1,452 |
+| Overlay 2 | `0x8008CEB0–0x8009652B` | 101 | 38,524 |
+| Overlay 2 | `0x80096604–0x80099DF7` | 30 | 14,324 |
 | Overlay 2 | `0x8009CDAC–0x8009D69B` | 1 | 2,288 |
 | Overlay 2 | `0x8009F698–0x8009FD97` | 1 | 1,792 |
 | Overlay 2 | `0x800A0720–0x800A0DA3` | 1 | 1,668 |
@@ -143,7 +142,18 @@ linking, for the byte comparison.
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
 | Overlay 5 | `0x800C8598–0x800C8867` | 1 | 720 |
+| Overlay 5 | `0x800C8BB0–0x800C8BF7` | 1 | 72 |
+| Overlay 5 | `0x800CAC58–0x800CB433` | 1 | 2,012 |
+| Overlay 5 | `0x800D5654–0x800D57CB` | 1 | 376 |
+| Overlay 5 | `0x800D5918–0x800D5C1B` | 1 | 772 |
 | Overlay 5 | `0x800DAF30–0x800DE8FB` | 51 | 14,796 |
+| Overlay 5 | `0x800E1418–0x800E14CF` | 1 | 184 |
+
+The Overlay 2 windows around `0x8009652C` link using declared symbols and
+compiler-built resident switch tables. The intervening routine still needs a
+source-link binding for `D_8008796F`. The Overlay 5 routine at `0x800D5918`
+has a complete function frame and reads a fifth argument from the caller stack.
+Its caller remains unresolved in the surveyed images.
 
 `config/us/matching_compiler_sections.tsv` gives compiler-emitted data its own
 placement and digest. Thirty-one Overlay 2 sections provide 2,109 bytes of

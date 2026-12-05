@@ -42,7 +42,7 @@ functions = [
     { name = "func_800C8B24", vram = 0x800c8b24, size = 0x28 }, # c
     { name = "func_800C8B4C", vram = 0x800c8b4c, size = 0x44 }, # c
     { name = "func_800C8B90", vram = 0x800c8b90, size = 0x20 }, # c
-    { name = "func_800C8BB8", vram = 0x800c8bb8, size = 0x40 }, # c
+    { name = "func_800C8BB0", vram = 0x800c8bb0, size = 0x48 }, # c boundary-corrected
     { name = "func_800C8BF8", vram = 0x800c8bf8, size = 0x28 }, # c
     { name = "func_800C8C20", vram = 0x800c8c20, size = 0x28 }, # c
     { name = "func_800C8C48", vram = 0x800c8c48, size = 0x3c }, # c
@@ -177,7 +177,7 @@ functions = [
     { name = "func_800D5290", vram = 0x800d5290, size = 0xac }, # c
     { name = "func_800D533C", vram = 0x800d533c, size = 0x1a8 }, # c
     { name = "func_800D54E4", vram = 0x800d54e4, size = 0x170 }, # c
-    { name = "func_800D565C", vram = 0x800d565c, size = 0x170 }, # c
+    { name = "func_800D5654", vram = 0x800d5654, size = 0x178 }, # c boundary-corrected
     { name = "func_800D57CC", vram = 0x800d57cc, size = 0x14c }, # c
     { name = "func_800D5918", vram = 0x800d5918, size = 0x304 }, # c
     { name = "func_800D5C1C", vram = 0x800d5c1c, size = 0x10c }, # c
@@ -349,7 +349,7 @@ functions = [
     { name = "func_800E12A0", vram = 0x800e12a0, size = 0x70 }, # c
     { name = "func_800E1310", vram = 0x800e1310, size = 0x44 }, # c
     { name = "func_800E1354", vram = 0x800e1354, size = 0xc4 }, # c
-    { name = "func_800E1420", vram = 0x800e1420, size = 0xb0 }, # c
+    { name = "func_800E1418", vram = 0x800e1418, size = 0xb8 }, # c boundary-corrected
     { name = "func_800E14D0", vram = 0x800e14d0, size = 0x7c }, # c
     { name = "func_800E154C", vram = 0x800e154c, size = 0x3c }, # c
     { name = "func_800E1588", vram = 0x800e1588, size = 0x108 }, # c
