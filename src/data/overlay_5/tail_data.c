@@ -1,4 +1,5 @@
 /* overlay_5 tail_data 0x800E44B4..0x800E7C16: generated from results/data-ledger.tsv by tools/gen.py */
+#include "types.h"
 #include "overlay5_descriptor_state.h"
 
 typedef struct {
