@@ -34,7 +34,7 @@ extern s16 func_8003E388(s16, s16);
 extern s16 func_8003FC94(s16, s16);
 extern s32 func_800D3DD4(s16, ItemD4E68 *, s16, s32);
 extern s32 func_800D4994(s16, u32);
-extern s16 func_800D4A90(s16, u8);
+extern s16 func_800D4A90(s16, s16);
 extern TeamData D_80080CFC[];
 
 s32 func_800D4E68(s16 team, s16 slot, s32 flags, s32 arg3, u8 *arg4, s32 arg5) {

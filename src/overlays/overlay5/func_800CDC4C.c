@@ -12,7 +12,7 @@ extern s32 func_8002209C(u16, u16, u16);
 extern u8 func_80022AD8(u16, u16);
 extern s32 func_8003FC94(s8, s16);
 extern s32 func_80022234(u16, u16);
-extern s32 func_800D4A90(s16, u8);
+extern s16 func_800D4A90(s16, s16);
 
 void func_800CDC4C(void) {
     u32 i;

@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 887 source units and match 321,543 bytes of the
+The ranges below link from 900 source units and match 327,771 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -145,9 +145,7 @@ linking, for the byte comparison.
 | Overlay 5 | `0x800C8598–0x800C8867` | 1 | 720 |
 | Overlay 5 | `0x800C8BB0–0x800C8BF7` | 1 | 72 |
 | Overlay 5 | `0x800CAC58–0x800CB433` | 1 | 2,012 |
-| Overlay 5 | `0x800D5654–0x800D57CB` | 1 | 376 |
-| Overlay 5 | `0x800D5918–0x800D5C1B` | 1 | 772 |
-| Overlay 5 | `0x800D5C1C–0x800D6BA3` | 21 | 3,976 |
+| Overlay 5 | `0x800D3F4C–0x800D6BA3` | 36 | 11,352 |
 | Overlay 5 | `0x800D785C–0x800DAF1B` | 29 | 14,016 |
 | Overlay 5 | `0x800DAF20–0x800DE8FB` | 52 | 14,812 |
 | Overlay 5 | `0x800E1418–0x800E14CF` | 1 | 184 |
@@ -165,7 +163,9 @@ The settings routine at `0x8009652C` reads offset `0xF` through the same
 40-byte record that the adjacent load and save routines copy. A separate
 Overlay 2 window starting at `0x8009AC70` links through the last declared
 text span using 49 independently
-checked initialized slices totaling 3,123 bytes. The Overlay 5 routine at `0x800D5918`
+checked initialized slices totaling 3,123 bytes. The Overlay 5 range starting
+at `0x800D3F4C` checks two independently compiled resident tables totaling
+164 bytes. The routine at `0x800D5918`
 has a complete function frame and reads a fifth argument from the caller stack.
 Its caller remains unresolved in the surveyed images. The source link
 starting at `0x800D785C` also checks four independently compiled resident
