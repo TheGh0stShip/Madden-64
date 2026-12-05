@@ -165,7 +165,7 @@ functions = [
     { name = "func_800D3C0C", vram = 0x800d3c0c, size = 0x18 }, # leaf
     { name = "func_800D3C24", vram = 0x800d3c24, size = 0x1b0 }, # c
     { name = "func_800D3DD4", vram = 0x800d3dd4, size = 0x178 }, # c
-    { name = "func_800D3F4C", vram = 0x800d3f4c, size = 0xa8 }, # leaf
+    { name = "func_800D3F4C", vram = 0x800d3f4c, size = 0xa8 }, # c
     { name = "func_800D3FF4", vram = 0x800d3ff4, size = 0xb0 }, # c
     { name = "func_800D40A4", vram = 0x800d40a4, size = 0xc8 }, # c
     { name = "func_800D416C", vram = 0x800d416c, size = 0x3dc }, # c

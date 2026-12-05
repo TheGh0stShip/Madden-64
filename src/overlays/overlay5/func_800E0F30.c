@@ -16,7 +16,7 @@ typedef struct {
 } Obj;
 
 extern s32 D_8007238C;
-s16 func_800D3F4C(u8 a, s32 *b, s16 c, s32 d);
+s16 func_800D3F4C(s16 steps, s32 *position, s16 limit, s16 direction);
 void func_800E0D30(Obj *obj);
 
 s32 func_800E0F30(Obj *obj) {

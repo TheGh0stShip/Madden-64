@@ -31,6 +31,9 @@ address	kind	function	detail
 0x8009AD68	merged_false_fragment	0x8009A760	assembly reference block inside the complete function
 0x8009DC40	confirmed_start	0x8009DC40	complete 0x2F8-byte C function at linked 0x8009951C
 0x800A13F8	confirmed_start	0x800A13F8	complete 0x2D8-byte C function at linked 0x8009CCD4
+0x800A16D0	confirmed_start	0x800A16D0	complete 0x2EC-byte C function at linked 0x8009CFAC
+0x800A1844	merged_false_fragment	0x800A16D0	assembly reference block inside the complete function
+0x800A1984	merged_false_fragment	0x800A16D0	assembly reference block inside the complete function
 0x800A27F0	confirmed_start	0x800A27F0	complete 0x88C-byte C function at linked 0x8009E0CC
 0x800A2800	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
 0x800A2834	merged_false_fragment	0x800A27F0	assembly reference block inside the complete function
@@ -288,9 +291,6 @@ address	kind	function	detail
 0x800A0E14	stray_words		0x8 non-code bytes before 0x800A0E1C
 0x800A0EE0	in_text_data		0x80 bytes of non-code inside text
 0x800A0FE8	interior_alias	0x800A0FE8	label reached only by branches from 0x800A0CE4
-0x800A16D0	in_text_data		0x174 bytes of non-code inside text
-0x800A16D0	rejected_start		sweep seed: falls into the next function
-0x800A1844	late_start	0x800A1844	reads v0 set by the preceding bytes
 0x800A1A50	branch_outside	0x800A19BC	branch to 0x800A1ED8 outside any entry
 0x800A1A74	branch_outside	0x800A19BC	branch to 0x800A1EC0 outside any entry
 0x800A1AC0	branch_outside	0x800A1AB4	branch to 0x800A1EC0 outside any entry

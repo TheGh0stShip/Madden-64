@@ -181,8 +181,7 @@ functions = [
     { name = "func_800A1180", vram = 0x800a1180, size = 0x15c }, # c
     { name = "func_800A12DC", vram = 0x800a12dc, size = 0x11c }, # c
     { name = "func_800A13F8", vram = 0x800a13f8, size = 0x2d8 }, # c (linked 0x8009CCD4)
-    { name = "func_800A1844", vram = 0x800a1844, size = 0x140 }, # asm
-    { name = "func_800A1984", vram = 0x800a1984, size = 0x38 }, # asm
+    { name = "func_800A16D0", vram = 0x800a16d0, size = 0x2ec }, # c (linked 0x8009CFAC)
     { name = "func_800A19BC", vram = 0x800a19bc, size = 0xd8 }, # asm
     { name = "func_800A1A94", vram = 0x800a1a94, size = 0x10 }, # asm
     { name = "func_800A1AA4", vram = 0x800a1aa4, size = 0x8 }, # asm
