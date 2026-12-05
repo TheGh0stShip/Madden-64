@@ -112,11 +112,11 @@ project percentage. Current audited measures are:
 
 | Measure | Verified or identified | Scope | Progress |
 |---|---:|---:|---:|
-| Matching decompiled C code | 942,944 bytes | 1,082,496 bytes | 87.11% |
+| Matching decompiled C code | 944,176 bytes | 1,082,496 bytes | 87.22% |
 | Assembly-assisted C reference coverage | 3,668 bytes | 1,082,496 bytes | 0.34% |
-| Matching assembly reference coverage | 75,328 bytes | 1,082,496 bytes | 6.96% |
+| Matching assembly reference coverage | 74,096 bytes | 1,082,496 bytes | 6.84% |
 | Evidence-typed initialized data | 155,472 bytes | 155,472 bytes | 100% |
-| C-decompiled catalogued function candidates | 3,072 | 3,232 | 95.05% |
+| C-decompiled catalogued function candidates | 3,073 | 3,232 | 95.08% |
 | Physical ROM mapping | 12,582,912 bytes | 12,582,912 bytes | 100% |
 | Archive record inventory | 1,353 records | 1,353 records | 100% |
 | Physical content classification | 1,353 records | 1,353 records | 100% |

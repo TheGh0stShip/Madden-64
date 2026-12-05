@@ -79,3 +79,82 @@ s32 osPfsDeleteFile(OSPfs* pfs, u16 companyCode, u32 gameCode,
                               pfs->dir_table + fileNo, (u8*)&directory, 0);
     return result;
 }
+
+s32 __osPfsReleasePages(OSPfs* pfs, OSInode* inode, u8 startPage,
+                        u16* sum, u8 bank, OSInodeUnit* finalPage, int flag) {
+    OSInodeUnit nextPage;
+    OSInodeUnit oldPage;
+    s32 result = 0;
+    int offset;
+
+    nextPage = inode->inode_page[startPage];
+    if (nextPage.ipage != 1) {
+        if (nextPage.inode.bank > 0) {
+            offset = 1;
+        } else {
+            offset = pfs->inode_start_page;
+        }
+    } else {
+        if (bank > 0) {
+            offset = 1;
+        } else {
+            offset = pfs->inode_start_page;
+        }
+    }
+    if (nextPage.inode.page < offset && nextPage.ipage != 1) {
+        return 3;
+    }
+    *finalPage = nextPage;
+    if (flag == 1) {
+        inode->inode_page[startPage].ipage = 3;
+    }
+    result = __osBlockSum(pfs, startPage, sum, bank);
+    if (result != 0) {
+        return result;
+    }
+    if (nextPage.ipage == 1) {
+        return 0;
+    }
+    while (nextPage.ipage >= pfs->inode_start_page) {
+        oldPage = nextPage;
+        nextPage = inode->inode_page[nextPage.inode.page];
+        inode->inode_page[oldPage.inode.page].ipage = 3;
+        result = __osBlockSum(pfs, oldPage.inode.page, sum, bank);
+        if (result != 0) {
+            return result;
+        }
+        if (nextPage.inode.bank != bank) {
+            break;
+        }
+    }
+    if (nextPage.ipage >= pfs->inode_start_page) {
+        inode->inode_page[nextPage.inode.page].ipage = 3;
+    }
+    *finalPage = nextPage;
+    return 0;
+}
+
+s32 __osBlockSum(OSPfs* pfs, u8 page, u16* sum, u8 bank) {
+    int index;
+    s32 result = 0;
+    u8 data[32];
+
+    pfs->activebank = bank;
+    result = __osPfsSelectBank(pfs);
+    if (result != 0) {
+        return result;
+    }
+    for (index = 0; index < 8; index++) {
+        result = __osContRamRead(pfs->queue, pfs->channel,
+                                 page * 8 + index, data);
+        if (result != 0) {
+            pfs->activebank = 0;
+            __osPfsSelectBank(pfs);
+            return result;
+        }
+        *sum = *sum + __osSumcalc(data, 32);
+    }
+    pfs->activebank = 0;
+    result = __osPfsSelectBank(pfs);
+    return result;
+}
