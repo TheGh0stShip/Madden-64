@@ -22,7 +22,7 @@ void func_800BFF9C(Player *, u16);
 extern Team D_80082DB4[];
 extern Player *D_80085040[][22];
 
-void func_800BDD70(Player *player, u16 arg1)
+void func_800BDD70(Player *player, s32 arg1)
 {
     s16 i;
 
@@ -37,5 +37,5 @@ void func_800BDD70(Player *player, u16 arg1)
             i = 0;
         }
     }
-    func_800BFF9C(D_80085040[player->unk_1E][D_80082DB4[player->unk_1E].unk_0->unk_8[i]], arg1);
+    func_800BFF9C(D_80085040[player->unk_1E][D_80082DB4[player->unk_1E].unk_0->unk_8[i]], (u16)arg1);
 }

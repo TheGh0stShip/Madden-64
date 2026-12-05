@@ -563,14 +563,14 @@ address	kind	function	detail
 0x800B232C	branch_to_entry	0x800B22A4	branch into the start of 0x800B23BC
 0x800B23BC	interior_alias	0x800B23BC	label reached only by branches from 0x800B232C
 0x800B241C	cross_branch	0x800B23BC	branch to 0x800B22D4 inside 0x800B22A4
-0x800B252C	shared_epilogue	0x800B24F4	branch to epilogue at 0x800B2C5C in 0x800B2968
-0x800B2860	branch_outside	0x800B24F4	branch to 0x800B291C outside any entry
-0x800B289C	in_text_data		0x18 bytes of non-code inside text
-0x800B28B4	falls_through	0x800B28B4	preceding code continues into this entry
-0x800B291C	in_text_data		0x24 bytes of non-code inside text
-0x800B2940	falls_through	0x800B2940	preceding code continues into this entry
-0x800B2958	in_text_data		0x10 bytes of non-code inside text
-0x800B2968	late_start	0x800B2968	reads v1 set by the preceding bytes; not referenced
+0x800B24F4	confirmed_start	0x800B24F4	complete 0x790-byte C function at linked 0x800ADDD0
+0x800B287C	merged_false_fragment	0x800B24F4	assembly reference block inside the complete function
+0x800B28B4	merged_false_fragment	0x800B24F4	assembly reference block inside the complete function
+0x800B28BC	merged_false_fragment	0x800B24F4	assembly reference block inside the complete function
+0x800B28DC	merged_false_fragment	0x800B24F4	assembly reference block inside the complete function
+0x800B28FC	merged_false_fragment	0x800B24F4	assembly reference block inside the complete function
+0x800B2940	merged_false_fragment	0x800B24F4	assembly reference block inside the complete function
+0x800B2968	merged_false_fragment	0x800B24F4	assembly reference block inside the complete function
 0x800B2DA4	in_text_data		0x54 bytes of non-code inside text
 0x800B2DA4	rejected_start		sweep seed: falls into the next function
 0x800B2DF8	late_start	0x800B2DF8	reads v0 set by the preceding bytes
@@ -851,12 +851,10 @@ address	kind	function	detail
 0x800C2190	late_start	0x800C2190	reads v1 set by the preceding bytes
 0x800C21E4	cross_branch	0x800C2190	branch to 0x800C2148 inside 0x800C20F0
 0x800C220C	late_start	0x800C220C	function begins 0x4 bytes before the former func_800C2210 catalogue boundary
-0x800C224C	in_text_data		0x44 bytes of non-code inside text
-0x800C2290	late_start	0x800C2290	reads v0,v1 set by the preceding bytes
-0x800C2310	late_start	0x800C2310	reads v0 set by the preceding bytes
-0x800C2338	shared_epilogue	0x800C2310	branch to epilogue at 0x800C246C in 0x800C2368
-0x800C2360	cross_branch	0x800C2310	branch to 0x800C2460 inside 0x800C2368
-0x800C2464	cross_branch	0x800C2368	branch to 0x800C2358 inside 0x800C2310
+0x800C224C	confirmed_start	0x800C224C	complete 0x248-byte C function at linked 0x800BDB28
+0x800C2290	merged_false_fragment	0x800C224C	assembly reference block inside the complete function
+0x800C2310	merged_false_fragment	0x800C224C	assembly reference block inside the complete function
+0x800C2368	merged_false_fragment	0x800C224C	assembly reference block inside the complete function
 0x800C2494	confirmed_start	0x800C2494	complete 0x1F8-byte C function at linked 0x800BDD70
 0x800C2D68	in_text_data		0x28 bytes of non-code inside text
 0x800C2D90	falls_through	0x800C2D90	preceding code continues into this entry

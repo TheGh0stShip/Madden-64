@@ -44,7 +44,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | Module | Functions | Matched | Candidate bytes | Matched bytes |
 |---|---:|---:|---:|---:|
 | boot_loader | 5 | 0 | 632 | 0 |
-| overlay_1 | 666 | 542 | 218,464 | 179,704 |
+| overlay_1 | 657 | 544 | 218,608 | 182,224 |
 | overlay_2 | 567 | 556 | 199,192 | 175,656 |
 | overlay_4 | 335 | 264 | 124,056 | 81,156 |
 | overlay_5 | 380 | 365 | 123,640 | 99,944 |
@@ -54,22 +54,22 @@ heuristic boundary catalogues and are not equivalent measures.
 
 | Function bytes | Candidates | Unmatched | Candidate bytes | Unmatched bytes |
 |---|---:|---:|---:|---:|
-| 000-0016 | 235 | 28 | 2,744 | 388 |
-| 000-0032 | 171 | 29 | 4,536 | 756 |
+| 000-0016 | 234 | 27 | 2,736 | 380 |
+| 000-0032 | 166 | 24 | 4,384 | 604 |
 | 000-0064 | 400 | 20 | 19,900 | 952 |
-| 000-0128 | 626 | 25 | 59,256 | 2,432 |
+| 000-0128 | 624 | 23 | 59,040 | 2,216 |
 | 000-0256 | 727 | 43 | 135,640 | 8,212 |
-| 000-0512 | 644 | 63 | 235,452 | 24,088 |
-| 000-1024 | 323 | 62 | 227,804 | 45,020 |
-| 1025+ | 187 | 54 | 358,712 | 112,180 |
+| 000-0512 | 643 | 62 | 235,152 | 23,788 |
+| 000-1024 | 322 | 60 | 226,688 | 43,320 |
+| 1025+ | 188 | 54 | 360,648 | 112,180 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 160
 - Matched-to-unmatched transferable families retained: 0
 - Conservative unmatched queue entries retained: 0
 - Program-region code bytes: 1,082,496
-- Bytes assigned to provisional candidate bodies: 1,044,044
-- Code bytes outside provisional candidate bodies: 38,452
+- Bytes assigned to provisional candidate bodies: 1,044,188
+- Code bytes outside provisional candidate bodies: 38,308
 
 Exact duplicate families with both matched and unmatched members are
 the first source-reuse targets. The conservative queue additionally
@@ -81,7 +81,7 @@ register dependency, and no contradictory boundary finding.
 | Module | Sweep candidates | Published candidates | Gap ranges | Gap bytes | Contradictory findings |
 |---|---:|---:|---:|---:|---:|
 | resident | 1,360 | 1,360 | 2 | 14,536 | 12 |
-| overlay_1 | 1,203 | 666 | 87 | 14,340 | 1,175 |
+| overlay_1 | 1,203 | 657 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
 | overlay_4 | 466 | 335 | 33 | 5,208 | 489 |
 | overlay_5 | 408 | 380 | 1 | 16 | 75 |
