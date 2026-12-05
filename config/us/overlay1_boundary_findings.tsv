@@ -18,6 +18,8 @@ address	kind	function	detail
 0x80096AF8	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
 0x80096B5C	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
 0x80096BF4	merged_false_fragment	0x800967DC	assembly reference block inside the complete function
+0x80097CC8	confirmed_start	0x80097CC8	complete 0x68-byte C function at linked 0x800935A4
+0x80097D28	merged_false_fragment	0x80097CC8	assembly reference block inside the complete function
 0x8009932C	confirmed_start	0x8009932C	complete 0x3B4-byte C function at linked 0x80094C08
 0x800996E0	stray_words		0x4 zero bytes of alignment before 0x800996E4
 0x8009951C	merged_false_fragment	0x8009932C	assembly reference block inside the complete function
@@ -180,7 +182,6 @@ address	kind	function	detail
 0x80097578	late_start	0x80097578	reads v1,v0 set by the preceding bytes
 0x80097590	late_start	0x80097590	reads v0,v1 set by the preceding bytes
 0x800975A0	late_start	0x800975A0	reads at,v0,v1 set by the preceding bytes
-0x80097CC8	in_text_data		0x60 bytes of non-code inside text
 0x80097E74	in_text_data		0x28 bytes of non-code inside text
 0x80097E74	rejected_start		sweep seed: falls into the next function
 0x80097F90	confirmed_start	0x80097F90	byte-exact compiled C covers the complete 0x1B4-byte function at linked 0x8009386C
@@ -830,7 +831,8 @@ address	kind	function	detail
 0x800C1CD4	merged_false_fragment	0x800C16E0	assembly reference block inside the complete function
 0x800C1D58	merged_false_fragment	0x800C16E0	assembly reference block inside the complete function
 0x800C1E1C	in_text_data		0x30 bytes of non-code inside text
-0x800C1E58	in_text_data		0x60 bytes of non-code inside text
+0x800C1E58	confirmed_start	0x800C1E58	complete 0x68-byte C function at linked 0x800BD734
+0x800C1EB8	merged_false_fragment	0x800C1E58	assembly reference block inside the complete function
 0x800C1EC0	in_text_data		0x38 bytes of non-code inside text
 0x800C1EC0	rejected_start		sweep seed: falls into the next function
 0x800C1EF8	late_start	0x800C1EF8	reads v0,v1 set by the preceding bytes

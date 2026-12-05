@@ -182,9 +182,9 @@
       },
       "overlay_1": {
         "functions": 633,
-        "bytes": 220952,
+        "bytes": 221144,
         "matched_functions": 559,
-        "matched_bytes": 197340
+        "matched_bytes": 197532
       },
       "overlay_2": {
         "functions": 567,
@@ -214,8 +214,8 @@
     "catalogue_status": {
       "provisional": true,
       "program_code_bytes": 1082496,
-      "catalogue_body_bytes": 1046532,
-      "code_bytes_outside_catalogue_bodies": 35964,
+      "catalogue_body_bytes": 1046724,
+      "code_bytes_outside_catalogue_bodies": 35772,
       "catalogue_candidates": 3280,
       "boundary_audits": {
         "resident": {
@@ -302,10 +302,10 @@
     },
     "size_buckets": {
       "000-0016": {
-        "functions": 231,
-        "bytes": 2696,
-        "matched_functions": 207,
-        "matched_bytes": 2356
+        "functions": 229,
+        "bytes": 2680,
+        "matched_functions": 205,
+        "matched_bytes": 2340
       },
       "000-0032": {
         "functions": 157,
@@ -320,10 +320,10 @@
         "matched_bytes": 18944
       },
       "000-0128": {
-        "functions": 620,
-        "bytes": 58684,
-        "matched_functions": 601,
-        "matched_bytes": 56824
+        "functions": 622,
+        "bytes": 58892,
+        "matched_functions": 603,
+        "matched_bytes": 57032
       },
       "000-0256": {
         "functions": 720,
@@ -351,7 +351,7 @@
       }
     },
     "exact_duplicate_families": 28,
-    "exact_duplicate_members": 160,
+    "exact_duplicate_members": 158,
     "transferable_families": [],
     "conservative_queue": []
   },
