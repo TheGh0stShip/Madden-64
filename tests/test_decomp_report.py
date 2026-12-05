@@ -138,7 +138,7 @@ class DecompReportTests(unittest.TestCase):
             "unit": "bytes",
         })
         self.assertEqual(tracks["proven-handwritten-assembly"]["measurement"], {
-            "kind": "ratio", "completed": 4588, "total": 1082496,
+            "kind": "ratio", "completed": 4792, "total": 1082496,
             "unit": "bytes",
         })
         self.assertEqual(tracks["archive-payload-extraction"]["measurement"], {

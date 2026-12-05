@@ -1,58 +1,98 @@
 .set noreorder
+.set noat
 .section .text
 .balign 4
+.globl rspbootTextStart
+.globl rspbootTextEnd
 
-/* Standard RSP task bootstrap, loaded at RSP IMEM 0x04001000. */
+/* Jump fields refer to the RSP IMEM bus, independently of RDRAM storage. */
+.equ rsp_imem, 0x04001000
+.equ load_text_pc, 0x04001008
+.equ check_yield_pc, 0x0400103c
+.equ load_task_pc, 0x04001064
+.equ code_entry, 0x1080
+.equ task_header, 0x0fc0
+.equ task_flags, 4
+.equ task_text, 0x10
+.equ task_data, 0x18
+.equ task_data_size, 0x1c
+.equ task_wait_for_rdp, 2
+.equ rsp_yield_requested, 0x80
+.equ rsp_yielded_and_done, 0x5200
+.equ rdp_dma_busy, 0x100
+
 rspbootTextStart:
-    .word 0x09000419 /* j 0x04001064 */
-    .word 0x20010FC0 /* addi $1, $zero, 0x0FC0 */
-    .word 0x8C220010 /* lw $2, 0x10($1) */
-    .word 0x20030F7F /* addi $3, $zero, 0x0F7F */
-    .word 0x20071080 /* addi $7, $zero, 0x1080 */
-    .word 0x40870000 /* mtc0 $7, SP_MEM_ADDR */
-    .word 0x40820800 /* mtc0 $2, SP_DRAM_ADDR */
-    .word 0x40831000 /* mtc0 $3, SP_RD_LEN */
-    .word 0x40043000 /* mfc0 $4, SP_DMA_BUSY */
-    .word 0x1480FFFE /* bnez $4, -2 */
-    .word 0x00000000 /* nop */
-    .word 0x0D00040F /* jal 0x0400103C */
-    .word 0x00000000 /* nop */
-    .word 0x00E00008 /* jr $7 */
-    .word 0x40803800 /* mtc0 $zero, SP_SEMAPHORE */
-    .word 0x40082000 /* mfc0 $8, SP_STATUS */
-    .word 0x31080080 /* andi $8, $8, 0x80 */
-    .word 0x15000002 /* bnez $8, 2 */
-    .word 0x00000000 /* nop */
-    .word 0x03E00008 /* jr $ra */
-    .word 0x40803800 /* mtc0 $zero, SP_SEMAPHORE */
-    .word 0x34085200 /* ori $8, $zero, 0x5200 */
-    .word 0x40882000 /* mtc0 $8, SP_STATUS */
-    .word 0x0000000D /* break */
-    .word 0x00000000 /* nop */
-    .word 0x8C220004 /* lw $2, 4($1) */
-    .word 0x30420002 /* andi $2, $2, 2 */
-    .word 0x10400007 /* beqz $2, 7 */
-    .word 0x00000000 /* nop */
-    .word 0x0D00040F /* jal 0x0400103C */
-    .word 0x00000000 /* nop */
-    .word 0x40025800 /* mfc0 $2, DPC_STATUS */
-    .word 0x30420100 /* andi $2, $2, 0x100 */
-    .word 0x1C40FFED /* bgtz $2, -19 */
-    .word 0x00000000 /* nop */
-    .word 0x8C220018 /* lw $2, 0x18($1) */
-    .word 0x8C23001C /* lw $3, 0x1C($1) */
-    .word 0x2063FFFF /* addi $3, $3, -1 */
-    .word 0x401E2800 /* mfc0 $30, SP_DMA_FULL */
-    .word 0x17C0FFFE /* bnez $30, -2 */
-    .word 0x00000000 /* nop */
-    .word 0x40800000 /* mtc0 $zero, SP_MEM_ADDR */
-    .word 0x40820800 /* mtc0 $2, SP_DRAM_ADDR */
-    .word 0x40831000 /* mtc0 $3, SP_RD_LEN */
-    .word 0x40043000 /* mfc0 $4, SP_DMA_BUSY */
-    .word 0x1480FFFE /* bnez $4, -2 */
-    .word 0x00000000 /* nop */
-    .word 0x0D00040F /* jal 0x0400103C */
-    .word 0x00000000 /* nop */
-    .word 0x09000402 /* j 0x04001008 */
-    .word 0x00000000 /* nop */
+    j       load_task_pc
+     addi   $1, $zero, task_header
+
+load_text:
+    lw      $2, task_text($1)
+    addi    $3, $zero, 0x2000 - code_entry - 1
+    addi    $7, $zero, code_entry
+    mtc0    $7, $0
+    mtc0    $2, $1
+    mtc0    $3, $2
+wait_text_dma:
+    mfc0    $4, $6
+    bne     $4, $zero, wait_text_dma
+     nop
+    jal     check_yield_pc
+     nop
+    jr      $7
+     mtc0   $zero, $7
+
+check_yield:
+    mfc0    $8, $4
+    andi    $8, $8, rsp_yield_requested
+    bne     $8, $zero, yield_task
+     nop
+    jr      $ra
+yield_task:
+     mtc0   $zero, $7
+    ori     $8, $zero, rsp_yielded_and_done
+    mtc0    $8, $4
+    break   0
+    nop
+
+load_task:
+    lw      $2, task_flags($1)
+    andi    $2, $2, task_wait_for_rdp
+    beq     $2, $zero, load_data
+     nop
+    jal     check_yield_pc
+     nop
+    mfc0    $2, $11
+    andi    $2, $2, rdp_dma_busy
+    bgtz    $2, check_yield
+     nop
+
+load_data:
+    lw      $2, task_data($1)
+    lw      $3, task_data_size($1)
+    addi    $3, $3, -1
+wait_dma_slot:
+    mfc0    $30, $5
+    bne     $30, $zero, wait_dma_slot
+     nop
+    mtc0    $zero, $0
+    mtc0    $2, $1
+    mtc0    $3, $2
+wait_data_dma:
+    mfc0    $4, $6
+    bne     $4, $zero, wait_data_dma
+     nop
+    jal     check_yield_pc
+     nop
+    j       load_text_pc
+     nop
 rspbootTextEnd:
+
+.if rsp_imem + (load_task - rspbootTextStart) != load_task_pc
+.error "RSP load_task placement changed"
+.endif
+.if rsp_imem + (load_text - rspbootTextStart) != load_text_pc
+.error "RSP load_text placement changed"
+.endif
+.if rsp_imem + (check_yield - rspbootTextStart) != check_yield_pc
+.error "RSP check_yield placement changed"
+.endif

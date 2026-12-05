@@ -98,7 +98,8 @@ match-asm: audit
 		--symbols config/us/functions_resident.toml \
 		--symbols config/us/symbol_addrs.txt \
 		build/us/matching_ido_asm_units.tsv=ido5.3 \
-		config/us/matching_asm_units.tsv=as
+		config/us/matching_asm_units.tsv=as \
+		config/us/matching_rsp_asm_units.tsv=gnu-as
 	$(N64DK) match-batch --project . \
 		--rom build/us/audit/overlay_1_composite.z64 \
 		--symbols build/us/survey/symbol_addrs.txt \

@@ -49,9 +49,23 @@ C.  They are credited separately as proven handwritten assembly:
 | `src/libultra/os_get_count.s`, `os_set_compare.s` | `osGetCount`, `__osSetCompare` | [`getcount.s`](https://github.com/decompals/ultralib/blob/e24c836796df4bf520ff8b11a5c9d2cea3a66cbd/src/os/getcount.s), [`setcompare.s`](https://github.com/decompals/ultralib/blob/e24c836796df4bf520ff8b11a5c9d2cea3a66cbd/src/os/setcompare.s) |
 
 The row-level evidence, exact Madden ranges, and pinned links are maintained in
-`config/us/handwritten_asm_provenance.tsv`.  It currently covers 4,588 bytes.
+`config/us/handwritten_asm_provenance.tsv`.  It currently covers 4,792 bytes.
 The assembly-reference track remains broader: an `.s` file is not promoted to
 this proven-handwritten set merely because its bytes match the ROM.
+
+## RSP task bootstrap
+
+The 204-byte program at `0x80050EA8..0x80050F74` is the SDK's
+`rspboot`. Its task-header offsets, DMA polling, yield handling and
+jump to the loaded microcode agree with the independently reconstructed SDK
+assembly. The reference reconstruction and Madden source each assemble all
+51 instructions to the same bytes. The Nintendo reference identifies this
+task bootstrap, and the SGI guide specifies its execution origin and the
+period RSP assembly workflow. [SDK reference reconstruction](https://github.com/zeldaret/oot/blob/da4a1f661cc87c8a31b65310f8940a5c5f0927d6/rsp/rspboot.s) · [Nintendo function reference](https://ultra64.ca/files/documentation/online-manuals/man/n64man/ucode/rspboot.html) · [SGI RSP programmer's guide](https://ultra64.ca/files/documentation/silicon-graphics/SGI_Nintendo_64_RSP_Programmers_Guide.pdf#page=145).
+
+Madden's GNU assembler recipe checks the RSP jump labels at their
+`0x04001000` execution origin. Its object has no relocations, so the
+resident source linker can place the same bytes in RDRAM unchanged.
 
 ## Assembler compatibility is not handwritten code
 

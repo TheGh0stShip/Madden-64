@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 3,027 source units and match 1,104,322 bytes of the
+The ranges below link from 3,028 source units and match 1,104,526 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -129,7 +129,7 @@ resolve each pointer within its compiled object's extent.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | [2 linked ranges](../config/us/linked_boot_windows.tsv) | 7 | 700 |
-| Resident | [78 linked ranges](../config/us/linked_resident_windows.tsv) | 1,217 | 422,456 |
+| Resident | [79 linked ranges](../config/us/linked_resident_windows.tsv) | 1,218 | 422,660 |
 | Overlay 1 | [21 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,020 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
 | Overlay 4 | [27 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,684 |
@@ -333,7 +333,7 @@ microcode/data region that had been misidentified as CPU entry points. The
 region begins with eight alignment bytes, the standard 204-byte RSP task
 bootstrap at `0x80050EA8..0x80050F74`, four more alignment bytes, and a
 5,168-byte F3DEX FIFO graphics program at `0x80050F78..0x800523A8`. The
-bootstrap is reconstructed and assembled byte-for-byte; the graphics boundary
+bootstrap links from assembly with the RSP execution address kept separate from its resident storage address. The graphics boundary
 is confirmed by an exact cross-image comparison but remains unmatched until a
 source reconstruction is in-tree. Byte totals and ROM locations are exact.
 The expanded program rows

@@ -29,7 +29,7 @@ BASES = {
 CODE_MANIFESTS = {
     "boot": (("matching_loader_kmc_units.tsv", "kmc"), ("matching_loader_asm_units.tsv", "as")),
     "resident": (("matching_ido_sources.tsv", "ido5.3"), ("matching_kmc_units.tsv", "kmc"),
-                 ("matching_asm_units.tsv", "as")),
+                 ("matching_asm_units.tsv", "as"), ("matching_rsp_asm_units.tsv", "gnu-as")),
 }
 for _image in ("overlay1", "overlay2", "overlay4", "overlay5"):
     branch = ((f"matching_{_image}_kmc_units.tsv", "kmc"), (f"matching_{_image}_asm_units.tsv", "as"))
