@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern f32 D_800006A0;
+extern const f32 D_800006A0;
 extern f32 D_800006A4;
 
 void display_viewport_configure(u8 *object)
