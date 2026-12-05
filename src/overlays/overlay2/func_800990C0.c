@@ -3,7 +3,7 @@
 typedef struct { void *sprite; s16 x04; s8 x06; s8 x07; } Anim;
 typedef struct {
     u8 pad00[0x3C]; void *x3C; void *x40; u8 pad44[0x1C];
-    s32 x60; u8 pad64[0xC]; s32 x70; u8 pad74[0x44]; s32 xB8[8]; void *xD8;
+    s32 x60; u8 pad64[0xC]; s32 x70; u8 pad74[0x44]; char *team_names[8]; void *xD8;
 } Obj;
 
 extern s8 D_8007A288;
@@ -14,7 +14,7 @@ extern s32 D_80087938;
 extern u8 D_800BFEC8[];
 extern s8 D_800BFF25;
 extern s8 D_800BFF2D;
-extern s32 D_800C010C[];
+extern char *D_800C0300[9];
 extern s8 D_800C4AD2;
 typedef struct { u8 names[8][13]; s8 taken[8]; u8 picks[8]; } Picks;
 extern Picks D_800C4AD4;
@@ -84,7 +84,7 @@ void func_800990C0(void *arg0, s32 arg1, s16 event) {
             obj->xD8 = D_800C4AD4.names[obj->x60];
             func_8001EC20(sprite, 0x19);
             D_800C4AD4.picks[obj->x60] = func_80099720(0) + 0x7D;
-            obj->xB8[obj->x60] = D_800C010C[D_800C4AD4.picks[obj->x60]];
+            obj->team_names[obj->x60] = D_800C0300[D_800C4AD4.picks[obj->x60] - 0x7D];
             func_8001EC20(sprite, obj->x60 + 0x11);
             func_80098C10(D_800C4AD4.picks[obj->x60]);
             func_800997A4(obj, obj->x60);
@@ -117,7 +117,7 @@ void func_800990C0(void *arg0, s32 arg1, s16 event) {
             obj->xD8 = D_800C4AD4.names[obj->x60];
             func_8001EC20(sprite, 0x19);
             D_800C4AD4.picks[obj->x60] = func_80099720(0) + 0x7D;
-            obj->xB8[obj->x60] = D_800C010C[D_800C4AD4.picks[obj->x60]];
+            obj->team_names[obj->x60] = D_800C0300[D_800C4AD4.picks[obj->x60] - 0x7D];
             func_8001EC20(sprite, obj->x60 + 0x11);
             func_80098C10(D_800C4AD4.picks[obj->x60]);
             func_800997A4(obj, obj->x60);
@@ -126,14 +126,14 @@ void func_800990C0(void *arg0, s32 arg1, s16 event) {
     if (pad & 0x200) {
         func_800DF6EC();
         D_800C4AD4.picks[obj->x60] = func_80099764(D_800C4AD4.picks[obj->x60] - 0x7D) + 0x7D;
-        obj->xB8[obj->x60] = D_800C010C[D_800C4AD4.picks[obj->x60]];
+        obj->team_names[obj->x60] = D_800C0300[D_800C4AD4.picks[obj->x60] - 0x7D];
         func_8001EC20(sprite, obj->x60 + 0x11);
         func_80098C10(D_800C4AD4.picks[obj->x60]);
     }
     if (pad & 0x100) {
         func_800DF6EC();
         D_800C4AD4.picks[obj->x60] = func_80099720(D_800C4AD4.picks[obj->x60] - 0x7D) + 0x7D;
-        obj->xB8[obj->x60] = D_800C010C[D_800C4AD4.picks[obj->x60]];
+        obj->team_names[obj->x60] = D_800C0300[D_800C4AD4.picks[obj->x60] - 0x7D];
         func_8001EC20(sprite, obj->x60 + 0x11);
         func_80098C10(D_800C4AD4.picks[obj->x60]);
     }

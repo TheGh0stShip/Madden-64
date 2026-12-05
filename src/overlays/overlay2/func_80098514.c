@@ -9,7 +9,7 @@ typedef struct {
     u8 unk_64[0xC];
     s32 unk_70;
     u8 unk_74[0x24];
-    s32 unk_98[4];
+    char *team_names[4];
     u8 *unk_A8;
 } Menu;
 
@@ -23,7 +23,7 @@ typedef struct {
 extern s32 D_80087938;
 extern s8 D_800C4B3C[];
 extern s8 D_800C4AD2;
-extern s32 D_800C010C[];
+extern char *D_800C0300[9];
 extern u8 D_800BFEC8[];
 extern s8 D_800C5CE8;
 extern s16 D_800C507C;
@@ -97,7 +97,7 @@ void func_80098514(void *arg0, s32 arg1, s16 event) {
             D_800C4B3C[menu->index + 8] = func_80098B8C(0) + 0x7D;
             menu->unk_A8 = (u8 *)&D_800C4B3C[menu->index * 13 - 0x68];
             func_8001EC20(first, 0xD);
-            menu->unk_98[menu->index] = D_800C010C[(u8)D_800C4B3C[menu->index + 8]];
+            menu->team_names[menu->index] = D_800C0300[(u8)D_800C4B3C[menu->index + 8] - 0x7D];
             func_8001EC20(first, menu->index + 9);
             func_80098C10(D_800C4B3C[menu->index + 8]);
             func_80098CD4(menu, menu->index);
@@ -130,7 +130,7 @@ void func_80098514(void *arg0, s32 arg1, s16 event) {
             D_800C4B3C[menu->index + 8] = func_80098B8C(0) + 0x7D;
             menu->unk_A8 = (u8 *)&D_800C4B3C[menu->index * 13 - 0x68];
             func_8001EC20(first, 0xD);
-            menu->unk_98[menu->index] = D_800C010C[(u8)D_800C4B3C[menu->index + 8]];
+            menu->team_names[menu->index] = D_800C0300[(u8)D_800C4B3C[menu->index + 8] - 0x7D];
             func_8001EC20(first, menu->index + 9);
             func_80098C10(D_800C4B3C[menu->index + 8]);
             func_80098CD4(menu, menu->index);
@@ -139,14 +139,14 @@ void func_80098514(void *arg0, s32 arg1, s16 event) {
     if (buttons & 0x200) {
         func_800DF6EC();
         D_800C4B3C[menu->index + 8] = func_80098BD0((u8)D_800C4B3C[menu->index + 8] - 0x7D) + 0x7D;
-        menu->unk_98[menu->index] = D_800C010C[(u8)D_800C4B3C[menu->index + 8]];
+        menu->team_names[menu->index] = D_800C0300[(u8)D_800C4B3C[menu->index + 8] - 0x7D];
         func_8001EC20(first, menu->index + 9);
         func_80098C10(D_800C4B3C[menu->index + 8]);
     }
     if (buttons & 0x100) {
         func_800DF6EC();
         D_800C4B3C[menu->index + 8] = func_80098B8C((u8)D_800C4B3C[menu->index + 8] - 0x7D) + 0x7D;
-        menu->unk_98[menu->index] = D_800C010C[(u8)D_800C4B3C[menu->index + 8]];
+        menu->team_names[menu->index] = D_800C0300[(u8)D_800C4B3C[menu->index + 8] - 0x7D];
         func_8001EC20(first, menu->index + 9);
         func_80098C10(D_800C4B3C[menu->index + 8]);
     }

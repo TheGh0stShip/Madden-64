@@ -16,7 +16,7 @@ typedef struct {
 extern s32 D_8006BFA0;
 extern s32 D_80088090;
 extern Pair D_800892E0;
-extern void *D_800C0300;
+extern char *D_800C0300[9];
 extern s32 D_800C10CC;
 extern s32 D_800C10D0;
 extern s32 D_800C10D4;
@@ -51,6 +51,7 @@ void func_80098DCC(Obj *obj) {
     Menu *menu;
     Sprite *sprite;
     Sprite *other;
+    char *team_name;
     u32 i;
 
     menu = func_800DD634();
@@ -72,8 +73,9 @@ void func_80098DCC(Obj *obj) {
         D_800C4AD0.sel[i] = 0xFF;
     }
     D_800C4AD0.sel[0] = 0x7D;
+    team_name = D_800C0300[0];
     obj->list[25] = D_800C4AD0.names;
-    obj->list[17] = D_800C0300;
+    obj->list[17] = team_name;
     spec.kind = 0x640;
     spec.x10 = 6;
     spec.list = (s32 *)obj->list;
