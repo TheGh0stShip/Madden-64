@@ -7,11 +7,11 @@ rom = 0x1000
 code_size = 1082496
 data_size = 155472
 libultra_vram = 0x80045928
-total_functions = 3362
+total_functions = 3350
 
 [progress]
 matched_data = 155472
-matched_functions = 2938
+matched_functions = 2941
 loader_manifests = [
   "config/us/matching_loader_kmc_units.tsv",
   "config/us/matching_loader_asm_units.tsv",
