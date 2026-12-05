@@ -55,21 +55,21 @@ class DecompReportTests(unittest.TestCase):
         totals = report["measures"]
         self.assertEqual(report["version"], 2)
         self.assertEqual(totals["total_code"], "1082496")
-        self.assertEqual(totals["matched_code"], "938952")
+        self.assertEqual(totals["matched_code"], "939548")
         self.assertEqual(totals["total_data"], "155472")
         self.assertEqual(totals["matched_data"], "155472")
         self.assertEqual(totals["total_functions"], 3232)
-        self.assertEqual(totals["matched_functions"], 3067)
+        self.assertEqual(totals["matched_functions"], 3068)
         categories = {item["id"]: item["measures"] for item in report["categories"]}
         self.assertEqual(set(categories), {
             "code", "assembly_reference", "assembly_assisted_reference",
             "program_data",
         })
         self.assertEqual(categories["code"]["total_code"], "1082496")
-        self.assertEqual(categories["code"]["matched_code"], "938952")
+        self.assertEqual(categories["code"]["matched_code"], "939548")
         self.assertEqual(categories["code"]["total_functions"], 3232)
-        self.assertEqual(categories["code"]["matched_functions"], 3067)
-        self.assertEqual(categories["assembly_reference"]["matched_code"], "79320")
+        self.assertEqual(categories["code"]["matched_functions"], 3068)
+        self.assertEqual(categories["assembly_reference"]["matched_code"], "78724")
         self.assertEqual(categories["assembly_assisted_reference"]["matched_code"], "3668")
         self.assertEqual(categories["program_data"]["total_code"], "0")
         self.assertEqual(categories["program_data"]["matched_code"], "0")
@@ -81,7 +81,7 @@ class DecompReportTests(unittest.TestCase):
                                  for unit in report["units"]), 3232)
         self.assertEqual(len(report["units"]), 3232)
         self.assertEqual(sum(unit["metadata"]["complete"]
-                             for unit in report["units"]), 3067)
+                             for unit in report["units"]), 3068)
         partial_units = {
             unit["name"]: (
                 int(unit["measures"]["matched_code"]),
@@ -118,7 +118,7 @@ class DecompReportTests(unittest.TestCase):
         tracks = {track["id"]: track for track in report["tracks"]}
         self.assertEqual(report["format"], "decomphub.progress/v1")
         self.assertEqual(tracks["matching-code"]["measurement"], {
-            "kind": "ratio", "completed": 938952, "total": 1082496,
+            "kind": "ratio", "completed": 939548, "total": 1082496,
             "unit": "bytes",
         })
         self.assertEqual(tracks["initialized-data"]["measurement"], {
@@ -126,11 +126,11 @@ class DecompReportTests(unittest.TestCase):
             "unit": "bytes",
         })
         self.assertEqual(tracks["matching-functions"]["measurement"], {
-            "kind": "ratio", "completed": 3067, "total": 3232,
+            "kind": "ratio", "completed": 3068, "total": 3232,
             "unit": "functions",
         })
         self.assertEqual(tracks["assembly-reference"]["measurement"], {
-            "kind": "ratio", "completed": 79320, "total": 1082496,
+            "kind": "ratio", "completed": 78724, "total": 1082496,
             "unit": "bytes",
         })
         self.assertEqual(tracks["assembly-assisted-reference"]["measurement"], {

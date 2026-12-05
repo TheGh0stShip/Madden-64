@@ -1,20 +1,12 @@
-#include "types.h"
+#include "script_motion.h"
 
-typedef struct ScriptState {
-    u32 value;
-    u8 pad4[0x44];
-    u32 delay;
-    u8 pad4C[0x20];
-    u32 restart_value;
-} ScriptState;
-
-void func_80040C04(s16 *script, u32 *position, ScriptState *state)
+void func_80040C04(s16 *script, u32 *position, ScriptMotion *state)
 {
     s16 loaded;
     s32 opcode;
 
-    if (state->delay != 0) {
-        state->delay--;
+    if (state->remaining != 0) {
+        state->remaining--;
         return;
     }
 
@@ -25,7 +17,7 @@ void func_80040C04(s16 *script, u32 *position, ScriptState *state)
         state->value = loaded & 0xFFF;
         break;
     case 0x1000:
-        state->delay = loaded & 0xFFF;
+        state->remaining = loaded & 0xFFF;
         break;
     case 0x2000:
         goto restart;

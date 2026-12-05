@@ -37,7 +37,6 @@
 0xDC1C	0x294	src/code/display_object_transform.s	-O2 -G0 -mips3 -mgp32 -mfp32	a9960ab350f2f21e8388ae87640a9711836d4bb6290310ed22ec03919fa1225f
 0xFC38	0x294	src/code/object_resource_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	522575978ca10ad3c658dfbf37587fd7df443ca4a8c18e1c8897346b096093bc
 0x26B44	0x258	src/code/gameplay_event_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	593790b783e860a6be29683accfd82d2c31b13f6293bc659b99a22e6e97a4752
-0x4190C	0x254	src/code/interface_runtime_prepare.s	-O2 -G0 -mips3 -mgp32 -mfp32	50b4af718c32cb97d8760beea5ea2aac8384a514ce9faf3271acd395337805dd
 0x4427C	0x238	src/code/display_context_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	25527a2d1eb8bacc6038054e32d534cbfa0358454b62ba4e85a17f58131a94fe
 0x2D944	0x204	src/code/gameplay_record_update_primary.s	-O2 -G0 -mips3 -mgp32 -mfp32	96a3466be3b13f79139fffd1b45e8b703b4f3e8e359e407c7d59c34d06e7756e
 0x2DB48	0x204	src/code/gameplay_record_update_secondary.s	-O2 -G0 -mips3 -mgp32 -mfp32	1f71abd0426132ef0bfda9df96f48271a395ddbda6bd7f164d266f578278c6a3

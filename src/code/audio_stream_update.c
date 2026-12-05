@@ -1,12 +1,10 @@
-#include "types.h"
+#include "audio_range.h"
 
 typedef struct StreamEntry {
     u8 pad0[0xD];
     u8 unkD;
     u8 padE[0x28 - 0xE];
 } StreamEntry;
-
-s16 audio_range_value_get(s16, s16);
 
 s16 audio_stream_update(u16 *ids, StreamEntry *entries, s16 range, s16 start) {
     s16 v;

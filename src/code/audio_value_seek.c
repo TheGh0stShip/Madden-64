@@ -1,6 +1,4 @@
-#include "types.h"
-
-extern s16 audio_range_value_get(s16 range, s16 value);
+#include "audio_range.h"
 
 s16 audio_value_seek(s32 range, s32 value, s32 step)
 {

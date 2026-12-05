@@ -886,7 +886,7 @@ functions = [
     { name = "func_800409B8", vram = 0x800409b8, size = 0x8c }, # c
     { name = "interface_runtime_process", vram = 0x80040a44, size = 0x1c0 }, # asm
     { name = "func_80040C04", vram = 0x80040c04, size = 0x108 }, # c
-    { name = "interface_runtime_prepare", vram = 0x80040d0c, size = 0x254 }, # asm
+    { name = "interface_runtime_prepare", vram = 0x80040d0c, size = 0x254 }, # c
     { name = "audio_vectors_transform", vram = 0x80040f60, size = 0xf0 }, # c
     { name = "func_80041050", vram = 0x80041050, size = 0x38 }, # c
     { name = "interface_runtime_finalize", vram = 0x80041088, size = 0x254 }, # asm

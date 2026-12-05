@@ -1,8 +1,8 @@
-#include "types.h"
+#include "audio_range.h"
 
 extern s8 *D_80073470[];
 
-s8 audio_range_value_get(s16 group, s16 value)
+s16 audio_range_value_get(s16 group, s16 value)
 {
     s8 *first = D_80073470[group];
     s16 offset = 0;
