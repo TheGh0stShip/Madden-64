@@ -131,7 +131,7 @@ def main():
         if len(row) != count or gaps(start, end - start, row):
             raise ValueError(f"{image} manifest no longer owns 0x{start:08X}..0x{end:08X}")
         selected.extend(row)
-    symbols = {**program_data_symbols(image, selected, data_rows, cfg), **symbols}
+    symbols = {**program_data_symbols(image, selected, data_rows, handwritten, cfg), **symbols}
 
     with TemporaryDirectory(prefix="madden64-program-windows-") as directory:
         work = Path(directory)

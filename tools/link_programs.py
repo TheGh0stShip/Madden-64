@@ -157,7 +157,7 @@ def section_placement_padding(image: str, spans: list[SourceSpan]) -> list[Sourc
     for line in path.read_text().splitlines():
         if not line or line.startswith("#"):
             continue
-        module, start, end, section, predecessor, successor = line.split("\t")
+        module, start, end, section, predecessor, successor, *output = line.split("\t")
         if module != image:
             continue
         start, end = int(start, 0), int(end, 0)
@@ -167,7 +167,10 @@ def section_placement_padding(image: str, spans: list[SourceSpan]) -> list[Sourc
         span = spans[index]
         if span.unit.name != successor or span.alignment_padding:
             raise ValueError(f"{image}: invalid section padding successor at 0x{end:08X}")
-        spans[index] = replace(span, alignment_padding=end - start)
+        if len(output) > 1:
+            raise ValueError(f"{image}: too many output section alignment fields at 0x{end:08X}")
+        alignment = int(output[0], 0) if output else None
+        spans[index] = replace(span, alignment_padding=end - start, output_alignment=alignment)
     return spans
 
 
@@ -240,7 +243,8 @@ def compiled_data_exports(owner: SourceSpan, cfg, work: Path) -> dict[str, tuple
     }
 
 
-def program_data_symbols(image: str, spans: list[SourceSpan], data_rows: list[dict], cfg) -> dict[str, int]:
+def program_data_symbols(image: str, spans: list[SourceSpan], data_rows: list[dict],
+                         handwritten: dict, cfg) -> dict[str, int]:
     """Resolve overlay tail pointers using bank-local code and compiled data exports."""
     donors = {
         "overlay1": (("resident", "src/data/resident/data.c"),),
@@ -258,7 +262,7 @@ def program_data_symbols(image: str, spans: list[SourceSpan], data_rows: list[di
     with TemporaryDirectory(prefix=f"madden64-{image}-data-") as directory:
         work = Path(directory)
         for donor, source in donors[image]:
-            candidates, _ = source_spans(donor, BASES[donor], {}, data_rows)
+            candidates, _ = source_spans(donor, BASES[donor], handwritten, data_rows)
             owner = next(span for span in candidates if span.unit.name == source)
             for symbol, (address, _) in compiled_data_exports(owner, cfg, work / donor).items():
                 if known.setdefault(symbol, address) != address:
@@ -300,7 +304,7 @@ def main() -> None:
         for part, base, spans in layouts:
             shared = ((BASES["resident"], linked["resident"]),) if "resident" in linked else ()
             declared = image_symbols(part.name, args.symbols)
-            declared = {**program_data_symbols(part.name, spans, data_rows, cfg), **declared}
+            declared = {**program_data_symbols(part.name, spans, data_rows, handwritten, cfg), **declared}
             linked[part.name] = link_image(base, part.payload_size, spans, cfg,
                                             declared, shared)
         args.output.mkdir(parents=True, exist_ok=True)
