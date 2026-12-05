@@ -10,13 +10,13 @@ extern s32 D_80080C10;
 extern s16 D_80087AF0;
 
 void func_8009BD04(s32);
-void func_800B9274(s16, Vec3i *);
+void func_800B9274(s16 angle, Vec3i *result, s32 magnitude);
 
-void func_800A5748(Vec3i *pos, s32 angle) {
+void func_800A5748(Vec3i *pos, s32 angle, s32 magnitude) {
     Vec3i delta;
     s32 x;
 
-    func_800B9274(angle << 5, &delta);
+    func_800B9274(angle << 5, &delta, magnitude);
     pos->x += delta.x;
     pos->y += delta.y;
     if (D_80080C10 & 0x200) {

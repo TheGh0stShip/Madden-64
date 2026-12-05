@@ -1,4 +1,4 @@
-#include "types.h"
+#include "resource_stream.h"
 
 typedef struct UiMetric {
     s16 value;
@@ -7,7 +7,7 @@ typedef struct UiMetric {
 
 extern UiMetric D_80088B7E[];
 
-s16 func_80016BB0(s16 metric_index, const u8* text) {
+s32 func_80016BB0(s16 metric_index, const u8* text) {
     s16 value = D_80088B7E[metric_index].value;
 
     while (*text != 0) {

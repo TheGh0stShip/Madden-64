@@ -1,4 +1,4 @@
-#include "types.h"
+#include "resource_stream.h"
 
 typedef struct {
     u8 reserved[0xC];

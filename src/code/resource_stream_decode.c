@@ -1,4 +1,4 @@
-#include "types.h"
+#include "resource_stream.h"
 
 typedef struct FontMetrics {
     u8 pad00[2];
@@ -12,11 +12,6 @@ typedef struct FontMetrics {
     u8 padD0[8];
 } FontMetrics;
 
-typedef struct TextPos {
-    s16 x;
-    s16 y;
-} TextPos;
-
 extern FontMetrics D_80088B78[];
 extern s16 D_80069280;
 extern s32 D_8006BFA0;
@@ -29,8 +24,6 @@ typedef struct TextBounds {
 
 extern TextBounds D_80086C30;
 
-s16 func_80016A24(s16, u8 *);
-s16 func_80016BB0(s16, const u8 *);
 s16 func_80031A58(void);
 u32 memory_pool_range_take(s32, u32);
 s16 resource_stream_process(s16, s16, s16);
