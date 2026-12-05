@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,280 source units and match 764,484 bytes of the
+The ranges below link from 2,281 source units and match 764,988 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -108,7 +108,7 @@ data source independently for companion tables that lie outside those ranges.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
-| Resident | [266 linked ranges](../config/us/linked_resident_windows.tsv) | 790 | 229,708 |
+| Resident | [265 linked ranges](../config/us/linked_resident_windows.tsv) | 791 | 230,212 |
 | Overlay 1 | [112 linked ranges](../config/us/linked_overlay1_windows.tsv) | 344 | 149,652 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 618 | 201,017 |
 | Overlay 4 | [59 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 131 | 41,480 |
@@ -138,6 +138,15 @@ data source independently for companion tables that lie outside those ranges.
 
 The resident range starting at `0x8002BE5C` checks four independently
 compiled switch tables totaling 164 bytes.
+The resident colormap initializer at `0x80060178` uses the original
+`create_colormap` logic and trace macros from IJG libjpeg 6a, adapted to
+the project's 32-bit declarations and linked to the two adjacent helpers.
+Building the original `jquant1.c` independently also reproduced 17 routines
+over 4,320 bytes, plus 268 bytes of read-only data. The adapted routine
+and its neighboring project sources link in the resident window starting
+at `0x8005FF48`. [IJG 6a archive](https://www.ijg.org/files/jpegsrc.v6a.tar.gz)
+[Original IJG README and license](licenses/libjpeg-6a-README)
+
 The Overlay 2 data range starting at `0x8008BCF0` includes four bytes of
 padding emitted after the switch table in `func_800AA6EC`. The linked range
 and the four corresponding text owners match both Overlay 2 images.

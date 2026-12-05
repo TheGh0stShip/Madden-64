@@ -1006,7 +1006,7 @@
 0x60B48	0x198	src/code/image_table_finalize.c	--assembler=asn64 --symbol=D_80003518:0x80003518 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	98cf373e9fee8507d9c7442a2981128c792c8c0cddbfb4d8a57955975aec949a
 0x60CE0	0x4C	src/code/ratio_round.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	3094d6eafbe47b6e97f26515b31ccc741571a9537d4e7d6a79843b3389582efa
 0x60D2C	0x4C	src/code/ratio_half_round.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	c8db273b1d3f195512433864cef7069cdf6e12fd5d795e0b4cca719c7c929231
-0x60D78	0x1F8	src/code/image_table_process.c	--assembler=asn64 --normalizer-enable-KMC-IMAGE-TABLE-PROCESS -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	3d4fa009fa2668eb624d143f27717b9ee15c598119f5e9e0ffb5900564980a78
+0x60D78	0x1F8	src/code/image_table_process.c	--assembler=asn64 --symbol=func_800600E0:0x800600E0 --symbol=image_table_finalize:0x8005FF48 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	3d4fa009fa2668eb624d143f27717b9ee15c598119f5e9e0ffb5900564980a78
 0x60F70	0x1FC	src/code/image_table_decode.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	e8d0413b6bb49409897c77ccbb3decc61668a1cbd444d71fc6a16dcc5ebdad2d
 0x6116C	0x114	src/code/image_scale_table_build.c	--assembler=asn64 --symbol=D_80003418:0x80003418 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	794b07fe9a17461660b6e1688b764e0d81c01d1f0eae27767ecdee906c48603e
 0x61280	0xB4	src/code/object_shared_buffers_assign.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	0c29af0e509a78f289d023c9374101f4129152e6af4419d5ac823c90da81f2a2
