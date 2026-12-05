@@ -8,7 +8,7 @@ LINKED_PROGRAMS ?= build/us/linked
 PACKED_ROM ?= build/us/madden64.z64
 
 .PHONY: verify survey audit attack extract-assets candidates match match-c match-asm check report research research-functions-catalog research-functions
-.PHONY: extract-pack-inputs pack-rom
+.PHONY: extract-pack-inputs link-programs pack-rom rebuild-rom
 
 verify:
 	$(PYTHON) tools/verify_rom.py "$(ROM)"
@@ -32,7 +32,13 @@ extract-assets: survey
 extract-pack-inputs: verify
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py extract "$(ROM)" "$(PACK_INPUTS)"
 
+link-programs:
+	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/link_programs.py "$(LINKED_PROGRAMS)"
+
 pack-rom:
+	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py pack "$(PACK_INPUTS)" "$(LINKED_PROGRAMS)" "$(PACKED_ROM)"
+
+rebuild-rom: link-programs
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py pack "$(PACK_INPUTS)" "$(LINKED_PROGRAMS)" "$(PACKED_ROM)"
 
 candidates:

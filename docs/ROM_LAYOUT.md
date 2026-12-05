@@ -82,8 +82,17 @@ Use payloads without the analysis image headers. The resident payload must
 include the original pre-boot prefix of 64 zero bytes. The loader overwrites
 that prefix with the archive boundaries at runtime. The packer checks the
 entire cartridge against the expected SHA-256 before writing
-`build/us/madden64.z64`. The individual-unit matching targets do not yet
-produce these six linked images.
+`build/us/madden64.z64`.
+
+`make link-programs` uses the declared compilation units and linked addresses
+to build all six payloads. It checks each owned span against its manifest
+digest and requires complete ownership before compiling. It checks shared
+sections against linked data and checks the duplicated early no-op bytes
+against the actual compiled function. The current source tree has uncovered
+ranges, so the link fails before writing payloads.
+
+Once coverage is complete, `make rebuild-rom` links the payloads and packs
+them using the previously extracted inputs. Neither step opens the retail ROM.
 
 ## Archive map
 
