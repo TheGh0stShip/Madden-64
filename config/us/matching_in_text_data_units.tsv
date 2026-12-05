@@ -25,3 +25,4 @@ overlay_2	src/data/overlay_2/menu_resource_kinds.c	.rodata	0x8008BACC	0x20	476a2
 overlay_2	src/data/overlay_2/team_editor_resource_kinds.c	.rodata	0x8008BB5C	0x30	93fb859987e811a6b51c2e76a19281655f68ad1906ef203e4380a9f4000ce7e2	48
 overlay_2	src/data/overlay_2/team_editor_ids.c	.rodata	0x8008BB90	0x20	02c1b2a600cadc6133cb2c316dcf59ff2ff5153801734efc5e28a3174013d539	32
 overlay_2	src/data/overlay_2/trade_dialog_defaults.c	.rodata	0x8008BF0C	0x10	8a3986808816bd00a0701f513a5fb2a7811e443b9339b0ef509ee143e31c5ffa	16
+overlay_5	src/data/overlay_5/menu_labels.c	.rodata	0x800C5F50	0x21D	ab57aa33e78e79c6b1adef6f87b372c347fbdf29e445127f1eaa021dc43540f1	492

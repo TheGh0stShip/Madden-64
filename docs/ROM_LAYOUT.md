@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 386 source units and match 152,788 bytes of the
+The ranges below link from 388 source units and match 156,301 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -141,11 +141,13 @@ linking, for the byte comparison.
 | Overlay 4 | `0x800DC604–0x800DC653` | 1 | 80 |
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
+| Overlay 5 | `0x800C5F50–0x800C616C` | 1 | 541 |
 | Overlay 5 | `0x800C8598–0x800C8867` | 1 | 720 |
 | Overlay 5 | `0x800C8BB0–0x800C8BF7` | 1 | 72 |
 | Overlay 5 | `0x800CAC58–0x800CB433` | 1 | 2,012 |
 | Overlay 5 | `0x800D5654–0x800D57CB` | 1 | 376 |
 | Overlay 5 | `0x800D5918–0x800D5C1B` | 1 | 772 |
+| Overlay 5 | `0x800D785C–0x800D83F7` | 1 | 2,972 |
 | Overlay 5 | `0x800DAF30–0x800DE8FB` | 51 | 14,796 |
 | Overlay 5 | `0x800E1418–0x800E14CF` | 1 | 184 |
 
@@ -154,6 +156,10 @@ compiler-built resident switch tables. The intervening routine still needs a
 source-link binding for `D_8008796F`. The Overlay 5 routine at `0x800D5918`
 has a complete function frame and reads a fifth argument from the caller stack.
 Its caller remains unresolved in the surveyed images.
+
+The Overlay 5 menu label block contains 39 referenced strings occupying
+492 bytes and 49 compiler-emitted alignment bytes between them. The preceding
+eight-byte header and three bytes after the last string remain unowned.
 
 `config/us/matching_compiler_sections.tsv` gives compiler-emitted data its own
 placement and digest. Thirty-one Overlay 2 sections provide 2,109 bytes of
