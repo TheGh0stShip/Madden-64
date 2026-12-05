@@ -45,6 +45,14 @@ class DataLedgerTest(unittest.TestCase):
             for a, b in spans:
                 self.assertLess(a, b)
 
+    def test_resident_offsets_are_relative_to_the_extracted_image(self):
+        for row in ledger_rows():
+            if row["module"] == "resident":
+                for endpoint in ("start", "end"):
+                    vram = int(row[f"vram_{endpoint}"], 16)
+                    offset = int(row[f"rom_{endpoint}"], 16)
+                    self.assertEqual(offset, vram - 0x80000400, row["object"])
+
     def test_code_corrections_are_marked(self):
         rows = ledger_rows()
         code = sum(int(r["size"]) for r in rows if r["credit"] == "code (out of data scope)")
