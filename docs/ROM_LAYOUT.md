@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,286 source units and match 799,910 bytes of the
+The ranges below link from 2,287 source units and match 801,214 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -111,7 +111,7 @@ data source independently for companion tables that lie outside those ranges.
 | Resident | [263 linked ranges](../config/us/linked_resident_windows.tsv) | 795 | 231,204 |
 | Overlay 1 | [112 linked ranges](../config/us/linked_overlay1_windows.tsv) | 344 | 149,652 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
-| Overlay 4 | [59 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 131 | 41,480 |
+| Overlay 4 | [58 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 132 | 42,784 |
 | Overlay 4 | `0x800C6AD4–0x800C6FB3` | 1 | 1,248 |
 | Overlay 4 | `0x800CC5C4–0x800CCA7B` | 7 | 1,208 |
 | Overlay 4 | `0x800CDBD0–0x800CE507` | 1 | 2,360 |
@@ -153,6 +153,12 @@ over 4,320 bytes, plus 268 bytes of read-only data. The adapted routine
 and its neighboring project sources link in the resident window starting
 at `0x8005FF48`. [IJG 6a archive](https://www.ijg.org/files/jpegsrc.v6a.tar.gz)
 [Original IJG README and license](licenses/libjpeg-6a-README)
+
+The Overlay 4 window at `0x800D03DC` contains the callback at physical
+`0x800D0598`, referenced by the resident table slot at `0x800729A0`.
+Its signed heading conversion reproduces the retained half-turn comparison.
+The four-byte message passed to the dispatcher retains the retail field
+writes for each tag.
 
 The Overlay 2 data range starting at `0x8008BCF0` includes four bytes of
 padding emitted after the switch table in `func_800AA6EC`. The linked range
