@@ -219,7 +219,7 @@ functions = [
     { name = "func_80016054", vram = 0x80016054, size = 0x4c }, # c
     { name = "func_800160A0", vram = 0x800160a0, size = 0x14 }, # leaf
     { name = "func_800160B4", vram = 0x800160b4, size = 0x10 }, # c
-    { name = "resource_stream_decode", vram = 0x800160c4, size = 0x4dc }, # asm
+    { name = "resource_stream_decode", vram = 0x800160c4, size = 0x4dc }, # c
     { name = "resource_stream_process", vram = 0x800165a0, size = 0x25c }, # asm
     { name = "resource_stream_update", vram = 0x800167fc, size = 0x1d8 }, # c
     { name = "func_800169D4", vram = 0x800169d4, size = 0x10 }, # stub
