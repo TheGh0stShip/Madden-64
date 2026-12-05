@@ -1,0 +1,6 @@
+# Pointer targets outside the Overlay 2 source windows.
+# The first target is the bank-local entry in the D_800BFEC8 callback table.
+D_80099DF8 = 0x80099DF8; // type:code evidence:overlay2-callback-entry
+# The next two targets are the Overlay 5 entries in the D_800BF350 and D_800BFC30 tables.
+D_800D2664 = 0x800D2664; // type:code evidence:overlay5-resource_range_initialize
+D_800D97F0 = 0x800D97F0; // type:code evidence:overlay5-word_flagged_resource_dispatch

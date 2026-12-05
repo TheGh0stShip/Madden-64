@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,285 source units and match 765,980 bytes of the
+The ranges below link from 2,286 source units and match 799,910 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -110,7 +110,7 @@ data source independently for companion tables that lie outside those ranges.
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
 | Resident | [263 linked ranges](../config/us/linked_resident_windows.tsv) | 795 | 231,204 |
 | Overlay 1 | [112 linked ranges](../config/us/linked_overlay1_windows.tsv) | 344 | 149,652 |
-| Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 618 | 201,017 |
+| Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
 | Overlay 4 | [59 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 131 | 41,480 |
 | Overlay 4 | `0x800C6AD4–0x800C6FB3` | 1 | 1,248 |
 | Overlay 4 | `0x800CC5C4–0x800CCA7B` | 7 | 1,208 |
@@ -162,8 +162,13 @@ seven independently compiled initialized slices totaling 340 bytes.
 The settings routine at `0x8009652C` reads offset `0xF` through the same
 40-byte record that the adjacent load and save routines copy. A separate
 Overlay 2 window starting at `0x8009AC70` links through the last declared
-text span using 49 independently
-checked initialized slices totaling 3,123 bytes. The Overlay 5 range starting
+text span and the 33,930-byte data tail. It checks 49 initialized slices
+totaling 3,123 bytes and resolves the tail's pointers against bank-local
+entries and the compiled resident and Overlay 5 data declarations. The
+callback table also names the still-unmatched Overlay 2 entry
+`0x80099DF8` and two independently linked Overlay 5 entries.
+
+The Overlay 5 range starting
 at `0x800D20A0` checks eight independently compiled resident slices totaling
 400 bytes. The routine at `0x800D5918`
 has a complete function frame and reads a fifth argument from the caller stack.

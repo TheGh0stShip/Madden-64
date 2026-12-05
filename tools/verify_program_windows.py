@@ -14,7 +14,7 @@ from n64dk.match.manifest import DIGEST
 from n64dk.match.source_image import _prepare, gaps, link_windows
 from n64dk.match.toolchain import load_config
 
-from link_programs import BASES, CONFIG, ROOT, handwritten_ranges, image_symbols, source_spans
+from link_programs import BASES, CONFIG, ROOT, handwritten_ranges, image_symbols, overlay2_data_symbols, source_spans
 from verify_data import read_manifest
 
 
@@ -115,6 +115,8 @@ def main():
         if len(row) != count or gaps(start, end - start, row):
             raise ValueError(f"{image} manifest no longer owns 0x{start:08X}..0x{end:08X}")
         selected.extend(row)
+    if image == "overlay2":
+        symbols = {**overlay2_data_symbols(selected, data_rows, cfg), **symbols}
 
     with TemporaryDirectory(prefix="madden64-program-windows-") as directory:
         work = Path(directory)

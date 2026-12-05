@@ -6,14 +6,14 @@ import shlex
 import tomllib
 from dataclasses import replace
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 from n64dk.match import manifest, symbols
 from n64dk.match.compare import COMPARED
 from n64dk.match.pipeline import split_flags
 from n64dk.match.proof import flag_escapes
 from n64dk.match.provenance import scan_c_file
-from n64dk.match.source_image import SourceSpan, gaps, link_image
+from n64dk.match.source_image import SourceSpan, _prepare, gaps, link_image
 from n64dk.match.toolchain import load_config
 
 from generate_decomp_report import contains_instruction_asm, GENERIC_ASSEMBLER_NORMALIZERS
@@ -154,6 +154,35 @@ def image_symbols(name: str, extra: list[Path]) -> dict[str, int]:
     return dict(known)
 
 
+def overlay2_data_symbols(spans: list[SourceSpan], data_rows: list[dict], cfg) -> dict[str, int]:
+    """Resolve the Overlay 2 tail's pointers against its bank and the two donor data objects."""
+    if not any(span.unit.name == "src/data/overlay_2/tail_data.c" for span in spans):
+        return {}
+    # Legacy data declarations name code entries by address. Each alias below
+    # is tied to a source span in this bank that is checked by the same link.
+    known = {f"D_{span.unit.vram:08X}": span.unit.vram
+             for span in spans if span.section == ".text"}
+    with TemporaryDirectory(prefix="madden64-overlay2-data-") as directory:
+        work = Path(directory)
+        for image, source in (
+            ("resident", "src/data/resident/data.c"),
+            ("overlay5", "src/data/overlay_5/tail_data.c"),
+        ):
+            donors, _ = source_spans(image, BASES[image], {}, data_rows)
+            owner = next(span for span in donors if span.unit.name == source)
+            elf, bases, name = _prepare(owner, cfg, work / image)
+            section = elf.section(name)
+            for symbol in elf.symbols:
+                if (symbol.bind != 1 or symbol.section != section.index or
+                        not symbol.name.startswith("D_") or not 0 <= symbol.value < owner.unit.size):
+                    continue
+                address = bases[name] + symbol.value
+                if known.setdefault(symbol.name, address) != address:
+                    raise ValueError(f"{image}: conflicting data export {symbol.name}")
+    known.update(symbols.load([CONFIG / "symbol_addrs_overlay2_tail.txt"]))
+    return known
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
@@ -184,8 +213,11 @@ def main() -> None:
         linked = {}
         for part, base, spans in layouts:
             shared = ((BASES["resident"], linked["resident"]),) if "resident" in linked else ()
+            declared = image_symbols(part.name, args.symbols)
+            if part.name == "overlay2":
+                declared = {**overlay2_data_symbols(spans, data_rows, cfg), **declared}
             linked[part.name] = link_image(base, part.payload_size, spans, cfg,
-                                            image_symbols(part.name, args.symbols), shared)
+                                            declared, shared)
         args.output.mkdir(parents=True, exist_ok=True)
         for name, payload in linked.items():
             with NamedTemporaryFile(dir=args.output, delete=False) as temporary:
