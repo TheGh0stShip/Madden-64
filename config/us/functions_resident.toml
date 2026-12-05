@@ -493,7 +493,7 @@ functions = [
     { name = "gameplay_interface_update", vram = 0x8002b624, size = 0x24c }, # c
     { name = "gameplay_interface_process", vram = 0x8002b870, size = 0x1a8 }, # asm
     { name = "gameplay_interface_finalize", vram = 0x8002ba18, size = 0x198 }, # asm
-    { name = "packed_field_process", vram = 0x8002bbb0, size = 0x2ac }, # asm
+    { name = "packed_field_process", vram = 0x8002bbb0, size = 0x2ac }, # c
     { name = "packed_field_variant_get", vram = 0x8002be5c, size = 0xb4 }, # c
     { name = "packed_field_primary_get", vram = 0x8002bf10, size = 0x94 }, # asm
     { name = "packed_field_secondary_get", vram = 0x8002bfa4, size = 0x98 }, # c

@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,299 source units and match 808,294 bytes of the
+The ranges below link from 2,300 source units and match 808,978 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -108,7 +108,7 @@ data source independently for companion tables that lie outside those ranges.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
-| Resident | [263 linked ranges](../config/us/linked_resident_windows.tsv) | 797 | 232,084 |
+| Resident | [262 linked ranges](../config/us/linked_resident_windows.tsv) | 798 | 232,768 |
 | Overlay 1 | [111 linked ranges](../config/us/linked_overlay1_windows.tsv) | 347 | 150,088 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
 | Overlay 4 | [59 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 133 | 43,816 |
@@ -122,7 +122,9 @@ data source independently for companion tables that lie outside those ranges.
 | Overlay 5 | [11 linked ranges](../config/us/linked_overlay5_windows.tsv) | 379 | 135,515 |
 
 The resident range starting at `0x8002BE5C` checks four independently
-compiled switch tables totaling 164 bytes.
+compiled switch tables totaling 164 bytes. It now links with the preceding
+four packed-field handlers at `0x8002B624`. The type dispatcher passes
+the stats row explicitly to each handler, as the matching callers do.
 
 The resident range starting at `0x8001E4B0` includes both matching
 menu glyph writers. Each keeps the sampled pixel as an unsigned 16-bit

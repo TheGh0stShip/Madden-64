@@ -207,8 +207,8 @@
       "resident": {
         "functions": 1360,
         "bytes": 378060,
-        "matched_functions": 1277,
-        "matched_bytes": 320084
+        "matched_functions": 1278,
+        "matched_bytes": 320768
       }
     },
     "catalogue_status": {
@@ -340,8 +340,8 @@
       "000-1024": {
         "functions": 325,
         "bytes": 229380,
-        "matched_functions": 283,
-        "matched_bytes": 199300
+        "matched_functions": 284,
+        "matched_bytes": 199984
       },
       "1025+": {
         "functions": 193,

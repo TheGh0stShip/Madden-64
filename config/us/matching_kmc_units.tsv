@@ -377,7 +377,7 @@
 0x28CFC	0x48	src/code/record_byte_get.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	cdc136ab1f605b0e0a3c5ce9dba4fa760fc1f73791b8f5d5d1bf02c9cb7a1def
 0x28D44	0xE0	src/code/play_flags_finalize.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	5e67960de9fc342223227211bead4fe35cbf448f8cd0ec07a06eaaaf0746af9c
 0x28E24	0x10	src/code/input_counter.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	5302ccef1c5515cf9197bd5856360e032aeb2f65560b3d4a3492af9f0f3d441e
-0x28E34	0x94	src/code/top_bits_dispatch.c	--assembler=asn64 --symbol=func_8002B624:0x8002B624 --symbol=func_8002B870:0x8002B870 --symbol=func_8002BA18:0x8002BA18 --symbol=func_8002BBB0:0x8002BBB0 -O2 -G0 -mips3 -mgp32 -mfp32	11770147c0a18c5934b9c873da8201877c69a1f3cd6ec7b9da560dd324382194
+0x28E34	0x94	src/code/top_bits_dispatch.c	--assembler=asn64 --symbol=gameplay_interface_finalize:0x8002BA18 --symbol=gameplay_interface_process:0x8002B870 --symbol=gameplay_interface_update:0x8002B624 --symbol=packed_field_process:0x8002BBB0 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	11770147c0a18c5934b9c873da8201877c69a1f3cd6ec7b9da560dd324382194
 0x28EC8	0xA4	src/code/packed_field_dispatch.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	f48e89aab2f80547098f1fac702c37388b5f6e5be74ea26109631096401d8ff2
 0x28F6C	0x1AC	src/code/frame_resource_finalize.c	--assembler=asn64 --section-base=.rodata:0x80001178 --symbol=D_8006B9DC:0x8006B9DC --symbol=frame_identifier_find:0x80028A58 --symbol=func_80024B90:0x80024B90 --symbol=func_80024BD4:0x80024BD4 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	c243dc30f8008fedb7e4271917885adb02fdba12a357134acefca00e5bac2d63
 0x29118	0x22C	src/code/frame_resource_update.c	--symbol=D_8006B9DC:0x8006B9DC --symbol=func_80024BD4:0x80024BD4 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	a72dd0db4ab3d5baac5c46ceb32207b3309ed239079c8c7bc47b0acb688ec8a3
@@ -414,6 +414,7 @@
 0x2C224	0x24C	src/code/gameplay_interface_update.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	1ea3c576fdfd25dafa13172e14cc0413347309a4d15df556abba00d5cc169af0
 0x2C470	0x1A8	src/code/gameplay_interface_process.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	43dfd822e7ecf937299c3e23c025d69d103f18cca92c6534b28af8f069c1ffad
 0x2C618	0x198	src/code/gameplay_interface_finalize.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	36bb12cae0910cf3f3f732f590f131605dcc6e95fd84b4e7497971d4fea628b9
+0x2C7B0	0x2AC	src/code/packed_field_process.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	738906d22be55aa24e94d0c6d441f9fa83da39b279c3f5d8cdb70218489698d5
 0x2CA5C	0xB4	src/code/packed_field_variant_get.c	--assembler=asn64 --section-base=.rodata:0x80001288 -O2 -G0 -mips3 -mgp32 -mfp32	0e7ce1cd47421f4946aebbfe8e9254a61181abf4848eb452d0573de1389d3e0d
 0x2CB10	0x94	src/code/packed_field_primary_get.c	--assembler=asn64 --section-base=.rodata:0x800012B0 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	0f10e6075d1156b3ac6a086ce549505044546f6dd8df8f604070e28baeaff02e
 0x2CBA4	0x98	src/code/packed_field_secondary_get.c	--assembler=asn64 --section-base=.rodata:0x800012D0 -O2 -G0 -mips3 -mgp32 -mfp32	1615257ac4fae1693f3da2cdba1669bdc93a6865055650894d07b2f1453bb1c2
