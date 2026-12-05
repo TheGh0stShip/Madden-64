@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 3,032 source units and match 1,119,817 bytes of the
+The ranges below link from 3,032 source units and match 1,119,821 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -114,8 +114,8 @@ ledger. Resident data-pointer bindings are scoped to the compiled source
 that declares each pointer. Their fixture-checking replay covered 2,450
 relocations across the original resident record and all four composites.
 The link itself uses the declared addresses and compiles every emitted byte.
-The [alignment ledger](../config/us/linked_text_alignment.tsv) adds 376 bytes
-emitted after 54 verified function bodies. Each linked digest covers the
+The [alignment ledger](../config/us/linked_text_alignment.tsv) adds 380 bytes
+emitted after 55 verified function bodies. Each linked digest covers the
 compiled body and its observed alignment. Function bodies and C progress
 retain their original verified extents. The [section placement ledger](../config/us/linked_section_padding.tsv)
 adds 51 bytes across Overlay 1, Overlay 2, and Overlay 4. The link computes their
@@ -131,7 +131,7 @@ resolve each pointer within its compiled object's extent.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | [2 linked ranges](../config/us/linked_boot_windows.tsv) | 7 | 700 |
-| Resident | [77 linked ranges](../config/us/linked_resident_windows.tsv) | 1,222 | 437,896 |
+| Resident | [77 linked ranges](../config/us/linked_resident_windows.tsv) | 1,222 | 437,900 |
 | Overlay 1 | [19 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,028 |
 | Overlay 2 | [6 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,982 |
 | Overlay 4 | [25 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,696 |
@@ -335,14 +335,14 @@ The resident BSS is a further 82,464 zero-initialized bytes. Function totals
 are explicitly candidates until source/linker reconstruction proves every
 boundary. The corrected resident count excludes nine archive-pointer words and
 the first rodata word that the broad executable-envelope scan had mistaken for
-functions. It also excludes two interior words in the 14,536-byte resident RSP
-microcode/data region that had been misidentified as CPU entry points. The
-region begins with eight alignment bytes, the standard 204-byte RSP task
-bootstrap at `0x80050EA8..0x80050F74`, four more alignment bytes, and a
-5,168-byte F3DEX FIFO graphics program at `0x80050F78..0x800523A8`. The
-bootstrap links from assembly with the RSP execution address kept separate from its resident storage address. The graphics boundary
-is confirmed by an exact cross-image comparison but remains unmatched until a
-source reconstruction is in-tree. Byte totals and ROM locations are exact.
+functions. It also excludes two words inside the RSP bootstrap that had been
+misidentified as CPU entry points. The preceding SDK filesystem function,
+`__osPfsSelectBank`, emits four trailing bytes at `0x80050EA0..0x80050EA4`.
+Four bytes at `0x80050EA4..0x80050EA8` still need a source owner. The 208-byte
+bootstrap follows, including its final alignment. All three SDK 1.21 graphics
+programs then link from their [RSP assembly sources](assembly-provenance.md)
+at `0x80050F78..0x80054768`. The source build keeps RSP execution addresses
+separate from resident storage placement.
 The expanded program rows
 sum to 1,237,968 bytes including the loader, and the code/data split above sums
 to the same value.

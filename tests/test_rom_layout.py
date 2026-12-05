@@ -170,7 +170,7 @@ class RomLayoutTests(unittest.TestCase):
         lines = RESIDENT_FINDINGS.read_text().splitlines()
         self.assertEqual(lines[0], "address\tkind\tfunction\tdetail")
         self.assertEqual(len(lines) - 1, 12)
-        self.assertIn("0x38C8-byte resident RSP microcode/data region", lines[1])
+        self.assertIn("0x38C4-byte resident RSP microcode/data region", lines[1])
         fields = [line.split("\t", 3) for line in lines[1:]]
         self.assertEqual(fields[1][:3],
                          ["0x80050EA8", "rsp_text", "rspbootTextStart"])
