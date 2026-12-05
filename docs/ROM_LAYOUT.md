@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 1,153 source units and match 426,471 bytes of the
+The ranges below link from 1,195 source units and match 433,047 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -191,8 +191,8 @@ linking, for the byte comparison.
 | Overlay 5 | `0x800DAF20–0x800DE8FB` | 52 | 14,812 |
 | Overlay 5 | `0x800DE900–0x800E0B63` | 50 | 8,804 |
 | Overlay 5 | `0x800E0B68–0x800E10D3` | 10 | 1,388 |
-| Overlay 5 | `0x800E1418–0x800E14CF` | 1 | 184 |
-| Overlay 5 | `0x800E2B44–0x800E3713` | 1 | 3,024 |
+| Overlay 5 | `0x800E10D8–0x800E129B` | 3 | 452 |
+| Overlay 5 | `0x800E12A0–0x800E3713` | 41 | 9,332 |
 | Overlay 5 | `0x800E44B4–0x800E7C15` | 1 | 14,178 |
 
 The resident range starting at `0x8002BE5C` checks four independently
@@ -218,6 +218,11 @@ checks a 36-byte resident dispatch table at `0x800024C0`. The Overlay 5
 switch routine
 at `0x800D1CA8..0x800D2068` has a verified entry, return, and thirteen table
 slots. Its fixed-point case bodies remain outside the compiled C ranges.
+
+The Overlay 5 range starting at `0x800E12A0` checks four resident slices
+totaling 116 bytes. The result selector owns an 11-entry switch table at
+`0x80002EF8`. The compiler also emits four trailing alignment bytes, so the
+manifest declares the table's 44 owned bytes.
 
 The Overlay 5 menu label block contains 39 referenced strings occupying
 492 bytes and 49 compiler-emitted alignment bytes between them. The preceding

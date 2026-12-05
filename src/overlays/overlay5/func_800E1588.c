@@ -1,6 +1,6 @@
-#include "types.h"
+#include "os_internal.h"
 
-extern u8 D_800880D0[];
+extern OSMesgQueue D_800880D0;
 extern s32 func_80030EA0(s16 index);
 extern s32 func_800315C8(s32 value);
 extern void func_800E2438(void);
@@ -19,7 +19,7 @@ s16 func_800E1588(s16 index) {
     if (found != -1) {
         if ((func_800315C8(found) & 1) == 0) {
             func_800E2438();
-            func_8004AFD8(D_800880D0, &value);
+            func_8004AFD8(&D_800880D0, &value);
             result = -((value & masks[original]) == 0) & 5;
         } else {
             func_800E2438();

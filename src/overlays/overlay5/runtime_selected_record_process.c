@@ -1,8 +1,8 @@
-#include "types.h"
+#include "os_internal.h"
 
 extern s16 D_80084F6C;
 extern u8 D_80085860[];
-extern u8 D_800880D0[];
+extern OSMesgQueue D_800880D0;
 
 s32 func_80030EA0(s32 index);
 s32 func_8004A1F8(void *system, void *record, s32 index);
@@ -17,14 +17,14 @@ s32 overlay5_runtime_selected_record_process(void) {
     } else {
         index = D_80084F6C;
         result = func_8004A1F8(
-            D_800880D0,
+            &D_800880D0,
             D_80085860 + index * 0x68,
             index
         );
         if (result == 2) {
             index = D_80084F6C;
             result = func_8004A1F8(
-                D_800880D0,
+                &D_800880D0,
                 D_80085860 + index * 0x68,
                 index
             );
