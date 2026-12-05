@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 252 source units and match 100,656 bytes of the
+The ranges below link from 253 source units and match 101,376 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -142,6 +142,7 @@ linking, for the byte comparison.
 | Overlay 4 | `0x800DC604–0x800DC653` | 1 | 80 |
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
+| Overlay 5 | `0x800C8598–0x800C8867` | 1 | 720 |
 | Overlay 5 | `0x800DAF30–0x800DE8FB` | 51 | 14,796 |
 
 `config/us/matching_compiler_sections.tsv` gives compiler-emitted data its own

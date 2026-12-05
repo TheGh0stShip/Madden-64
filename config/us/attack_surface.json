@@ -201,8 +201,8 @@
       "overlay_5": {
         "functions": 380,
         "bytes": 123656,
-        "matched_functions": 368,
-        "matched_bytes": 102320
+        "matched_functions": 369,
+        "matched_bytes": 103040
       },
       "resident": {
         "functions": 1360,
@@ -340,8 +340,8 @@
       "000-1024": {
         "functions": 325,
         "bytes": 229372,
-        "matched_functions": 277,
-        "matched_bytes": 195236
+        "matched_functions": 278,
+        "matched_bytes": 195956
       },
       "1025+": {
         "functions": 192,
