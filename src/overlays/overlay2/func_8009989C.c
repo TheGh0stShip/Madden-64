@@ -1,4 +1,5 @@
 #include "types.h"
+#include "overlay2_menu_option.h"
 #include "overlay2_stat_format.h"
 
 typedef struct { u8 pad00[0x320]; u16 x320; } Roster;
@@ -59,8 +60,6 @@ extern Roster *D_8008B2B0[];
 extern s32 D_800BDFAC;
 extern s32 D_800BDFB0;
 extern Panel D_800BFEFC;
-extern Pair *D_800BFF28;
-extern Pair *D_800BFF30;
 extern s32 D_800BFF64;
 extern s32 D_800BFF7C[];
 extern s8 D_800C00E4[];
@@ -123,9 +122,9 @@ void func_8009989C(Screen *screen) {
     func_80094080();
     D_800C5060 = func_80032E00(0, 0xB8);
     D_800C5064 = func_80032E00(0, 0x78);
-    D_800BFF30 = D_800C5064;
-    D_800BFF28 = D_800C5060;
-    pairs = D_800BFF28;
+    D_800BFF24[1].items = D_800C5064;
+    D_800BFF24[0].items = D_800C5060;
+    pairs = D_800BFF24[0].items;
     while (i < 0x17) {
         pairs[i].value = D_800BFF7C[i];
         pairs[i].unk4 = 0;

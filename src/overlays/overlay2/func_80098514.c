@@ -1,4 +1,5 @@
 #include "types.h"
+#include "overlay2_menu_option.h"
 
 typedef struct {
     u8 unk_00[0x3C];
@@ -31,8 +32,6 @@ extern s8 D_8007A288;
 extern u8 *D_8007A28C;
 extern void *D_8007A290;
 extern void *D_8007A294;
-extern s8 D_800BFF25;
-extern s8 D_800BFF2D;
 
 void func_800DD634(void);
 s32 func_80030DF0(void);
@@ -85,8 +84,8 @@ void func_80098514(void *arg0, s32 arg1, s16 event) {
             }
             msg.unk_04 = 0xF0;
             msg.unk_06 = 2;
-            D_800BFF25 = 0;
-            D_800BFF2D = 0;
+            D_800BFF24[0].index = 0;
+            D_800BFF24[1].index = 0;
             msg.unk_07 = 0xA;
             msg.id = first;
             func_800DD7E8(&msg);
@@ -108,8 +107,8 @@ void func_80098514(void *arg0, s32 arg1, s16 event) {
             D_800C5CE8 = 0;
             D_800C507C = 0;
             func_800DD514(D_800BFEC8);
-            D_800BFF25 = 0;
-            D_800BFF2D = 0;
+            D_800BFF24[0].index = 0;
+            D_800BFF24[1].index = 0;
             D_8007A28C = func_80032E00(0, 0x17E5);
             D_8007A290 = func_80032E00(0, D_800C4AD2 * 0x58);
             D_8007A294 = func_80032E00(0, 0x84);

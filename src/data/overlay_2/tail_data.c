@@ -1,6 +1,7 @@
 /* overlay_2 tail_data 0x800BD8C8..0x800C5D52: generated from results/data-ledger.tsv by tools/gen.py */
 #include "types.h"
 #include "overlay2_stat_format.h"
+#include "overlay2_menu_option.h"
 
 /* Vtx_t: N64 GBI vertex (position, flag, texture coordinates, RGBA or normal+alpha). */
 typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx_t;
@@ -494,7 +495,8 @@ extern void *D_800BFDD4[];
 extern void *D_800BFEE8[];
 extern s32 D_800BFEEC[];
 extern struct D_800BFEF4;
-extern Vtx_t D_800BFF34[];
+extern const u8 D_8008CE74[];
+extern s32 func_8009B0CC(void);
 extern s32 D_800C019C[];
 extern struct D_800C01A4;
 extern s32 D_800C01F4[];
@@ -1365,17 +1367,17 @@ struct D_800BFEF4_s { u8 f_800bfef4[9]; u8 f_800bfefd[3]; } D_800BFEF4 = { { 18,
 void *D_800BFF00[3] = { &D_800BFEEC, &D_800BFEF4, &D_800BFEE8 };
 s32 D_800BFF0C[2] = { 100721664, -2146848652 };
 struct D_800BFF14_s { s16 f_800bff14[5]; s16 f_800bff1e[3]; } D_800BFF14 = { { 2559, 0, 0, 0, 1 }, { 0, 0, 1 } }; /* members: D_800BFF14, D_800BFF1E */
-struct D_800BFF24_s { u8 f_800bff24; u8 f_800bff25[3]; } D_800BFF24 = { 23, { 0, 0, 0 } }; /* members: D_800BFF24, D_800BFF25 */ /* inferred aggregate type; byte-exact typed C */
-s32 D_800BFF28 = 0;
-struct D_800BFF2C_s { u8 f_800bff2c; u8 f_800bff2d[3]; } D_800BFF2C = { 15, { 0, 0, 0 } }; /* members: D_800BFF2C, D_800BFF2D */ /* inferred aggregate type; byte-exact typed C */
-s32 D_800BFF30 = 0;
-Vtx_t D_800BFF34[3] = {
-    { { -32762, -16480, 3 }, 0, { -32757, -220 }, { 0, 0, 0, 0 } },
-    { { -32762, -16480, 3 }, 0, { -32757, -212 }, { 0, 0, 0, 0 } },
-    { { -32760, -12684, 0 }, 0, { 0, 0 }, { 128, 9, 176, 204 } }
+Overlay2MenuIndex D_800BFF24[2] = {
+    { 23, 0, { 0, 0 }, 0 },
+    { 15, 0, { 0, 0 }, 0 },
+};
+Overlay2MenuOption D_800BFF34[3] = {
+    { D_8006BFA0, 0x00030000, &D_800BFF24[0], 0 },
+    { D_8006BFA0, 0x00030000, &D_800BFF24[1], 0 },
+    { D_8008CE74, 0, 0, func_8009B0CC },
 };
 s32 D_800BFF64[4] = { 720896, 0, -16431869, 50331648 };
-void *D_800BFF74[2] = { &D_800BFF34, &D_800BFF34 };
+Overlay2MenuOption *D_800BFF74[2] = { D_800BFF34, D_800BFF34 };
 void *D_800BFF7C[5] = { &D_8006D4D8, &D_8006D4DC, &D_8006D4E0, &D_8006D4E4, &D_8006D4E8 };
 void *D_800BFF90[18] = { &D_8006D4EC, &D_8006D4F0, &D_8006D4F4, &D_8006D4F8, &D_8006D4FC, &D_8006D500, &D_8006D504, &D_8006D508, &D_8006D50C, &D_8006D514, &D_8006D51C, &D_8006D524, &D_8006D52C, &D_8006D530, &D_8006D534, &D_8006D538, &D_8006D53C, &D_8006D540 };
 s16 D_800BFFD8[3] = { 0, 0, 0 };

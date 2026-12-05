@@ -1,4 +1,5 @@
 #include "types.h"
+#include "overlay2_menu_option.h"
 
 typedef struct { void *sprite; s16 x04; s8 x06; s8 x07; } Anim;
 typedef struct {
@@ -12,8 +13,6 @@ extern void *D_8007A290;
 extern void *D_8007A294;
 extern s32 D_80087938;
 extern u8 D_800BFEC8[];
-extern s8 D_800BFF25;
-extern s8 D_800BFF2D;
 extern char *D_800C0300[9];
 extern s8 D_800C4AD2;
 typedef struct { u8 names[8][13]; s8 taken[8]; u8 picks[8]; } Picks;
@@ -60,8 +59,8 @@ void func_800990C0(void *arg0, s32 arg1, s16 event) {
         func_800DF72C();
         if (obj->x60 == 7) {
             func_800DD514(D_800BFEC8);
-            D_800BFF25 = 0;
-            D_800BFF2D = 0;
+            D_800BFF24[0].index = 0;
+            D_800BFF24[1].index = 0;
             D_800C5CE8 = 0;
             D_800C507C = 0;
             D_8007A28C = func_80032E00(0, 0x17E5);
@@ -95,8 +94,8 @@ void func_800990C0(void *arg0, s32 arg1, s16 event) {
             func_800DD514(D_800BFEC8);
             D_800C5CE8 = 0;
             D_800C507C = 0;
-            D_800BFF25 = 0;
-            D_800BFF2D = 0;
+            D_800BFF24[0].index = 0;
+            D_800BFF24[1].index = 0;
             D_8007A28C = func_80032E00(0, 0x17E5);
             D_8007A290 = func_80032E00(0, D_800C4AD2 * 0x58);
             D_8007A294 = func_80032E00(0, 0x84);
