@@ -35,7 +35,7 @@ class AttackSurfaceTests(unittest.TestCase):
         modules = self.analysis["functions"]["modules"]
         self.assertEqual(sum(item["functions"] for item in modules.values()), 3239)
         self.assertEqual(sum(item["matched_functions"] for item in modules.values()),
-                         3030)
+                         3031)
 
     def test_provisional_catalogue_is_not_presented_as_complete_coverage(self):
         status = self.analysis["functions"]["catalogue_status"]

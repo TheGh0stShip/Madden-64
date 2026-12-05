@@ -436,10 +436,10 @@ address	kind	function	detail
 0x800A9FB4	interior_alias	0x800A9FB4	label reached only by branches from 0x800A9F80
 0x800AA1CC	in_text_data		0x18 bytes of non-code inside text
 0x800AA1CC	rejected_start		sweep seed: falls into the next function
-0x800AA210	in_text_data		0x10 bytes of non-code inside text
-0x800AA210	rejected_start		sweep seed: falls into the next function
-0x800AA33C	late_start	0x800AA33C	reads v0,t6,v1 set by the preceding bytes
-0x800AA370	late_start	0x800AA370	reads v0 set by the preceding bytes
+0x800AA210	confirmed_start	0x800AA210	complete 0x18C-byte function at linked 0x800A5AEC; retail JAL at 0x800A31E0 and return at 0x800A5C70 with delay slot
+0x800AA220	late_start	0x800AA210	assembly continuation at linked 0x800A5AFC after stack allocation and register saves
+0x800AA33C	late_start	0x800AA210	assembly continuation at linked 0x800A5C18 reads v0,t6,v1 set by the preceding bytes
+0x800AA370	late_start	0x800AA210	assembly continuation at linked 0x800A5C4C; contains the shared sequence that restores ra,s0,s1,s2 before return
 0x800AABC4	in_text_data		0x7C bytes of non-code inside text
 0x800AAC40	late_start	0x800AAC40	reads v0 set by the preceding bytes
 0x800AACB4	in_text_data		0x34 bytes of non-code inside text

@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 226 source units and match 85,466 bytes of the
+The ranges below link from 227 source units and match 89,558 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -114,10 +114,16 @@ linking, for the byte comparison.
 | Overlay 2 | `0x8009F698–0x8009FD97` | 1 | 1,792 |
 | Overlay 2 | `0x800A0720–0x800A0DA3` | 1 | 1,668 |
 | Overlay 2 | `0x800B5F9C–0x800B6397` | 1 | 1,020 |
+| Overlay 2 | `0x800B7280–0x800B827B` | 1 | 4,092 |
 | Overlay 4 | `0x800CC5C4–0x800CCA7B` | 7 | 1,208 |
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
 | Overlay 5 | `0x800DAF30–0x800DE8FB` | 51 | 14,796 |
+
+`config/us/matching_compiler_sections.tsv` gives compiler-emitted data its own
+placement and digest. Seventeen Overlay 2 sections provide 1,256 bytes of
+literals and switch tables. Each section and its referring C routine were
+linked from the same source and independently compared with the retail image.
 
 Once coverage is complete, `make rebuild-rom` links the payloads and packs
 them using the previously extracted inputs. Neither step opens the retail ROM.

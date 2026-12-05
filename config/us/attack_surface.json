@@ -189,8 +189,8 @@
       "overlay_2": {
         "functions": 567,
         "bytes": 199192,
-        "matched_functions": 564,
-        "matched_bytes": 187848
+        "matched_functions": 565,
+        "matched_bytes": 191940
       },
       "overlay_4": {
         "functions": 335,
@@ -346,8 +346,8 @@
       "1025+": {
         "functions": 191,
         "bytes": 372092,
-        "matched_functions": 147,
-        "matched_bytes": 276272
+        "matched_functions": 148,
+        "matched_bytes": 280364
       }
     },
     "exact_duplicate_families": 28,

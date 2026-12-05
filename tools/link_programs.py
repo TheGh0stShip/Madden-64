@@ -4,10 +4,12 @@
 import argparse
 import shlex
 import tomllib
+from dataclasses import replace
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from n64dk.match import manifest, symbols
+from n64dk.match.compare import COMPARED
 from n64dk.match.pipeline import split_flags
 from n64dk.match.proof import flag_escapes
 from n64dk.match.provenance import scan_c_file
@@ -58,6 +60,46 @@ def is_handwritten(unit: manifest.Unit, base: int, handwritten: dict) -> bool:
     return False
 
 
+def compiler_section_spans(image: str, spans: list[SourceSpan]) -> list[SourceSpan]:
+    """Give independently verified compiler data an owner in the same linked image."""
+    by_address = {span.unit.vram: span for span in spans}
+    if len(by_address) != len(spans):
+        raise ValueError(f"{image}: duplicate source span start")
+    secondary = []
+    seen = set()
+    path = CONFIG / "matching_compiler_sections.tsv"
+    for line in path.read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        module, owner, section, size, digest = line.split("\t")
+        if module != image:
+            continue
+        owner, size = int(owner, 0), int(size, 0)
+        span = by_address.get(owner)
+        if span is None or span.section != ".text" or span.unit.source.suffix != ".c":
+            raise ValueError(f"{image}: no eligible C text owner at 0x{owner:08X}")
+        if section not in COMPARED:
+            raise ValueError(f"{image}: unsupported compiler data section {section}")
+        unit = span.unit
+        address = unit.spec.section_bases.get(section)
+        if (address is None or size <= 0 or not manifest.DIGEST.match(digest)
+                or unit.section_sizes.get(section, size) != size or (owner, section) in seen
+                or unit.spec.section_bases.get(".text", unit.vram) != unit.vram):
+            raise ValueError(f"{unit.name}: inconsistent compiler section claim for {section}")
+        seen.add((owner, section))
+        bases = {**unit.spec.section_bases, ".text": unit.vram}
+        sizes = {**unit.section_sizes, ".text": unit.size, section: size}
+        spec = replace(unit.spec, section_bases=bases)
+        primary = replace(unit, spec=spec, section_sizes=sizes)
+        by_address[owner] = replace(span, unit=primary)
+        secondary.append((owner, address, section, size, digest))
+    initialized = [
+        SourceSpan(replace(by_address[owner].unit, vram=address, size=size, digest=digest), section)
+        for owner, address, section, size, digest in secondary
+    ]
+    return [*by_address.values(), *initialized]
+
+
 def source_spans(image: str, base: int, handwritten: dict, data_rows: list[dict]) -> tuple[list[SourceSpan], list[str]]:
     spans = []
     excluded = []
@@ -76,6 +118,8 @@ def source_spans(image: str, base: int, handwritten: dict, data_rows: list[dict]
                 spans.append(SourceSpan(unit))
             else:
                 excluded.append(unit.name)
+
+    spans = compiler_section_spans(image, spans)
 
     module = "loader" if image == "boot" else image.replace("overlay", "overlay_")
     for row in data_rows:
