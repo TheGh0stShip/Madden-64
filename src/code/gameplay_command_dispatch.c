@@ -1,7 +1,7 @@
 #include "types.h"
+#include "memory_pool.h"
 
 extern void func_8000047C(void);
-extern void func_80032B00(void *config);
 extern void func_8002FE10(s32 size);
 extern void func_80030258(void *config);
 extern void func_80035428(s32 count);
@@ -26,7 +26,6 @@ extern void func_8008B8E8(void);
 extern void func_800E49F0(void);
 extern void func_800908B8(void);
 
-extern u8 D_800696DC[];
 extern u8 D_800696E8[];
 extern u8 D_80089C18;
 extern volatile s32 D_80088620;
@@ -46,7 +45,7 @@ void gameplay_command_dispatch(void *argument)
     void (*current)(void);
 
     func_8000047C();
-    func_80032B00(D_800696DC);
+    func_80032B00(&D_800696DC);
     func_8002FE10(16);
     func_80030258(D_800696E8);
     func_80035428(32);

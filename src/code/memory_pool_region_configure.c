@@ -1,11 +1,4 @@
-#include "types.h"
-
-typedef struct MemoryPoolRegion {
-    u32 base;
-    u32 end;
-    u16 block_count;
-    u16 alignment;
-} MemoryPoolRegion;
+#include "memory_pool.h"
 
 extern u16 D_8007A3F0[];
 extern u16 D_8007A3FC[];
