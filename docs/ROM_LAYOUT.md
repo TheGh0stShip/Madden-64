@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 3,032 source units and match 1,119,821 bytes of the
+The ranges below link from 3,032 source units and match 1,119,825 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -114,8 +114,8 @@ ledger. Resident data-pointer bindings are scoped to the compiled source
 that declares each pointer. Their fixture-checking replay covered 2,450
 relocations across the original resident record and all four composites.
 The link itself uses the declared addresses and compiles every emitted byte.
-The [alignment ledger](../config/us/linked_text_alignment.tsv) adds 380 bytes
-emitted after 55 verified function bodies. Each linked digest covers the
+The [alignment ledger](../config/us/linked_text_alignment.tsv) adds 384 bytes
+emitted after 56 verified function bodies. Each linked digest covers the
 compiled body and its observed alignment. Function bodies and C progress
 retain their original verified extents. The [section placement ledger](../config/us/linked_section_padding.tsv)
 adds 51 bytes across Overlay 1, Overlay 2, and Overlay 4. The link computes their
@@ -131,7 +131,7 @@ resolve each pointer within its compiled object's extent.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | [2 linked ranges](../config/us/linked_boot_windows.tsv) | 7 | 700 |
-| Resident | [77 linked ranges](../config/us/linked_resident_windows.tsv) | 1,222 | 437,900 |
+| Resident | [77 linked ranges](../config/us/linked_resident_windows.tsv) | 1,222 | 437,904 |
 | Overlay 1 | [19 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,028 |
 | Overlay 2 | [6 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,982 |
 | Overlay 4 | [25 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,696 |

@@ -14,6 +14,7 @@ manifests = [
   "config/us/matching_ido_sources.tsv",
   "config/us/matching_asm_units.tsv",
   "config/us/matching_rsp_asm_units.tsv",
+  "config/us/matching_rsp_graphics_asm_units.tsv",
 ]
 aliases = ["main"]
 
