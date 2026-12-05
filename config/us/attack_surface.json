@@ -177,8 +177,8 @@
       "boot_loader": {
         "functions": 5,
         "bytes": 632,
-        "matched_functions": 1,
-        "matched_bytes": 204
+        "matched_functions": 2,
+        "matched_bytes": 460
       },
       "overlay_1": {
         "functions": 592,
@@ -328,8 +328,8 @@
       "000-0256": {
         "functions": 714,
         "bytes": 133196,
-        "matched_functions": 690,
-        "matched_bytes": 128628
+        "matched_functions": 691,
+        "matched_bytes": 128884
       },
       "000-0512": {
         "functions": 631,

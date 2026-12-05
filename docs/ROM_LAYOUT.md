@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 392 source units and match 175,267 bytes of the
+The ranges below link from 393 source units and match 175,523 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -100,7 +100,7 @@ linking, for the byte comparison.
 
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
-| Boot | `0x80200410–0x802004DB` | 1 | 204 |
+| Boot | `0x80200410–0x802005DB` | 2 | 460 |
 | Resident | `0x8002A358–0x8002BBAF` | 14 | 6,232 |
 | Resident | `0x8004F9E8–0x80050E9F` | 9 | 5,304 |
 | Resident | `0x80054768–0x800561FB` | 29 | 6,804 |

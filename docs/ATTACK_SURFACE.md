@@ -43,7 +43,7 @@ heuristic boundary catalogues and are not equivalent measures.
 
 | Module | Functions | Matched | Candidate bytes | Matched bytes |
 |---|---:|---:|---:|---:|
-| boot_loader | 5 | 1 | 632 | 204 |
+| boot_loader | 5 | 2 | 632 | 460 |
 | overlay_1 | 592 | 565 | 225,504 | 207,448 |
 | overlay_2 | 567 | 566 | 199,192 | 195,488 |
 | overlay_4 | 330 | 269 | 124,800 | 86,852 |
@@ -58,7 +58,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | 000-0032 | 148 | 6 | 3,956 | 176 |
 | 000-0064 | 387 | 8 | 19,264 | 368 |
 | 000-0128 | 620 | 14 | 58,740 | 1,464 |
-| 000-0256 | 714 | 24 | 133,196 | 4,568 |
+| 000-0256 | 714 | 23 | 133,196 | 4,312 |
 | 000-0512 | 631 | 43 | 230,512 | 16,188 |
 | 000-1024 | 325 | 46 | 229,372 | 32,644 |
 | 1025+ | 192 | 37 | 374,292 | 77,204 |

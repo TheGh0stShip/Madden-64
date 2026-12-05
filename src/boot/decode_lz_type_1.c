@@ -2,84 +2,72 @@
 
 s32 decode_lz_type_1(u8 *source, u8 *destination)
 {
-    register u32 control __asm__("$6") = source[5];
-    register s32 output __asm__("$10") = 0;
-    register s32 consumed __asm__("$11") = 5;
+    u32 control = source[5];
+    s32 output_size = 0;
+    s32 input_offset = 5;
 
     if (control != 0) {
-        register s32 initial __asm__("$13") = 0;
-        register u8 *input __asm__("$9") = source + 5;
+        s32 first_index = 0;
+        u8 *cursor = source + 5;
         do {
-            register s32 count __asm__("$12");
-            input++;
+            s16 index;
+            s32 count;
+            cursor++;
             count = control & 0x80;
-            consumed++;
+            input_offset++;
             if (count != 0) {
-                register s32 literal_count __asm__("$3") = control & 0x7F;
-                register s32 index __asm__("$8") = 0;
-                if (initial < literal_count) {
-                    register u8 *out __asm__("$7");
-                    register u8 *in __asm__("$6");
-                    register s32 next __asm__("$2");
+                s32 literal_count = control & 0x7F;
+                index = 0;
+                if (first_index < literal_count) {
+                    u8 *write;
+                    u8 *literal;
+                    s16 next_index;
                     count = literal_count;
-                    out = (u8 *)((u32)output + (u32)destination);
-                    in = (u8 *)((u32)consumed + (u32)source);
+                    write = (u8 *)((u32)output_size + (u32)destination);
+                    literal = (u8 *)((u32)input_offset + (u32)source);
                     do {
-                        register u8 value __asm__("$3") = *in;
-                        in++;
-                        input++;
-                        consumed++;
-                        output++;
-                        next = index + 1;
-                        index = next;
-                        __asm__("" : "=r"(next) : "0"(next));
-                        *out = value;
-                        out++;
-                    } while ((s16)next < count);
+                        u8 value = *literal;
+                        literal++;
+                        cursor++;
+                        input_offset++;
+                        output_size++;
+                        next_index = index + 1;
+                        index = next_index;
+                        *write = value;
+                        write++;
+                    } while (next_index < count);
                 }
             } else {
-                register u32 low __asm__("$3");
-                register u32 high __asm__("$2");
-                register s32 distance __asm__("$7");
-                register s32 start __asm__("$7");
-                register s32 index __asm__("$8");
-                register s32 token_count __asm__("$3");
-                register s32 check __asm__("$2");
-                low = input[0];
-                high = input[1];
-                input += 2;
-                consumed += 2;
+                u32 distance_low;
+                u32 distance_high;
+                s32 copy_start;
+                s16 token_count;
+                distance_low = cursor[0];
+                distance_high = cursor[1] << 8;
+                cursor += 2;
+                input_offset += 2;
                 index = 0;
-                __asm__("" : "=r"(index) : "0"(0));
-                __asm__("" : "=r"(low) : "0"(low));
-                __asm__("" : "=r"(high) : "0"(high));
-                high <<= 8;
-                distance = low + high;
+                copy_start = distance_low + distance_high;
                 token_count = control;
-                __asm__("" : "=r"(token_count) : "0"(token_count));
-                __asm__("" : "=r"(count) : "0"(count));
-                check = count < token_count;
-                __asm__("" : "=r"(check) : "0"(check));
-                start = output - distance;
-                if (check) {
-                    register s32 loop_count __asm__("$12") = token_count;
-                    register u8 *out __asm__("$6") =
-                        (u8 *)((u32)output + (u32)destination);
-                    register s32 next __asm__("$2");
+                copy_start = output_size - copy_start;
+                if (count < token_count) {
+                    s32 loop_count = token_count;
+                    u8 *write =
+                        (u8 *)((u32)output_size + (u32)destination);
+                    s16 next_index;
                     do {
-                        register u8 value __asm__("$3");
-                        output++;
-                        value = destination[start + (s16)index];
-                        next = index + 1;
-                        index = next;
-                        __asm__("" : "=r"(next) : "0"(next));
-                        *out = value;
-                        out++;
-                    } while ((s16)next < loop_count);
+                        u8 value;
+                        output_size++;
+                        value = destination[copy_start + index];
+                        next_index = index + 1;
+                        index = next_index;
+                        *write = value;
+                        write++;
+                    } while (next_index < loop_count);
                 }
             }
-            control = *input;
+            control = *cursor;
         } while (control != 0);
     }
-    return output;
+    return output_size;
 }

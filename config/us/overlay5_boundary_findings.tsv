@@ -8,4 +8,4 @@ address	kind	function	detail
 0x800DDDC4	false_split	func_800DDDC4	8-byte global-address setup belongs to the body formerly catalogued at 0x800DDDCC; the only direct call targets 0x800DDDC4 and none target 0x800DDDCC
 0x800DE074	false_split	func_800DE074	8-byte global-address setup belongs to the body formerly catalogued at 0x800DE07C; all three direct calls target 0x800DE074 and none target 0x800DE07C
 0x800E01F8	false_split	func_800E01F8	8-byte global-address setup belongs to the body formerly catalogued at 0x800E0200; both direct calls target 0x800E01F8 and none target 0x800E0200
-0x800E1418	false_split	func_800E1418	complete exact 0xB8-byte function includes the unsigned D_80084F6C load used after the former entry at 0x800E1420
+0x800E1418	false_split	func_800E1418	resident call at 0x8002F51C targets the unsigned D_80084F6C load before the former entry at 0x800E1420
