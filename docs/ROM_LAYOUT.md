@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 3,025 source units and match 1,103,014 bytes of the
+The ranges below link from 3,025 source units and match 1,103,386 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -114,6 +114,10 @@ ledger. Resident data-pointer bindings are scoped to the compiled source
 that declares each pointer. Their fixture-checking replay covered 2,450
 relocations across the original resident record and all four composites.
 The link itself uses the declared addresses and compiles every emitted byte.
+The [alignment ledger](../config/us/linked_text_alignment.tsv) adds 372 bytes
+emitted after 53 verified function bodies. Each linked digest covers the
+compiled body and its observed alignment. Function bodies and C progress
+retain their original verified extents.
 
 Overlay 1 and Overlay 4 now replay every declared source span through these
 ledgers. Their per-unit bindings preserve the calls observed in each physical
@@ -125,10 +129,10 @@ resolve each pointer within its compiled object's extent.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | [2 linked ranges](../config/us/linked_boot_windows.tsv) | 7 | 700 |
-| Resident | [128 linked ranges](../config/us/linked_resident_windows.tsv) | 1,215 | 421,164 |
-| Overlay 1 | [22 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,016 |
+| Resident | [79 linked ranges](../config/us/linked_resident_windows.tsv) | 1,215 | 421,520 |
+| Overlay 1 | [21 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,020 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
-| Overlay 4 | [30 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,672 |
+| Overlay 4 | [27 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,684 |
 | Overlay 5 | [11 linked ranges](../config/us/linked_overlay5_windows.tsv) | 379 | 135,515 |
 
 The resident range starting at `0x8002BE5C` checks four independently

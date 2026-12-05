@@ -100,6 +100,37 @@ def compiler_section_spans(image: str, spans: list[SourceSpan]) -> list[SourceSp
     return [*by_address.values(), *initialized]
 
 
+def extend_compiler_alignment(image: str, spans: list[SourceSpan]) -> list[SourceSpan]:
+    """Include reviewed bytes emitted after a compiled function body."""
+    padding = {}
+    path = CONFIG / "linked_text_alignment.tsv"
+    for line in path.read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        module, owner, body_size, size, digest = line.split("\t")
+        if module != image:
+            continue
+        owner, body_size, size = int(owner, 0), int(body_size, 0), int(size, 0)
+        if owner in padding or size not in (4, 8, 12) or not manifest.DIGEST.match(digest):
+            raise ValueError(f"{image}: invalid compiler alignment at 0x{owner:08X}")
+        padding[owner] = body_size, size, digest
+
+    for index, span in enumerate(spans):
+        unit = span.unit
+        if span.section != ".text" or unit.vram not in padding:
+            continue
+        body_size, size, digest = padding.pop(unit.vram)
+        if unit.source.suffix != ".c" or unit.size != body_size:
+            raise ValueError(f"{unit.name}: compiler alignment no longer follows its C body")
+        sizes = unit.section_sizes
+        if ".text" in sizes:
+            sizes = {**sizes, ".text": body_size + size}
+        spans[index] = replace(span, unit=replace(unit, size=body_size + size, digest=digest, section_sizes=sizes))
+    if padding:
+        raise ValueError(f"{image}: compiler alignment is missing its C owner")
+    return spans
+
+
 def resident_data_bindings() -> dict[str, dict[str, int]]:
     """Load the explicit addresses used by separately compiled resident data."""
     path = CONFIG / "resident_data_bindings.tsv"
@@ -135,7 +166,7 @@ def source_spans(image: str, base: int, handwritten: dict, data_rows: list[dict]
             else:
                 excluded.append(unit.name)
 
-    spans = compiler_section_spans(image, spans)
+    spans = extend_compiler_alignment(image, compiler_section_spans(image, spans))
 
     bindings = resident_data_bindings() if image == "resident" else {}
     module = "loader" if image == "boot" else image.replace("overlay", "overlay_")
