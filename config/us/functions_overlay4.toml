@@ -99,9 +99,7 @@ functions = [
     { name = "func_800CE9DC", vram = 0x800ce9dc, size = 0x944 }, # c
     { name = "func_800CF320", vram = 0x800cf320, size = 0x108 }, # c
     { name = "func_800CF428", vram = 0x800cf428, size = 0x48 }, # leaf
-    { name = "func_800CF470", vram = 0x800cf470, size = 0x580 }, # c
-    { name = "func_800CF9F0", vram = 0x800cf9f0, size = 0x254 }, # c falls_through
-    { name = "func_800CFC44", vram = 0x800cfc44, size = 0x164 }, # c
+    { name = "func_800CF470", vram = 0x800cf470, size = 0x938 }, # c boundary-corrected (linked 0x800CDBD0)
     { name = "func_800CFDA8", vram = 0x800cfda8, size = 0x1b4 }, # c
     { name = "func_800CFF5C", vram = 0x800cff5c, size = 0xf8 }, # c
     { name = "func_800D0054", vram = 0x800d0054, size = 0x50 }, # leaf

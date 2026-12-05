@@ -46,7 +46,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | boot_loader | 5 | 0 | 632 | 0 |
 | overlay_1 | 592 | 565 | 225,504 | 207,448 |
 | overlay_2 | 567 | 566 | 199,192 | 195,488 |
-| overlay_4 | 332 | 268 | 124,800 | 84,492 |
+| overlay_4 | 330 | 269 | 124,800 | 86,852 |
 | overlay_5 | 380 | 368 | 123,656 | 102,320 |
 | resident | 1,360 | 1,268 | 378,060 | 315,656 |
 
@@ -59,9 +59,9 @@ heuristic boundary catalogues and are not equivalent measures.
 | 000-0064 | 388 | 8 | 19,328 | 368 |
 | 000-0128 | 619 | 14 | 58,668 | 1,464 |
 | 000-0256 | 714 | 25 | 133,188 | 4,772 |
-| 000-0512 | 632 | 44 | 230,860 | 16,544 |
-| 000-1024 | 326 | 49 | 229,968 | 34,732 |
-| 1025+ | 192 | 42 | 373,340 | 88,180 |
+| 000-0512 | 631 | 43 | 230,504 | 16,188 |
+| 000-1024 | 325 | 48 | 229,372 | 34,136 |
+| 1025+ | 192 | 41 | 374,292 | 86,772 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 157
@@ -83,7 +83,7 @@ register dependency, and no contradictory boundary finding.
 | resident | 1,360 | 1,360 | 2 | 14,536 | 12 |
 | overlay_1 | 1,203 | 592 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
-| overlay_4 | 466 | 332 | 33 | 5,208 | 489 |
+| overlay_4 | 466 | 330 | 33 | 5,208 | 489 |
 | overlay_5 | 408 | 380 | 1 | 16 | 75 |
 
 These findings are an audit queue, not additional progress. They include

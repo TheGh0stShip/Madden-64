@@ -93,21 +93,21 @@ address	kind	function	detail
 0x800CE638	shared_epilogue	0x800CE508	branch to epilogue at 0x800CE9B8 in 0x800CE6BC
 0x800CE69C	cross_branch	0x800CE508	branch to 0x800CE6C8 inside 0x800CE6BC
 0x800CE6B8	cross_branch	0x800CE508	branch to 0x800CE6C8 inside 0x800CE6BC
-0x800CF4C8	shared_epilogue	0x800CF470	branch to epilogue at 0x800CFD8C in 0x800CFC44
-0x800CF5C4	cross_branch	0x800CF470	branch to 0x800CFD78 inside 0x800CFC44
-0x800CF5F4	shared_epilogue	0x800CF470	branch to epilogue at 0x800CFD8C in 0x800CFC44
-0x800CF994	cross_branch	0x800CF470	branch to 0x800CF9F8 inside 0x800CF9F0
-0x800CF9AC	cross_branch	0x800CF470	branch to 0x800CF9F8 inside 0x800CF9F0
-0x800CF9E0	branch_to_entry	0x800CF470	branch into the start of 0x800CF9F0
-0x800CF9F0	interior_alias	0x800CF9F0	label reached only by branches from 0x800CF9E0
-0x800CFA54	cross_branch	0x800CF9F0	branch to 0x800CFD78 inside 0x800CFC44
-0x800CFBA8	cross_branch	0x800CF9F0	branch to 0x800CFD50 inside 0x800CFC44
-0x800CFBCC	cross_branch	0x800CF9F0	branch to 0x800CFC88 inside 0x800CFC44
-0x800CFBE0	cross_branch	0x800CF9F0	branch to 0x800CFC88 inside 0x800CFC44
-0x800CFBF4	cross_branch	0x800CF9F0	branch to 0x800CFC88 inside 0x800CFC44
-0x800CFC60	cross_branch	0x800CFC44	branch to 0x800CFC14 inside 0x800CF9F0
-0x800CFC70	cross_branch	0x800CFC44	branch to 0x800CFC14 inside 0x800CF9F0
-0x800CFC80	cross_branch	0x800CFC44	branch to 0x800CFC14 inside 0x800CF9F0
+0x800CF470	confirmed_start	0x800CF470	complete 0x938-byte exact C callback at linked 0x800CDBD0; initialized pointer at 0x80072838
+0x800CF4C8	internal_branch	0x800CF470	branch to 0x800CFD8C stays inside the complete callback
+0x800CF5C4	internal_branch	0x800CF470	branch to 0x800CFD78 stays inside the complete callback
+0x800CF5F4	internal_branch	0x800CF470	branch to 0x800CFD8C stays inside the complete callback
+0x800CF994	internal_branch	0x800CF470	branch to 0x800CF9F8 stays inside the complete callback
+0x800CF9AC	internal_branch	0x800CF470	branch to 0x800CF9F8 stays inside the complete callback
+0x800CF9E0	internal_branch	0x800CF470	branch to 0x800CF9F0 stays inside the complete callback
+0x800CF9F0	merged_false_fragment	0x800CF470	interior block reached by branch at 0x800CF9E0
+0x800CFA54	internal_branch	0x800CF470	branch to 0x800CFD78 stays inside the complete callback
+0x800CFBA8	internal_branch	0x800CF470	branch to 0x800CFD50 stays inside the complete callback
+0x800CFBCC	internal_branch	0x800CF470	branch to 0x800CFC88 stays inside the complete callback; branches at 0x800CFBE0 and 0x800CFBF4 reach the same target
+0x800CFC44	merged_false_fragment	0x800CF470	interior block within the complete callback
+0x800CFC60	internal_branch	0x800CF470	branch to 0x800CFC14 stays inside the complete callback
+0x800CFC70	internal_branch	0x800CF470	branch to 0x800CFC14 stays inside the complete callback
+0x800CFC80	internal_branch	0x800CF470	branch to 0x800CFC14 stays inside the complete callback
 0x800D1ACC	branch_to_entry	0x800D1AB8	branch into the start of 0x800D1AF8
 0x800D1AF8	interior_alias	0x800D1AF8	label reached only by branches from 0x800D1ACC
 0x800D1C7C	in_text_data		0x114 bytes of non-code inside text

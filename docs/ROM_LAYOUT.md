@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 251 source units and match 98,275 bytes of the
+The ranges below link from 252 source units and match 100,656 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -106,23 +106,23 @@ linking, for the byte comparison.
 | Resident | `0x80056A88–0x80058D73` | 17 | 8,940 |
 | Resident | `0x8005DE58–0x8005F863` | 14 | 6,668 |
 | Resident | `0x80060370–0x8006492B` | 66 | 17,852 |
-| Overlay 2 | `0x8008B8E8–0x8008B915` | 1 | 46 |
-| Overlay 2 | `0x8008B9FC–0x8008BA55` | 1 | 90 |
-| Overlay 2 | `0x8008BA78–0x8008BAAA` | 1 | 51 |
+| Overlay 2 | `0x8008B8E8–0x8008B917` | 1 | 48 |
+| Overlay 2 | `0x8008B9FC–0x8008BA57` | 1 | 92 |
+| Overlay 2 | `0x8008BA78–0x8008BAAB` | 1 | 52 |
 | Overlay 2 | `0x8008BACC–0x8008BAEB` | 1 | 32 |
-| Overlay 2 | `0x8008BAEC–0x8008BAF4` | 1 | 9 |
-| Overlay 2 | `0x8008BAF8–0x8008BB00` | 1 | 9 |
+| Overlay 2 | `0x8008BAEC–0x8008BAF7` | 1 | 12 |
+| Overlay 2 | `0x8008BAF8–0x8008BB03` | 1 | 12 |
 | Overlay 2 | `0x8008BB04–0x8008BB07` | 1 | 4 |
 | Overlay 2 | `0x8008BB5C–0x8008BB8B` | 1 | 48 |
 | Overlay 2 | `0x8008BB90–0x8008BBAF` | 1 | 32 |
 | Overlay 2 | `0x8008BDF4–0x8008BE03` | 1 | 16 |
 | Overlay 2 | `0x8008BE68–0x8008BEA7` | 1 | 64 |
 | Overlay 2 | `0x8008BF0C–0x8008BF1B` | 1 | 16 |
-| Overlay 2 | `0x8008C07C–0x8008C09C` | 1 | 33 |
-| Overlay 2 | `0x8008C10C–0x8008C10D` | 1 | 2 |
-| Overlay 2 | `0x8008C21C–0x8008C241` | 1 | 38 |
+| Overlay 2 | `0x8008C07C–0x8008C09F` | 1 | 36 |
+| Overlay 2 | `0x8008C10C–0x8008C10F` | 1 | 4 |
+| Overlay 2 | `0x8008C21C–0x8008C243` | 1 | 40 |
 | Overlay 2 | `0x8008C244–0x8008C277` | 1 | 52 |
-| Overlay 2 | `0x8008C314–0x8008C334` | 1 | 33 |
+| Overlay 2 | `0x8008C314–0x8008C337` | 1 | 36 |
 | Overlay 2 | `0x8008C3A4–0x8008C3A5` | 1 | 2 |
 | Overlay 2 | `0x8008C3A8–0x8008CE93` | 2 | 2,796 |
 | Overlay 2 | `0x8008CE98–0x8008CEAD` | 1 | 22 |
@@ -137,6 +137,7 @@ linking, for the byte comparison.
 | Overlay 2 | `0x800B7280–0x800B827B` | 1 | 4,092 |
 | Overlay 4 | `0x800C6AD4–0x800C6FB3` | 1 | 1,248 |
 | Overlay 4 | `0x800CC5C4–0x800CCA7B` | 7 | 1,208 |
+| Overlay 4 | `0x800CDBD0–0x800CE507` | 1 | 2,360 |
 | Overlay 4 | `0x800CFC44–0x800CFE27` | 1 | 484 |
 | Overlay 4 | `0x800DC604–0x800DC653` | 1 | 80 |
 | Overlay 4 | `0x800E1188–0x800E18CB` | 3 | 1,860 |
