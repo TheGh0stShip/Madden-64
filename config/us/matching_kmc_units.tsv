@@ -1027,7 +1027,7 @@
 0x62610	0x100	src/code/object_lookup_initialize.c	--assembler=asn64 --symbol=object_index_stream_decode:0x80061168 --symbol=object_lookup_finalize:0x800615F4 --symbol=object_lookup_process:0x800617C8 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	7524d0fdd003e56f1eef687a9d6081e117652b53285d3d166a96abeda77b6e23
 0x62710	0x270	src/code/object_lookup_update.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Iinclude	54243c20e849f22b96db98b2224ef6634efe5b5c8c2368fb0c340b1ab1585aa4
 0x62980	0x190	src/code/object_lookup_prepare.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Iinclude	4c59ea69e49839ed3a1c7688f1f2adcc2af77d09ac5aff376d58ad4013d7b893
-0x62B10	0x144	src/code/func_80061F10.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	f23ba12e2cf27fbaa6ee545d3f924c86b2b9c902a1d15241935c26f952372fe2
+0x62B10	0x144	src/code/func_80061F10.c	--symbol=func_80061B10:0x80061B10 --symbol=func_80061D80:0x80061D80 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	f23ba12e2cf27fbaa6ee545d3f924c86b2b9c902a1d15241935c26f952372fe2
 0x62C54	0x11C	src/code/object_lookup_indices_decode.c	--assembler=asn64 --symbol=func_80061F10:0x80061F10 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	f489e4c4cf68af91696fb460911b5db2dde3a150832d0934db692f7ebc3d3247
 0x62D70	0x388	src/code/object_lookup_table_build.c	--assembler=asn64 --symbol=func_80061F10:0x80061F10 -O2 -G0 -mips3 -mgp32 -mfp32 -Iinclude	88ae962f5de7d20e3cc94343effec53fb53ee5d283322ec7bdf5fcd889db338f
 0x630F8	0xE8	src/code/object_lookup_table_create.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	7e7774b27b4649246bb9c873493fd3c31fc0a8df5b5a959211857116667c2934
@@ -1042,7 +1042,7 @@
 0x63840	0x68	src/code/display_indexed_submit.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	2aaa63ace9c2d6714a73275acddec0b71a705b8bbeb37274620fcbd666f10137
 0x638A8	0x1C0	src/code/object_stream_state_update.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Iinclude	6f0a554b7f05fee846ba6ba1708a233861dc0b1c9c0205ccad8136c333e6dcb4
 0x63A68	0x29C	src/code/object_stream_decode.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Iinclude	5992c0f767c0e8725b4173ed42666a99cbedb2fc7549b9089cb5f0a280726aba
-0x63D04	0xD4	src/code/object_stream_state_create.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	69830bba04a83e47b9889fcd960f4eadbb9da0346b742929a563b633df87e78e
+0x63D04	0xD4	src/code/object_stream_state_create.c	--symbol=func_80062CA8:0x80062CA8 --symbol=func_80062E68:0x80062E68 --assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	69830bba04a83e47b9889fcd960f4eadbb9da0346b742929a563b633df87e78e
 0x63DD8	0x78	src/code/integer_rounding.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	59074be8f491a231156777ec7a3fc40d845ba4345eb46c54fd3677eb7aefb330
 0x63E50	0x78	src/code/pointer_array_blocks_copy.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	25b08eba282362f93cb6878a081825b439652e8cf12b04070df226ca1f2da87b
 0x63EC8	0x2C	src/code/copy_scaled_blocks.c	--symbol=memcpy:0x8004DF68 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	1527647b5acc49c9f4bc0444a0057814161fa6d8103e3a97175944229bb58b7b
@@ -1055,21 +1055,21 @@
 0x64094	0x80	src/code/object_callback_threshold.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	eda4de069e1db0c85163d8e3a4ef106ea41d547fe48be43a29f58d969738ac8c
 0x64114	0x8	src/code/empty_function.c	-DFUNCTION=func_80063514 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	78aa5094d5ec7291c79f799c009d04f06c2f20187988e3dcc8d35ee5efdbb378
 0x6411C	0x14	src/code/object_pair_clear.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	77d80406c4b9b7b5ec3e7ea39ebac491208335ab1b8f95f84467c574ab4dd0b0
-0x64130	0x70	src/code/callback_table_initialize.c	--symbol=D_80003668:0x80003668 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	2269d5b445ef991e9b6303257a0bd15f39541534eddc54aa094484d12281456d
+0x64130	0x70	src/code/callback_table_initialize.c	--symbol=func_80063494:0x80063494 --symbol=D_80003668:0x80003668 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	2269d5b445ef991e9b6303257a0bd15f39541534eddc54aa094484d12281456d
 0x641A0	0x3C	src/code/callback_command_53.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	ca9f10907d7dbdba0133785ece088bb7a1a4b8b6b692f2c41786f7161614696e
 0x641DC	0x1C8	src/code/object_stream_initialize.c	--assembler=asn64 --symbol=D_800049E0:0x800049E0 --symbol=D_800049E8:0x800049E8 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	9e375a3c6c34e61bcd33af9cec50ba847afee5253c1e8e85eb3da221711024a8
 0x643A4	0xF8	src/code/object_stream_allocate.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	b49b118e173468d19684636e5389d205d2dbaff39e87004914a856cc8fb66ba6
 0x6449C	0x130	src/code/object_stream_pointer_blocks.c	--assembler=asn64 --symbol=object_stream_initialize:0x800635DC -DFUNCTION=func_8006389C -DSIZE_SHIFT=0 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	872b25523f195143e816b68ff3feeb0f306d9e7d1fdae9c2bc96b8c2f1ecbcc4
 0x645CC	0x140	src/code/object_stream_pointer_blocks.c	--assembler=asn64 --symbol=object_stream_initialize:0x800635DC -DFUNCTION=func_800639CC -DSIZE_SHIFT=7 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	fb5994e8701fd43786fd8eaf7fca7509ffbaaa8cd4d311ce33ce94efb3bc7e47
-0x6470C	0xCC	src/code/object_list_insert.c	--assembler=asn64 -DFUNCTION=func_80063B0C -DLIST_OFFSET=0x40 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	b9574c002324b85ad2fdf758aa72168af02690defea0a1b0eb4d93d7354d0b35
-0x647D8	0xCC	src/code/object_list_insert.c	--assembler=asn64 -DFUNCTION=func_80063BD8 -DLIST_OFFSET=0x44 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	6650cdcde4029e3b3e8db7f5d55dcbe7e3e43499dc4f35bd78895c1fe473e728
+0x6470C	0xCC	src/code/object_list_insert.c	--symbol=func_800635DC:0x800635DC --assembler=asn64 -DFUNCTION=func_80063B0C -DLIST_OFFSET=0x40 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	b9574c002324b85ad2fdf758aa72168af02690defea0a1b0eb4d93d7354d0b35
+0x647D8	0xCC	src/code/object_list_insert.c	--symbol=func_800635DC:0x800635DC --assembler=asn64 -DFUNCTION=func_80063BD8 -DLIST_OFFSET=0x44 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	6650cdcde4029e3b3e8db7f5d55dcbe7e3e43499dc4f35bd78895c1fe473e728
 0x648A4	0x2BC	src/code/object_stream_update.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	f3b1c634e9767b0b3395545cb55c918b3ffab6421745d9ea9fd967b6a9f7088e
 0x64B60	0x130	src/code/object_stream_chunk_apply.c	--assembler=asn64 -DFUNCTION=func_80063F60 -DSIZE_SHIFT=0 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	333db92efd9ab1576a0ac59b26affe123d6e010b71a6f09aae080cda811573fc
 0x64C90	0x134	src/code/object_stream_chunk_apply.c	--assembler=asn64 -DFUNCTION=func_80064090 -DSIZE_SHIFT=7 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	648d037aad9eab475151b87a0abaef4145acfa69dec47f391c3329964f0da5bf
 0x64DC4	0x224	src/code/object_stream_finish.c	--assembler=asn64 -DFUNCTION=object_stream_finalize -DPROCESS=func_80063F60 -DSCALE_SHIFT=0 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	97f6e64bf38b6bcbe1590857e4e2086dac94c72b837cadb4459cd57379a1c1b4
 0x64FE8	0x224	src/code/object_stream_finish.c	--assembler=asn64 -DFUNCTION=object_stream_commit -DPROCESS=func_80064090 -DSCALE_SHIFT=7 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	27de99112b2fff28726b369c86b568bc2d6bbb099b4d538d1d2f81b73094dfa3
 0x6520C	0x184	src/code/object_stream_complete.c	--assembler=asn64 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	557a71b1c19686d2969877ba9debae343a5bb1943fe1082b8cee1b1b2e4094b0
-0x65390	0x60	src/code/interface_destroy.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	ee3243fea4f3e91bcc30757fc119324403e3d29cfe9026104b01691359da94ac
+0x65390	0x60	src/code/interface_destroy.c	--symbol=func_8006460C:0x8006460C -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	ee3243fea4f3e91bcc30757fc119324403e3d29cfe9026104b01691359da94ac
 0x653F0	0x13C	src/code/object_stream_create.c	--assembler=asn64 --symbol=object_stream_initialize:0x800635DC --symbol=object_stream_finalize:0x800641C4 --symbol=object_stream_update:0x80063CA4 --symbol=object_stream_commit:0x800643E8 --symbol=object_stream_complete:0x8006460C -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	3b108c6d6a9b9d641c7e6a100a716a75ed10e6035ad1ccda409651188a9a8560
 0x65530	0x20	src/code/call_with_zero.c	-DFUNCTION=func_80064930 -DCALLEE=func_80032E00 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	f196605f96d4ae5168392cf28c99e2fec92d07ccfc465433e5174ea9c92120ad
 0x65550	0x20	src/code/call_with_zero.c	-DFUNCTION=func_80064950 -DCALLEE=func_80032F3C -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	6333b08843e124bfd7d902bb76e8eb821993461dd0ae8b68b84b53fb45e28153

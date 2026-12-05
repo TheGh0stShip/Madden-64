@@ -91,6 +91,11 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
+The resident range `0x80060370` through `0x8006492B` links from 66 source
+units and matches all 17,852 bytes of the expanded retail payload. The link
+uses the manifest's section placements and symbol declarations. The retail
+payload is read only after linking, for the byte comparison.
+
 Once coverage is complete, `make rebuild-rom` links the payloads and packs
 them using the previously extracted inputs. Neither step opens the retail ROM.
 
