@@ -251,3 +251,5 @@
 0xEB38	0x190	src/overlays/overlay4/func_800D5320.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	3b71961e9c958942fe3ff02fd481797cf276033c427e4a8636a241172273246c
 0xFDD4	0x268	src/overlays/overlay4/func_800D65BC.c	-O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	5c2b4cad10413a10e22064185424796f802513e12b3e90e40625202701c655bb
 # KMC GCC 2.7.2; OVERLAY_ROM_START SIZE SOURCE FLAGS SHA256
+0x10AF8	0x2EC	src/overlays/overlay4/func_800D72E0.c	--assembler=asn64 --symbol=D_80085040:0x80085040 --symbol=D_800857D4:0x800857D4 --symbol=D_800884A4:0x800884A4 --symbol=D_80088AE4:0x80088AE4 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	2786ef28c89e88538bdf25bb0d84fb75a2ba85f147c586eff3dbbe3cd64c7fa0
+0x1C3D8	0x154	src/overlays/overlay4/func_800E2BC0.c	--assembler=asn64 --symbol=D_8008A5B4:0x8008A5B4 --symbol=func_80030B54:0x80030B54 --symbol=func_80030EF4:0x80030EF4 -O2 -G0 -mips3 -mgp32 -mfp32 -Wa,-r4300_mul -Iinclude	b6e7eec94823e61e8fd4b1498794e75423663513f5a99bc690558b4808d55f42
