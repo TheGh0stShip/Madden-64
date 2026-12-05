@@ -1,5 +1,6 @@
 /* resident low_rodata 0x8000047C..0x80003418: generated from results/data-ledger.tsv by tools/gen.py */
 #include "types.h"
+#include "overlay5_sort_tables.h"
 
 /* Vtx_t: N64 GBI vertex (position, flag, texture coordinates, RGBA or normal+alpha). */
 typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } Vtx_t;
@@ -1385,8 +1386,19 @@ const s32 D_80002084 = 0;
 void *const D_80002088[7] = { &D_800D3B7C, &D_800D3B90, &D_800D3BAC, &D_800D3B7C, &D_800D3BC4, &D_800D3BC8, &D_800D3B90 };
 const s32 D_800020A4 = 0;
 void *const D_800020A8[7] = { &D_800D3E40, &D_800D3E80, &D_800D3EC0, &D_800D3E40, &D_800D3EFC, &D_800D3F08, &D_800D3E80 };
-const s32 D_800020C4[9] = { 65536, 16777216, 16777216, 65792, 0, 1, 16843009, 16843008, 65792 };
-const s32 D_800020E8[16] = { 1, 131075, 262149, 393223, 524297, 655371, 786445, 917519, 1048593, 1179667, 1310741, 1441815, 1572889, 1703963, 1835037, 0 };
+const SortDirectionTable D_800020C4 __attribute__((aligned(4))) = {{
+    0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0,
+    0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+    1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0,
+}};
+const SortEntryData D_800020E8 __attribute__((aligned(4))) = {
+    {{
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+        10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+        20, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+    }},
+    {0, 0}
+};
 void *const D_80002128[28] = { &D_800D4AB4, &D_800D4ABC, &D_800D4ABC, &D_800D4AC4, &D_800D4AC4, &D_800D4B38, &D_800D4B38, &D_800D4B38, &D_800D4B38, &D_800D4B38, &D_800D4BF8, &D_800D4BF8, &D_800D4BF8, &D_800D4BF8, &D_800D4BF8, &D_800D4BF8, &D_800D4BF8, &D_800D4C54, &D_800D4C54, &D_800D4C54, &D_800D4C54, &D_800D4CA0, &D_800D4CA0, &D_800D4B68, &D_800D4B68, &D_800D4D0C, &D_800D4CBC, &D_800D4CF0 };
 void *const D_80002198[7] = { &D_800D4D78, &D_800D4D8C, &D_800D4DA8, &D_800D4D78, &D_800D4DC0, &D_800D4E4C, &D_800D4D8C };
 const s32 D_800021B4 = 0;

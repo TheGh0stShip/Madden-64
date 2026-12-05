@@ -8,7 +8,7 @@ typedef struct RecordD4994 {
 
 extern RecordD4994 *func_8003A7B8(u16 id);
 
-s32 func_800D4994(u16 id, u32 flags) {
+s32 func_800D4994(s16 id, u32 flags) {
     RecordD4994 *record = func_8003A7B8(id);
     s32 result = (flags >> 4) & 1;
 
