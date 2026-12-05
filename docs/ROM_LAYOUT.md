@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,298 source units and match 807,262 bytes of the
+The ranges below link from 2,299 source units and match 808,294 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -111,7 +111,7 @@ data source independently for companion tables that lie outside those ranges.
 | Resident | [263 linked ranges](../config/us/linked_resident_windows.tsv) | 797 | 232,084 |
 | Overlay 1 | [111 linked ranges](../config/us/linked_overlay1_windows.tsv) | 347 | 150,088 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
-| Overlay 4 | [58 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 132 | 42,784 |
+| Overlay 4 | [59 additional linked ranges](../config/us/linked_overlay4_windows.tsv) | 133 | 43,816 |
 | Overlay 4 | `0x800C6AD4–0x800C6FB3` | 1 | 1,248 |
 | Overlay 4 | `0x800CC5C4–0x800CCA7B` | 7 | 1,208 |
 | Overlay 4 | `0x800CDBD0–0x800CE507` | 1 | 2,360 |
@@ -148,6 +148,11 @@ The Overlay 4 window at `0x800D03DC` contains the callback at physical
 Its signed heading conversion reproduces the retained half-turn comparison.
 The four-byte message passed to the dispatcher retains the retail field
 writes for each tag.
+
+The Overlay 4 routine at physical `0x800DCDA4` owns one complete
+`0x408`-byte body and replaces three provisional fragments. Its caller's
+direct call and its return establish the range. The four alignment bytes after
+the return delay slot are outside this source window.
 
 The Overlay 2 data range starting at `0x8008BCF0` includes four bytes of
 padding emitted after the switch table in `func_800AA6EC`. The linked range
@@ -274,13 +279,13 @@ and subtracting identified in-text data gives:
 | Module | Code bytes | Initialized data/metadata | Function candidates |
 |---|---:|---:|---:|
 | Boot loader | 644 | 76 | 5 |
-| Resident image | 393,288 | 94,840 | 1,366 |
-| Overlay record 1 | 226,792 | 12,416 | 960 |
-| Overlay record 2 | 204,776 | 33,930 | 606 provisional |
-| Overlay record 4 | 132,728 | 0 | 420 |
-| Overlay record 5 | 124,268 | 14,178 | 408 provisional |
+| Resident image | 393,288 | 94,840 | 1,360 |
+| Overlay record 1 | 226,792 | 12,416 | 592 |
+| Overlay record 2 | 204,776 | 33,930 | 567 provisional |
+| Overlay record 4 | 132,728 | 0 | 328 |
+| Overlay record 5 | 124,268 | 14,178 | 380 provisional |
 | Program metadata record | 0 | 32 | 0 |
-| **Total** | **1,082,496** | **155,472** | **3,765 catalogued** |
+| **Total** | **1,082,496** | **155,472** | **3,232 catalogued** |
 
 Records 2 and 5 were formerly classified wholesale as overlay data. Instruction
 decoding and control-flow evidence show that 329,044 of their bytes are MIPS

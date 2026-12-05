@@ -257,10 +257,10 @@ address	kind	function	detail
 0x800DE294	rejected_start		sweep seed: falls into the next function
 0x800DE410	late_start	0x800DE410	reads at set by the preceding bytes
 0x800DE438	branch_outside	0x800DE410	branch to 0x800DE408 outside any entry
-0x800DE644	in_text_data		0x2C bytes of non-code inside text
-0x800DE644	rejected_start		sweep seed: falls into the next function
-0x800DE670	falls_through	0x800DE670	preceding code continues into this entry
-0x800DE68C	in_text_data		0x24C bytes of non-code inside text
+0x800DE644	confirmed_start	0x800DE644	linked 0x800DCDA4 has direct JAL at 0x800DA7CC and a closed 0x408-byte CFG; the former DE644 and DE68C data classifications are reachable code; linked 0x800DD1AC is alignment
+0x800DE670	merged_false_fragment	0x800DE644	linked 0x800DCDD0 is internal to 0x800DCDA4
+0x800DE8D8	merged_false_fragment	0x800DE644	catalogue coordinate links to 0x800DD038; separately linked symbol 0x800DE8D8 belongs to catalogue 0x800E0178
+0x800DE9C4	merged_false_fragment	0x800DE644	linked 0x800DD124 is internal to 0x800DCDA4
 0x800DEB70	cross_branch	0x800DEB2C	branch to 0x800DEDA0 inside 0x800DEC88
 0x800DEB8C	in_text_data		0x14 bytes of non-code inside text
 0x800DEBA0	falls_through	0x800DEBA0	preceding code continues into this entry

@@ -46,7 +46,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | boot_loader | 5 | 2 | 632 | 460 |
 | overlay_1 | 592 | 566 | 225,504 | 207,552 |
 | overlay_2 | 567 | 566 | 199,192 | 195,488 |
-| overlay_4 | 330 | 271 | 124,800 | 89,612 |
+| overlay_4 | 328 | 272 | 125,428 | 90,644 |
 | overlay_5 | 380 | 377 | 123,688 | 120,796 |
 | resident | 1,360 | 1,277 | 378,060 | 320,084 |
 
@@ -55,21 +55,21 @@ heuristic boundary catalogues and are not equivalent measures.
 | Function bytes | Candidates | Unmatched | Candidate bytes | Unmatched bytes |
 |---|---:|---:|---:|---:|
 | 000-0016 | 217 | 13 | 2,536 | 204 |
-| 000-0032 | 148 | 6 | 3,956 | 176 |
+| 000-0032 | 147 | 5 | 3,928 | 148 |
 | 000-0064 | 387 | 8 | 19,264 | 368 |
 | 000-0128 | 620 | 13 | 58,740 | 1,360 |
-| 000-0256 | 714 | 23 | 133,196 | 4,312 |
+| 000-0256 | 712 | 21 | 132,820 | 3,936 |
 | 000-0512 | 631 | 37 | 230,512 | 13,684 |
 | 000-1024 | 325 | 42 | 229,380 | 30,080 |
-| 1025+ | 192 | 33 | 374,292 | 67,700 |
+| 1025+ | 193 | 33 | 375,324 | 67,700 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 157
 - Matched-to-unmatched transferable families retained: 0
 - Conservative unmatched queue entries retained: 0
 - Program-region code bytes: 1,082,496
-- Bytes assigned to provisional candidate bodies: 1,051,876
-- Code bytes outside provisional candidate bodies: 30,620
+- Bytes assigned to provisional candidate bodies: 1,052,504
+- Code bytes outside provisional candidate bodies: 29,992
 
 Exact duplicate families with both matched and unmatched members are
 the first source-reuse targets. The conservative queue additionally
@@ -83,7 +83,7 @@ register dependency, and no contradictory boundary finding.
 | resident | 1,360 | 1,360 | 2 | 14,536 | 12 |
 | overlay_1 | 1,203 | 592 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
-| overlay_4 | 466 | 330 | 33 | 5,208 | 489 |
+| overlay_4 | 466 | 328 | 33 | 5,208 | 489 |
 | overlay_5 | 408 | 380 | 1 | 16 | 75 |
 
 These findings are an audit queue, not additional progress. They include
