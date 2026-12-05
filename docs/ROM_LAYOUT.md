@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,608 source units and match 915,742 bytes of the
+The ranges below link from 3,025 source units and match 1,103,014 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -99,11 +99,21 @@ compiled from the resident data source. The retail payload is read after
 linking, for the byte comparison.
 
 Run `tools/verify_program_windows.py` in the Kit Python environment to
-rebuild the ranges in the linked-window ledgers and compare them with the
-raw and composite images. Use `--image overlay1`, `--image overlay2`,
-`--image overlay4`, or `--image overlay5` for the corresponding ledger. The verifier
-links disjoint ranges in the same image together, and compiles the resident
-data source independently for companion tables that lie outside those ranges.
+rebuild all declared source spans in each payload. Select `--image boot`,
+`--image resident`, `--image overlay1`, `--image overlay2`,
+`--image overlay4`, or `--image overlay5`. Boot compares against the
+cartridge. The resident and overlay checks compare raw and composite images.
+The resident header is zero in the packed program and receives an
+independently compiled archive table in the composite. The verifier links
+disjoint ranges and checks independently compiled companion data.
+
+Place the [pinned Ultralib checkout](https://github.com/decompals/ultralib/tree/e24c836796df4bf520ff8b11a5c9d2cea3a66cbd)
+in `.toolchain/ultralib` for the resident IDO exception handler includes.
+The linker accepts the assembly units covered by the existing provenance
+ledger. Resident data-pointer bindings are scoped to the compiled source
+that declares each pointer. Their fixture-checking replay covered 2,450
+relocations across the original resident record and all four composites.
+The link itself uses the declared addresses and compiles every emitted byte.
 
 Overlay 1 and Overlay 4 now replay every declared source span through these
 ledgers. Their per-unit bindings preserve the calls observed in each physical
@@ -114,8 +124,8 @@ resolve each pointer within its compiled object's extent.
 
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
-| Boot | `0x80200410–0x802005DB` | 2 | 460 |
-| Resident | [262 linked ranges](../config/us/linked_resident_windows.tsv) | 803 | 234,132 |
+| Boot | [2 linked ranges](../config/us/linked_boot_windows.tsv) | 7 | 700 |
+| Resident | [128 linked ranges](../config/us/linked_resident_windows.tsv) | 1,215 | 421,164 |
 | Overlay 1 | [22 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,016 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
 | Overlay 4 | [30 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,672 |

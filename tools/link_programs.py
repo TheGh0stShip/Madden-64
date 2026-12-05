@@ -100,6 +100,22 @@ def compiler_section_spans(image: str, spans: list[SourceSpan]) -> list[SourceSp
     return [*by_address.values(), *initialized]
 
 
+def resident_data_bindings() -> dict[str, dict[str, int]]:
+    """Load the explicit addresses used by separately compiled resident data."""
+    path = CONFIG / "resident_data_bindings.tsv"
+    result: dict[str, dict[str, int]] = {}
+    for line in path.read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        source, target, address = line.split("\t")
+        scoped = result.setdefault(source, {})
+        value = int(address, 0)
+        if target in scoped or not 0 <= value <= 0xFFFFFFFF:
+            raise ValueError(f"{path}: invalid or repeated address for {source}: {target}")
+        scoped[target] = value
+    return result
+
+
 def source_spans(image: str, base: int, handwritten: dict, data_rows: list[dict]) -> tuple[list[SourceSpan], list[str]]:
     spans = []
     excluded = []
@@ -121,6 +137,7 @@ def source_spans(image: str, base: int, handwritten: dict, data_rows: list[dict]
 
     spans = compiler_section_spans(image, spans)
 
+    bindings = resident_data_bindings() if image == "resident" else {}
     module = "loader" if image == "boot" else image.replace("overlay", "overlay_")
     for row in data_rows:
         if row["module"] != module:
@@ -134,7 +151,9 @@ def source_spans(image: str, base: int, handwritten: dict, data_rows: list[dict]
         if not scan_c_file(ROOT / source, (ROOT / "include",)).creditable:
             excluded.append(source)
             continue
-        unit = manifest.Unit(source, ROOT / source, vram, size, split_flags(shlex.split(FLAGS), "kmc+builtin"), digest)
+        spec = split_flags(shlex.split(FLAGS), "kmc+builtin")
+        spec = replace(spec, symbols=bindings.get(source, {}))
+        unit = manifest.Unit(source, ROOT / source, vram, size, spec, digest)
         # The existing typed section also verifies the early no-op's two
         # instructions. Its compiled function owns those bytes in the link.
         prefix = 8 if image == "resident" and source == "src/data/resident/low_rodata.c" else 0

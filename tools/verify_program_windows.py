@@ -23,7 +23,8 @@ from verify_data import read_manifest
 
 RESIDENT_RAW = ROOT / "build/us/extracted_records/archive_00/record_0000.resident.bin"
 AUDIT = ROOT / "build/us/audit"
-IMAGES = ("resident", "overlay1", "overlay2", "overlay4", "overlay5")
+ROM = ROOT / "Madden Football 64 (USA).z64"
+IMAGES = ("boot", "resident", "overlay1", "overlay2", "overlay4", "overlay5")
 
 
 def read_windows(path, base):
@@ -101,11 +102,17 @@ def main():
     args = parser.parse_args()
 
     image = args.image
-    raw = args.raw or (RESIDENT_RAW if image == "resident" else AUDIT / f"overlay_{image[-1]}.z64")
-    composite_bank = "2" if image == "resident" else image[-1]
-    composite = args.composite or AUDIT / f"overlay_{composite_bank}_composite.z64"
-    raw_delta = BASES[image] if image == "resident" else BASES[image] - 0x1000
-    paths = ((raw, raw_delta), (composite, 0x7FFFF400))
+    if image == "boot":
+        if args.composite:
+            parser.error("the boot program is verified against the cartridge image")
+        paths = ((args.raw or ROM, BASES[image] - 0x1000),)
+    elif image == "resident":
+        paths = ((args.raw or RESIDENT_RAW, BASES[image]),
+                 (args.composite or AUDIT / "overlay_2_composite.z64", 0x7FFFF400))
+    else:
+        bank = image[-1]
+        paths = ((args.raw or AUDIT / f"overlay_{bank}.z64", BASES[image] - 0x1000),
+                 (args.composite or AUDIT / f"overlay_{bank}_composite.z64", 0x7FFFF400))
 
     window_manifest = args.manifest or CONFIG / f"linked_{image}_windows.tsv"
     windows = read_windows(window_manifest, BASES[image])
@@ -113,7 +120,6 @@ def main():
     handwritten = handwritten_ranges()
     resident, _ = source_spans("resident", BASES["resident"], handwritten, data_rows)
     spans = resident if image == "resident" else source_spans(image, BASES[image], handwritten, data_rows)[0]
-    eligible = [span for span in spans if span.unit.source.suffix == ".c"]
     data_owner = next(span for span in resident if span.unit.name == "src/data/resident/low_rodata.c")
     cfg = load_config(ROOT)
     symbols = image_symbols(image, [])
@@ -121,7 +127,7 @@ def main():
     placements = tuple((start, end) for start, end, _, _ in windows)
     selected = []
     for start, end, count, _ in windows:
-        row = [span for span in eligible if start <= span.unit.vram and span.unit.vram + span.unit.size <= end]
+        row = [span for span in spans if start <= span.unit.vram and span.unit.vram + span.unit.size <= end]
         if len(row) != count or gaps(start, end - start, row):
             raise ValueError(f"{image} manifest no longer owns 0x{start:08X}..0x{end:08X}")
         selected.extend(row)
@@ -147,12 +153,21 @@ def main():
         for start, _, _, digest in windows:
             if sha256(linked[start]).hexdigest() != digest:
                 raise ValueError(f"{image} window digest differs at 0x{start:08X}")
+        header_address = BASES["resident"]
+        archive = b""
+        if image == "resident" and header_address in linked:
+            boot = source_spans("boot", BASES["boot"], handwritten, data_rows)[0]
+            table = next(span for span in boot if span.unit.name == "src/data/loader/archive_boundary_table.c")
+            start, size = table.unit.vram, table.unit.size
+            archive = link_windows(((start, size),), [table], cfg, {})[start]
         for address, payload in [*linked.items(), *witnesses]:
             for index, (reference, delta) in enumerate(images):
                 offset = address - delta
-                if index == 0 and image != "resident" and address < raw_delta:
+                if index == 0 and image.startswith("overlay") and address < delta:
                     continue
-                if offset < 0 or reference[offset:offset + len(payload)] != payload:
+                # The loader overwrites the raw resident header with the archive table.
+                expected = archive + payload[len(archive):] if index == 1 and address == header_address else payload
+                if offset < 0 or reference[offset:offset + len(expected)] != expected:
                     raise ValueError(f"{image} window or companion differs at 0x{address:08X}")
 
     count = sum(count for _, _, count, _ in windows)
