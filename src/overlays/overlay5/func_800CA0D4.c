@@ -11,8 +11,11 @@ typedef struct StateCA0D4 {
     s32 field44;
 } StateCA0D4;
 
-extern void* D_8008512C;
-extern void* D_80085134;
+struct TeamPair;
+struct Slot;
+
+extern struct TeamPair *D_8008512C;
+extern struct Slot *D_80085134;
 extern void* D_8008B25C;
 extern void func_800D5D28(void*);
 extern void func_800D628C(void*);

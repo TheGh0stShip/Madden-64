@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 1,195 source units and match 433,047 bytes of the
+The ranges below link from 1,298 source units and match 469,579 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -128,7 +128,9 @@ linking, for the byte comparison.
 | Overlay 1 | `0x800A76E8–0x800A801F` | 2 | 2,360 |
 | Overlay 1 | `0x800A8CC0–0x800A8F87` | 2 | 712 |
 | Overlay 1 | `0x800A9330–0x800A9F97` | 4 | 3,176 |
+| Overlay 1 | `0x800AFA30–0x800B086F` | 4 | 3,648 |
 | Overlay 1 | `0x800B1E14–0x800B1E97` | 2 | 132 |
+| Overlay 1 | `0x800B1F30–0x800B22A3` | 5 | 884 |
 | Overlay 1 | `0x800B22A4–0x800B2393` | 2 | 240 |
 | Overlay 1 | `0x800B28B4–0x800B2DF7` | 4 | 1,348 |
 | Overlay 1 | `0x800B3548–0x800B5027` | 6 | 6,880 |
@@ -148,6 +150,7 @@ linking, for the byte comparison.
 | Overlay 1 | `0x800C0AE4–0x800C0BBB` | 2 | 216 |
 | Overlay 1 | `0x800C0C8C–0x800C1177` | 4 | 1,260 |
 | Overlay 1 | `0x800C12B4–0x800C13FF` | 3 | 332 |
+| Overlay 1 | `0x800C1608–0x800C1B5B` | 5 | 1,364 |
 | Overlay 1 | `0x800C1EF8–0x800C1FA7` | 2 | 176 |
 | Overlay 1 | `0x800C20F0–0x800C218F` | 2 | 160 |
 | Overlay 1 | `0x800C2310–0x800C2D9F` | 2 | 2,704 |
@@ -182,9 +185,11 @@ linking, for the byte comparison.
 | Overlay 4 | `0x800E39BC–0x800E49EB` | 8 | 4,144 |
 | Overlay 5 | `0x800C5F50–0x800C616C` | 1 | 541 |
 | Overlay 5 | `0x800C6170–0x800C8593` | 23 | 9,252 |
-| Overlay 5 | `0x800C8598–0x800C8867` | 1 | 720 |
-| Overlay 5 | `0x800C8BB0–0x800C8BF7` | 1 | 72 |
-| Overlay 5 | `0x800CAC58–0x800CB433` | 1 | 2,012 |
+| Overlay 5 | `0x800C8598–0x800C8DAB` | 19 | 2,068 |
+| Overlay 5 | `0x800C8E1C–0x800CA507` | 18 | 5,868 |
+| Overlay 5 | `0x800CA5CC–0x800CDAE3` | 33 | 13,592 |
+| Overlay 5 | `0x800CDC4C–0x800CDDD7` | 1 | 396 |
+| Overlay 5 | `0x800CDFF0–0x800D0CEB` | 21 | 11,516 |
 | Overlay 5 | `0x800D2068–0x800D209B` | 1 | 52 |
 | Overlay 5 | `0x800D20A0–0x800D6BA3` | 65 | 19,204 |
 | Overlay 5 | `0x800D785C–0x800DAF1B` | 29 | 14,016 |
@@ -223,6 +228,11 @@ The Overlay 5 range starting at `0x800E12A0` checks four resident slices
 totaling 116 bytes. The result selector owns an 11-entry switch table at
 `0x80002EF8`. The compiler also emits four trailing alignment bytes, so the
 manifest declares the table's 44 owned bytes.
+
+In the early Overlay 5 ranges, the constructor at `0x800C925C` establishes
+the `D_8008512C` resource pointer that the release routine reads. The
+descriptor setup at `0x800CC388` writes through the compiled record at
+`D_800E71B8`. Its eight-byte layout remains exact in the linked data.
 
 The Overlay 5 menu label block contains 39 referenced strings occupying
 492 bytes and 49 compiler-emitted alignment bytes between them. The preceding

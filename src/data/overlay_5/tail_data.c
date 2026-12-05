@@ -1,5 +1,5 @@
 /* overlay_5 tail_data 0x800E44B4..0x800E7C16: generated from results/data-ledger.tsv by tools/gen.py */
-#include "types.h"
+#include "overlay5_descriptor_state.h"
 
 typedef struct {
     const char *label;
@@ -793,7 +793,7 @@ void *D_800E7180[2] = { &D_800E70A0, &D_800E70A0 };
 void *D_800E7188[5] = { &D_800CC388, &D_800CC434, &D_800CC550, &D_8006C3CC, &D_8006D3B0 };
 s32 D_800E719C[3] = { 0, -256, 0 };
 void *D_800E71A8[4] = { &D_800C6114, 0, &D_8006DADC, 0 };
-struct D_800E71B8_s { u8 f_800e71b8; u8 f_800e71b9[7]; } D_800E71B8 = { 2, { 0, 0, 0, 128, 14, 113, 168 } }; /* members: D_800E71B8, D_800E71B9 */ /* inferred aggregate type; byte-exact typed C */
+Overlay5DescriptorState D_800E71B8 = { 2, { 0, 0, 0, 128, 14, 113, 168 } };
 s32 D_800E71C0[4] = { -2147036240, 65536, -2146537032, 0 };
 void *D_800E71D0[3] = { &D_8006D3C0, 0, 0 };
 void *D_800E71DC[2] = { &D_800C8A34, &D_8006D3D0 };

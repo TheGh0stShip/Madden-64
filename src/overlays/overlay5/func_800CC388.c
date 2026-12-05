@@ -1,4 +1,4 @@
-#include "types.h"
+#include "overlay5_descriptor_state.h"
 
 typedef struct DescriptorCC388 {
     void *root;
@@ -9,7 +9,6 @@ typedef struct DescriptorCC388 {
 } DescriptorCC388;
 
 extern s8 D_80084FA8;
-extern s8 D_800E71B9;
 extern s32 D_800E7220[];
 
 s32 func_80022C44(s32 index);
@@ -23,7 +22,7 @@ void func_800CC388(DescriptorCC388 *descriptor) {
     descriptor->start = 0x470;
     descriptor->value = 0;
     descriptor->limit = 0x14A;
-    D_800E71B9 = func_80022C44(D_80084FA8);
+    D_800E71B8.data[0] = func_80022C44(D_80084FA8);
     func_800D5C1C(0x468, descriptor, D_800E7220);
     if ((s8)func_80022C44(D_80084FA8) == 1) {
         func_800CC5C0(descriptor->root);
