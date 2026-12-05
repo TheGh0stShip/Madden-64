@@ -493,8 +493,7 @@ address	kind	function	detail
 0x800AD77C	late_start	0x800AD77C	reads v0 set by the preceding bytes
 0x800AD780	shared_epilogue	0x800AD77C	branch to epilogue at 0x800AD858 in 0x800AD78C
 0x800AD78C	late_start	0x800AD78C	reads v0 set by the preceding bytes
-0x800ADA54	rejected_start		sweep seed: falls into the next function
-0x800ADA54	stray_words		0x8 non-code bytes before 0x800ADA5C
+0x800ADA54	confirmed_start	0x800ADA54	six direct calls and complete stack prologue at linked 0x800A9330
 0x800ADBC4	in_text_data		0x20C bytes of non-code inside text
 0x800AE3DC	branch_outside	0x800ADDD0	branch to 0x800AE580 outside any entry
 0x800AE4EC	cross_branch	0x800ADDD0	branch to 0x800AE5E8 inside 0x800AE5C4
@@ -659,9 +658,8 @@ address	kind	function	detail
 0x800B92FC	late_start	0x800B92FC	reads v1 set by the preceding bytes
 0x800B93C4	cross_branch	0x800B932C	branch to 0x800B930C inside 0x800B92FC
 0x800B9564	branch_outside	0x800B9554	branch to 0x800B9584 outside any entry
-0x800B9578	late_start	0x800B9578	reads v0 set by the preceding bytes
-0x800B9584	in_text_data		0x24 bytes of non-code inside text
-0x800B9584	rejected_start		sweep seed: falls into the next function
+0x800B9574	in_text_data		4 bytes between prior return and next function entry
+0x800B9578	confirmed_start	0x800B9578	direct call at linked 0x8008BBF4 targets the complete 0x30-byte prologue and body
 0x800B95C4	in_text_data		0x14 bytes of non-code inside text
 0x800B96C0	late_start	0x800B96C0	reads v0 set by the preceding bytes
 0x800B9708	cross_branch	0x800B96C0	branch to 0x800B971C inside 0x800B970C

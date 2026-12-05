@@ -3,3 +3,4 @@
 loader	src/data/loader/terminal_alignment.c	.rodata	0x80200688	0x8	af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc	8
 resident	src/data/resident/in_text_overlay_load_records.c	.data	0x800420A0	0x10	8782ae56bbb0850683991020afc6b5fbe120336b4ea9d7919ba6dc8f94792361	16
 overlay_1	src/data/overlay1/func_8009932C_alignment.c	.rodata	0x80094FBC	0x4	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119	4
+overlay_1	src/data/overlay1/allocation_prefix.c	.rodata	0x800B9574	0x4	095bd01e627e2efcc0ec8fa1b9d73eb30a6c77128fee13b7787512d1f60f8b5e	4

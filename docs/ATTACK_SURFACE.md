@@ -44,7 +44,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | Module | Functions | Matched | Candidate bytes | Matched bytes |
 |---|---:|---:|---:|---:|
 | boot_loader | 5 | 0 | 632 | 0 |
-| overlay_1 | 657 | 544 | 218,608 | 182,224 |
+| overlay_1 | 633 | 559 | 220,952 | 197,340 |
 | overlay_2 | 567 | 556 | 199,192 | 175,656 |
 | overlay_4 | 335 | 265 | 124,056 | 82,680 |
 | overlay_5 | 380 | 365 | 123,640 | 99,944 |
@@ -54,22 +54,22 @@ heuristic boundary catalogues and are not equivalent measures.
 
 | Function bytes | Candidates | Unmatched | Candidate bytes | Unmatched bytes |
 |---|---:|---:|---:|---:|
-| 000-0016 | 234 | 27 | 2,736 | 380 |
-| 000-0032 | 166 | 24 | 4,384 | 604 |
-| 000-0064 | 400 | 20 | 19,900 | 952 |
-| 000-0128 | 624 | 23 | 59,040 | 2,216 |
-| 000-0256 | 727 | 43 | 135,640 | 8,212 |
-| 000-0512 | 643 | 62 | 235,152 | 23,788 |
-| 000-1024 | 322 | 60 | 226,688 | 43,320 |
-| 1025+ | 188 | 53 | 360,648 | 110,656 |
+| 000-0016 | 231 | 24 | 2,696 | 340 |
+| 000-0032 | 157 | 15 | 4,164 | 384 |
+| 000-0064 | 398 | 18 | 19,792 | 848 |
+| 000-0128 | 620 | 19 | 58,684 | 1,860 |
+| 000-0256 | 720 | 35 | 134,288 | 6,632 |
+| 000-0512 | 641 | 56 | 234,284 | 21,360 |
+| 000-1024 | 326 | 56 | 229,488 | 40,032 |
+| 1025+ | 187 | 50 | 363,136 | 105,900 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 160
 - Matched-to-unmatched transferable families retained: 0
 - Conservative unmatched queue entries retained: 0
 - Program-region code bytes: 1,082,496
-- Bytes assigned to provisional candidate bodies: 1,044,188
-- Code bytes outside provisional candidate bodies: 38,308
+- Bytes assigned to provisional candidate bodies: 1,046,532
+- Code bytes outside provisional candidate bodies: 35,964
 
 Exact duplicate families with both matched and unmatched members are
 the first source-reuse targets. The conservative queue additionally
@@ -81,7 +81,7 @@ register dependency, and no contradictory boundary finding.
 | Module | Sweep candidates | Published candidates | Gap ranges | Gap bytes | Contradictory findings |
 |---|---:|---:|---:|---:|---:|
 | resident | 1,360 | 1,360 | 2 | 14,536 | 12 |
-| overlay_1 | 1,203 | 657 | 87 | 14,340 | 1,175 |
+| overlay_1 | 1,203 | 633 | 87 | 14,340 | 1,175 |
 | overlay_2 | 606 | 567 | 0 | 0 | 129 |
 | overlay_4 | 466 | 335 | 33 | 5,208 | 489 |
 | overlay_5 | 408 | 380 | 1 | 16 | 75 |
