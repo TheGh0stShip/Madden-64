@@ -514,7 +514,7 @@ functions = [
     { name = "func_800C0114", vram = 0x800c0114, size = 0x74 }, # c
     { name = "func_800C0188", vram = 0x800c0188, size = 0x90 }, # c
     { name = "func_800C0218", vram = 0x800c0218, size = 0x24 }, # leaf
-    { name = "func_800C058C", vram = 0x800c058c, size = 0x19c }, # asm
+    { name = "func_800C023C", vram = 0x800c023c, size = 0x4ec }, # asm boundary-corrected (linked 0x800BBB18)
     { name = "func_800C0728", vram = 0x800c0728, size = 0x34 }, # leaf
     { name = "func_800C075C", vram = 0x800c075c, size = 0x3f0 }, # rekey-genuine-row
     { name = "func_800C0B4C", vram = 0x800c0b4c, size = 0x1a0 }, # uncatalogued-head

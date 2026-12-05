@@ -801,9 +801,9 @@ address	kind	function	detail
 0x800C0000	cross_branch	0x800BFF9C	branch to 0x800C0070 inside 0x800C0018
 0x800C0018	late_start	0x800C0018	reads v0,v1 set by the preceding bytes
 0x800C0080	cross_branch	0x800C0018	branch to 0x800BFF90 inside 0x800BFF60
-0x800C023C	in_text_data		0x350 bytes of non-code inside text
-0x800C023C	rejected_start		sweep seed: falls into the next function
-0x800C058C	late_start	0x800C058C	reads v0 set by the preceding bytes
+0x800C023C	confirmed_start	0x800C023C	complete 0x4EC-byte function at linked 0x800BBB18; five incoming direct calls
+0x800C058C	start_in_delay_slot	0x800C023C	linked 0x800BBE68 is the delay slot of the JAL at 0x800BBE64
+0x800C058C	merged_false_fragment	0x800C023C	assembly reference block inside the complete function
 0x800C075C	in_text_data		0x160 bytes of non-code inside text
 0x800C075C	rejected_start		sweep seed: falls into the next function
 0x800C0B4C	in_text_data		0x70 bytes of non-code inside text
