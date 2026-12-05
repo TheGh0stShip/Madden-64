@@ -159,7 +159,9 @@ The Overlay 2 windows around `0x8009652C` link using declared symbols and
 compiler-built resident switch tables. The intervening routine still needs a
 source-link binding for `D_8008796F`. The Overlay 5 routine at `0x800D5918`
 has a complete function frame and reads a fifth argument from the caller stack.
-Its caller remains unresolved in the surveyed images.
+Its caller remains unresolved in the surveyed images. The Overlay 5 switch routine
+at `0x800D1CA8..0x800D2068` has a verified entry, return, and thirteen table
+slots. Its fixed-point case bodies remain outside the compiled C ranges.
 
 The Overlay 5 menu label block contains 39 referenced strings occupying
 492 bytes and 49 compiler-emitted alignment bytes between them. The preceding

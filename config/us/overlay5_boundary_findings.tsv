@@ -2,6 +2,7 @@ address	kind	function	detail
 0x800C8BB0	false_split	func_800C8BB0	initialized pointer at linked 0x800E6C78 enters the two signed global-load instructions before the old entry at 0x800C8BB8
 0x800CD7E0	false_split	func_800CD7E0	8-byte load of D_8007A310 belongs to the switch body formerly catalogued at 0x800CD7E8; the resident dispatch table D_80072198 targets 0x800CD7E0
 0x800D1094	false_split	func_800D1094	8-byte global-address setup belongs to the body formerly catalogued at 0x800D109C; the only direct call targets 0x800D1094 and none target 0x800D109C
+0x800D1CA8	false_split	func_800D1CA8	8-byte D_80082D94 load initializes the value used by the closed 0x3C0-byte body formerly catalogued at 0x800D1CB0; all thirteen resident switch entries land within the body
 0x800D5654	false_split	func_800D5654	complete exact 0x178-byte function includes the D_80086DD8 load used after the former entry at 0x800D565C
 0x800DCC14	false_split	func_800DCC14	8-byte global-address setup belongs to the body formerly catalogued at 0x800DCC1C; both direct calls target 0x800DCC14 and none target 0x800DCC1C
 0x800DD8C4	false_split	func_800DD8C4	8-byte global-address setup belongs to the body formerly catalogued at 0x800DD8CC; the only direct call targets 0x800DD8C4 and none target 0x800DD8CC

@@ -47,7 +47,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | overlay_1 | 592 | 565 | 225,504 | 207,448 |
 | overlay_2 | 567 | 566 | 199,192 | 195,488 |
 | overlay_4 | 330 | 269 | 124,800 | 86,852 |
-| overlay_5 | 380 | 374 | 123,680 | 113,404 |
+| overlay_5 | 380 | 374 | 123,688 | 113,404 |
 | resident | 1,360 | 1,268 | 378,060 | 315,656 |
 
 ### Size distribution
@@ -60,7 +60,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | 000-0128 | 620 | 14 | 58,740 | 1,464 |
 | 000-0256 | 714 | 23 | 133,196 | 4,312 |
 | 000-0512 | 631 | 43 | 230,512 | 16,188 |
-| 000-1024 | 325 | 46 | 229,372 | 32,644 |
+| 000-1024 | 325 | 46 | 229,380 | 32,652 |
 | 1025+ | 192 | 37 | 374,292 | 77,204 |
 
 - Exact duplicate body families: 28
@@ -68,8 +68,8 @@ heuristic boundary catalogues and are not equivalent measures.
 - Matched-to-unmatched transferable families retained: 0
 - Conservative unmatched queue entries retained: 0
 - Program-region code bytes: 1,082,496
-- Bytes assigned to provisional candidate bodies: 1,051,868
-- Code bytes outside provisional candidate bodies: 30,628
+- Bytes assigned to provisional candidate bodies: 1,051,876
+- Code bytes outside provisional candidate bodies: 30,620
 
 Exact duplicate families with both matched and unmatched members are
 the first source-reuse targets. The conservative queue additionally

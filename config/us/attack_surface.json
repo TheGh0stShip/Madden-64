@@ -200,7 +200,7 @@
       },
       "overlay_5": {
         "functions": 380,
-        "bytes": 123680,
+        "bytes": 123688,
         "matched_functions": 374,
         "matched_bytes": 113404
       },
@@ -214,8 +214,8 @@
     "catalogue_status": {
       "provisional": true,
       "program_code_bytes": 1082496,
-      "catalogue_body_bytes": 1051868,
-      "code_bytes_outside_catalogue_bodies": 30628,
+      "catalogue_body_bytes": 1051876,
+      "code_bytes_outside_catalogue_bodies": 30620,
       "catalogue_candidates": 3234,
       "boundary_audits": {
         "resident": {
@@ -339,7 +339,7 @@
       },
       "000-1024": {
         "functions": 325,
-        "bytes": 229372,
+        "bytes": 229380,
         "matched_functions": 279,
         "matched_bytes": 196728
       },

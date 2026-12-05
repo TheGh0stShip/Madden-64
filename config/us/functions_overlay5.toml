@@ -134,7 +134,7 @@ functions = [
     { name = "func_800D192C", vram = 0x800d192c, size = 0x188 }, # c
     { name = "func_800D1AB4", vram = 0x800d1ab4, size = 0x1ec }, # leaf
     { name = "func_800D1CA0", vram = 0x800d1ca0, size = 0x8 }, # stub
-    { name = "func_800D1CB0", vram = 0x800d1cb0, size = 0x3b8 }, # c
+    { name = "func_800D1CA8", vram = 0x800d1ca8, size = 0x3c0 }, # c boundary-corrected
     { name = "func_800D2068", vram = 0x800d2068, size = 0x34 }, # c
     { name = "func_800D20A0", vram = 0x800d20a0, size = 0x5b0 }, # c
     { name = "func_800D2650", vram = 0x800d2650, size = 0x14 }, # leaf
