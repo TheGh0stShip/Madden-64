@@ -91,7 +91,7 @@ sections against linked data and checks the duplicated early no-op bytes
 against the actual compiled function. The current source tree has uncovered
 ranges, so the link fails before writing payloads.
 
-The ranges below link from 2,603 source units and match 914,378 bytes of the
+The ranges below link from 2,608 source units and match 915,742 bytes of the
 expanded retail payloads. These links use the manifest's section placements
 and symbol declarations. Where code references shared literals and switch
 tables, the C code's compiler output agrees with the corresponding bytes
@@ -115,7 +115,7 @@ resolve each pointer within its compiled object's extent.
 | Image | Linked range | Source units | Matching bytes |
 | --- | --- | ---: | ---: |
 | Boot | `0x80200410–0x802005DB` | 2 | 460 |
-| Resident | [262 linked ranges](../config/us/linked_resident_windows.tsv) | 798 | 232,768 |
+| Resident | [262 linked ranges](../config/us/linked_resident_windows.tsv) | 803 | 234,132 |
 | Overlay 1 | [22 linked ranges](../config/us/linked_overlay1_windows.tsv) | 544 | 220,016 |
 | Overlay 2 | [15 linked ranges](../config/us/linked_overlay2_windows.tsv) | 619 | 234,947 |
 | Overlay 4 | [30 linked ranges](../config/us/linked_overlay4_windows.tsv) | 261 | 90,672 |

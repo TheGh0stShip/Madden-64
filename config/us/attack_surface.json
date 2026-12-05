@@ -207,8 +207,8 @@
       "resident": {
         "functions": 1360,
         "bytes": 378060,
-        "matched_functions": 1278,
-        "matched_bytes": 320768
+        "matched_functions": 1280,
+        "matched_bytes": 321884
       }
     },
     "catalogue_status": {
@@ -334,14 +334,14 @@
       "000-0512": {
         "functions": 631,
         "bytes": 230512,
-        "matched_functions": 594,
-        "matched_bytes": 216828
+        "matched_functions": 595,
+        "matched_bytes": 217160
       },
       "000-1024": {
         "functions": 325,
         "bytes": 229380,
-        "matched_functions": 284,
-        "matched_bytes": 199984
+        "matched_functions": 285,
+        "matched_bytes": 200768
       },
       "1025+": {
         "functions": 193,

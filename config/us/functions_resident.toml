@@ -225,7 +225,7 @@ functions = [
     { name = "func_800169D4", vram = 0x800169d4, size = 0x10 }, # stub
     { name = "func_800169E4", vram = 0x800169e4, size = 0x30 }, # c
     { name = "func_80016A14", vram = 0x80016a14, size = 0x10 }, # c
-    { name = "func_80016A24", vram = 0x80016a24, size = 0x14c }, # asm
+    { name = "func_80016A24", vram = 0x80016a24, size = 0x14c }, # c
     { name = "func_80016B70", vram = 0x80016b70, size = 0x40 }, # leaf
     { name = "func_80016BB0", vram = 0x80016bb0, size = 0x68 }, # leaf
     { name = "func_80016C18", vram = 0x80016c18, size = 0xc }, # stub
@@ -550,7 +550,7 @@ functions = [
     { name = "func_8002E99C", vram = 0x8002e99c, size = 0x4c }, # leaf
     { name = "func_8002E9E8", vram = 0x8002e9e8, size = 0x3c }, # c
     { name = "func_8002EA24", vram = 0x8002ea24, size = 0x38 }, # c
-    { name = "gameplay_command_dispatch", vram = 0x8002ea60, size = 0x310 }, # asm
+    { name = "gameplay_command_dispatch", vram = 0x8002ea60, size = 0x310 }, # c
     { name = "func_8002ED70", vram = 0x8002ed70, size = 0x10c }, # c
     { name = "runtime_command_process", vram = 0x8002ee7c, size = 0x1bc }, # asm
     { name = "gameplay_command_execute", vram = 0x8002f038, size = 0x414 }, # asm
