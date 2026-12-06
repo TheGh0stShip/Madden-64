@@ -1,5 +1,5 @@
 # Function boundaries for MADDEN OVERLAY: main segment
-# text 0x800C77E8..0x800E7E60, 328 functions
+# text 0x800C77E8..0x800E7E60, 327 functions
 [[section]]
 name = ".main"
 rom = 0x00001000
@@ -135,8 +135,7 @@ functions = [
     { name = "func_800D3630", vram = 0x800d3630, size = 0xac }, # c
     { name = "func_800D3A80", vram = 0x800d3a80, size = 0x4c }, # c
     { name = "func_800D3ACC", vram = 0x800d3acc, size = 0x34 }, # fragment
-    { name = "func_800D3C10", vram = 0x800d3c10, size = 0x16c }, # c
-    { name = "func_800D3D7C", vram = 0x800d3d7c, size = 0x18 }, # fragment
+    { name = "func_800D3B00", vram = 0x800d3b00, size = 0x294 }, # merged-false-fragments (linked 0x800D2260)
     { name = "func_800D3D94", vram = 0x800d3d94, size = 0x700 }, # uncatalogued-head
     { name = "func_800D4494", vram = 0x800d4494, size = 0x7c }, # c
     { name = "func_800D4510", vram = 0x800d4510, size = 0x1a8 }, # c
@@ -183,7 +182,7 @@ functions = [
     { name = "func_800D92E8", vram = 0x800d92e8, size = 0x6b0 }, # c
     { name = "func_800D9998", vram = 0x800d9998, size = 0x8 }, # stub
     { name = "func_800D99A0", vram = 0x800d99a0, size = 0x8 }, # stub
-    { name = "func_800D99A8", vram = 0x800d99a8, size = 0x1ec }, # c
+    { name = "func_800D99A8", vram = 0x800d99a8, size = 0x1ec }, # c (linked 0x800D8108)
     { name = "func_800D9B94", vram = 0x800d9b94, size = 0xc8 }, # c
     { name = "func_800D9C5C", vram = 0x800d9c5c, size = 0xc0 }, # c
     { name = "func_800D9D1C", vram = 0x800d9d1c, size = 0x8 }, # stub
