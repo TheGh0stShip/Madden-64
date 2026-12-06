@@ -311,7 +311,7 @@ functions = [
     { name = "resource_buffers_process", vram = 0x8001b5c0, size = 0x178 }, # asm
     { name = "packed_position_apply", vram = 0x8001b738, size = 0x88 }, # c
     { name = "ui_resource_update", vram = 0x8001b7c0, size = 0x444 }, # c
-    { name = "ui_resource_render", vram = 0x8001bc04, size = 0x840 }, # asm
+    { name = "ui_resource_render", vram = 0x8001bc04, size = 0x840 }, # c (assembly-assisted register scheduling)
     { name = "func_8001C444", vram = 0x8001c444, size = 0x50 }, # leaf
     { name = "func_8001C494", vram = 0x8001c494, size = 0x50 }, # leaf
     { name = "func_8001C4E4", vram = 0x8001c4e4, size = 0x50 }, # leaf
