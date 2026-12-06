@@ -158,7 +158,7 @@ functions = [
     { name = "func_800D5EDC", vram = 0x800d5edc, size = 0xcc }, # c
     { name = "func_800D5FA8", vram = 0x800d5fa8, size = 0x19c }, # c
     { name = "func_800D6144", vram = 0x800d6144, size = 0x1d0 }, # uncatalogued-head
-    { name = "func_800D6314", vram = 0x800d6314, size = 0x2a8 }, # c
+    { name = "func_800D6314", vram = 0x800d6314, size = 0x2a8 }, # c (assembly-assisted FIXMUL/register scheduling)
     { name = "func_800D65BC", vram = 0x800d65bc, size = 0x268 }, # c
     { name = "func_800D6824", vram = 0x800d6824, size = 0x228 }, # c
     { name = "func_800D6A50", vram = 0x800d6a50, size = 0x6c }, # leaf
