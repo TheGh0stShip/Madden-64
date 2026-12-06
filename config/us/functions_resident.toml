@@ -462,7 +462,7 @@ functions = [
     { name = "mode_resources_initialize", vram = 0x80028c1c, size = 0x8c }, # c
     { name = "mode_resource_update", vram = 0x80028ca8, size = 0x28c }, # asm
     { name = "menu_mode_update", vram = 0x80028f34, size = 0x2a0 }, # asm
-    { name = "menu_mode_process", vram = 0x800291d4, size = 0x1f8 }, # asm
+    { name = "menu_mode_process", vram = 0x800291d4, size = 0x1f8 }, # c
     { name = "menu_cursor_state_initialize", vram = 0x800293cc, size = 0xc8 }, # c
     { name = "func_80029494", vram = 0x80029494, size = 0x78 }, # leaf
     { name = "menu_cursor_update", vram = 0x8002950c, size = 0x298 }, # c
