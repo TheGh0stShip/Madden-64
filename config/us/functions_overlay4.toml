@@ -85,7 +85,7 @@ functions = [
     { name = "func_800CCD34", vram = 0x800ccd34, size = 0xcf8 }, # c
     { name = "func_800CDA2C", vram = 0x800cda2c, size = 0xac }, # c boundary-corrected
     { name = "func_800CDAD8", vram = 0x800cdad8, size = 0x268 }, # c
-    { name = "func_800CDD40", vram = 0x800cdd40, size = 0x124 }, # c
+    { name = "func_800CDD40", vram = 0x800cdd40, size = 0x124 }, # c (assembly-assisted FIXMUL)
     { name = "func_800CDE64", vram = 0x800cde64, size = 0x58 }, # c
     { name = "func_800CDEBC", vram = 0x800cdebc, size = 0x70 }, # c
     { name = "func_800CDF2C", vram = 0x800cdf2c, size = 0xc }, # stub
@@ -152,7 +152,7 @@ functions = [
     { name = "func_800D5024", vram = 0x800d5024, size = 0x94 }, # c
     { name = "func_800D50B8", vram = 0x800d50b8, size = 0x268 }, # uncatalogued-head
     { name = "func_800D5320", vram = 0x800d5320, size = 0x190 }, # c
-    { name = "func_800D54B0", vram = 0x800d54b0, size = 0x2a8 }, # c
+    { name = "func_800D54B0", vram = 0x800d54b0, size = 0x2a8 }, # c (assembly-assisted FIXMUL)
     { name = "func_800D5D2C", vram = 0x800d5d2c, size = 0x10 }, # fragment
     { name = "func_800D5DDC", vram = 0x800d5ddc, size = 0x100 }, # fragment
     { name = "func_800D5EDC", vram = 0x800d5edc, size = 0xcc }, # c
@@ -275,7 +275,7 @@ functions = [
     { name = "func_800E2730", vram = 0x800e2730, size = 0x68 }, # c
     { name = "func_800E2798", vram = 0x800e2798, size = 0x84 }, # c
     { name = "func_800E281C", vram = 0x800e281c, size = 0x50 }, # c
-    { name = "func_800E286C", vram = 0x800e286c, size = 0x1bc }, # c
+    { name = "func_800E286C", vram = 0x800e286c, size = 0x1bc }, # c (assembly-assisted FIXMUL)
     { name = "func_800E2A28", vram = 0x800e2a28, size = 0x198 }, # c
     { name = "func_800E2BC0", vram = 0x800e2bc0, size = 0x154 }, # c boundary-repaired
     { name = "func_800E2D14", vram = 0x800e2d14, size = 0x458 }, # trailing-padding
