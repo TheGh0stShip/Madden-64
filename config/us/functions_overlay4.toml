@@ -1,5 +1,5 @@
 # Function boundaries for MADDEN OVERLAY: main segment
-# text 0x800C77E8..0x800E7E60, 327 functions
+# text 0x800C77E8..0x800E7E60, 326 functions
 [[section]]
 name = ".main"
 rom = 0x00001000
@@ -252,8 +252,7 @@ functions = [
     { name = "func_800DF5A0", vram = 0x800df5a0, size = 0x10 }, # c
     { name = "func_800DF5B0", vram = 0x800df5b0, size = 0x200 }, # leaf
     { name = "func_800DF7B0", vram = 0x800df7b0, size = 0x500 }, # c
-    { name = "func_800DFCB0", vram = 0x800dfcb0, size = 0x11c }, # c
-    { name = "func_800E009C", vram = 0x800e009c, size = 0xdc }, # leaf
+    { name = "func_800DFCB0", vram = 0x800dfcb0, size = 0x4c8 }, # merged-false-fragments (linked 0x800DE410)
     { name = "func_800E0178", vram = 0x800e0178, size = 0x360 }, # uncatalogued-head
     { name = "func_800E04D8", vram = 0x800e04d8, size = 0x68 }, # rekey-genuine-row
     { name = "func_800E0540", vram = 0x800e0540, size = 0x13fc }, # uncatalogued-head
