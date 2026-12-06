@@ -1,20 +1,14 @@
 # GNU assembler; ROM_START SIZE SOURCE FLAGS SHA256
 0x2BA7C	0x1C	src/overlays/overlay1/shared_entry_800BAA80.s	-O2 -G0 -mips3 -mgp32 -mfp32	b4407ff8ef96c66a05477a33e134bf99bcbda4aec434e90c3f084073354849e0
 0x6CEC	0x2B4	src/overlays/overlay1/func_80095CF0.s	-O2 -G0 -mips3 -mgp32 -mfp32	b123acf75bd908b94a530561c900e780e902cb165e67bc080444f47773e72742
-0x94F0	0x94	src/overlays/overlay1/func_800984F4.s	-O2 -G0 -mips3 -mgp32 -mfp32	ef517cb601d4c7951a36eb07940783d383b162fd9f5f18d5ad45390016cf31b9
 0xB43C	0x88	src/overlays/overlay1/func_8009A440.s	-O2 -G0 -mips3 -mgp32 -mfp32	54b2152728d37fd7d841b7dd8be85f76d52d29025e2ac377f52e623f0e267cf3
 0xB4C4	0x44	src/overlays/overlay1/func_8009A4C8.s	-O2 -G0 -mips3 -mgp32 -mfp32	cffe86c4e7f9f8bb2e93c322f8c8eb81b88621be37a3ac7bf913e3c7071720b4
 0xB508	0x1B0	src/overlays/overlay1/func_8009A50C.s	-O2 -G0 -mips3 -mgp32 -mfp32	fe0ba873cd766a0f464e17502d86ad3db14f149ae6421606cfe5bf22b9f96919
 0x194FC	0x6A8	src/overlays/overlay1/func_800A8500.s	-O2 -G0 -mips3 -mgp32 -mfp32	1ec54c849eae94f2cb9c5b2fbb20137247340d7021fa200454c77a78afae3058
-0x1B21C	0x11C	src/overlays/overlay1/func_800AA220.s	-O2 -G0 -mips3 -mgp32 -mfp32	4a87c7dd83ebbeae7298cc3788a298541590c1ca9aeffa6f4a0b4485f0083e95
-0x1B338	0x34	src/overlays/overlay1/func_800AA33C.s	-O2 -G0 -mips3 -mgp32 -mfp32	172d51ec4aa6e78ab0d8a93ed527c1467a12f9ca9cddcd93d212674ab9d0fdd2
-0x1B36C	0x2C	src/overlays/overlay1/func_800AA370.s	-O2 -G0 -mips3 -mgp32 -mfp32	8db89f283591fa7e79b9b27030d7b715484cfbd9445405a459623b1a22251b8c
 0x2B6D8	0xA8	src/overlays/overlay1/func_800BA6DC.s	-O2 -G0 -mips3 -mgp32 -mfp32	6410130036f6184907f16057d5e71ff94af9245716831ea90f5c29e3099da1a8
 0x2B780	0x2C0	src/overlays/overlay1/func_800BA784.s	-O2 -G0 -mips3 -mgp32 -mfp32	0f025cc02f96aa1bfc80e69133bc3276fbef2f4b11987d2eebfd3f90102ae3a9
-0x2C16C	0x274	src/overlays/overlay1/func_800BB170.s	-O2 -G0 -mips3 -mgp32 -mfp32	8c76887715abb34edcda71037e0b37b182ec2049f374fd8215923d0d6bb1a664
 0x2E3AC	0x4	src/overlays/overlay1/padding_800BD3B0.s	-O2 -G0 -mips3 -mgp32 -mfp32	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119
 0x2F780	0x68	src/overlays/overlay1/func_800BE784.s	-O2 -G0 -mips3 -mgp32 -mfp32	6dbd12009a9a9356890a43308c4234a0fa1810cc25b23fb40a8e81248235832e
-0x2F9DC	0x420	src/overlays/overlay1/func_800BE9E0.s	-O2 -G0 -mips3 -mgp32 -mfp32	db1b9f4acf8aff6e34b5e7ef481253494a3c4a7aef29a5297d30eeb40a9a18ca
 0x2FE24	0x21C	src/overlays/overlay1/func_800BEE28.s	-O2 -G0 -mips3 -mgp32 -mfp32	9a68c861195dad45dc9dcaa1148301521677db9490e0830ebf863a71a08b0186
 0x30040	0x160	src/overlays/overlay1/func_800BF044.s	-O2 -G0 -mips3 -mgp32 -mfp32	be078139c47c32b12b8016f049d5a31cd1607c6d8469ea3ee96c46cecb2019f2
 0x31588	0x19C	src/overlays/overlay1/func_800C058C.s	-O2 -G0 -mips3 -mgp32 -mfp32	7a09e5b32fb945763fe26070e2d87cf34596b4f204aa9746fffc038ec1e80432

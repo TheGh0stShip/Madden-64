@@ -53,7 +53,7 @@ functions = [
     { name = "func_80097E74", vram = 0x80097e74, size = 0x11c }, # c boundary-corrected
     { name = "func_80097F90", vram = 0x80097f90, size = 0x1b4 }, # c (linked 0x8009386C)
     { name = "func_80098144", vram = 0x80098144, size = 0x9c }, # c boundary-corrected
-    { name = "func_800981E0", vram = 0x800981e0, size = 0x3a8 }, # rekey-genuine-row
+    { name = "func_800981E0", vram = 0x800981e0, size = 0x3a8 }, # c (assembly-assisted FIXMUL)
     { name = "func_80098588", vram = 0x80098588, size = 0xa8 }, # c
     { name = "func_80098630", vram = 0x80098630, size = 0x8 }, # stub
     { name = "func_80098638", vram = 0x80098638, size = 0x11c }, # c
@@ -249,7 +249,7 @@ functions = [
     { name = "func_800AA1A8", vram = 0x800aa1a8, size = 0x24 }, # leaf
     { name = "func_800AA1E4", vram = 0x800aa1e4, size = 0xc }, # matched C
     { name = "func_800AA1F0", vram = 0x800aa1f0, size = 0x20 }, # c
-    { name = "func_800AA210", vram = 0x800aa210, size = 0x18c }, # uncatalogued-head
+    { name = "func_800AA210", vram = 0x800aa210, size = 0x18c }, # c (assembly-assisted FIXMUL)
     { name = "func_800AA39C", vram = 0x800aa39c, size = 0xf4 }, # asm
     { name = "func_800AA490", vram = 0x800aa490, size = 0x8c }, # c
     { name = "func_800AA51C", vram = 0x800aa51c, size = 0x8c }, # c
@@ -428,7 +428,7 @@ functions = [
     { name = "func_800BAADC", vram = 0x800baadc, size = 0x258 }, # c boundary-corrected
     { name = "func_800BAD34", vram = 0x800bad34, size = 0x1c4 }, # c boundary-corrected
     { name = "func_800BAEF8", vram = 0x800baef8, size = 0x88 }, # c
-    { name = "func_800BAF80", vram = 0x800baf80, size = 0x464 }, # rekey-genuine-row
+    { name = "func_800BAF80", vram = 0x800baf80, size = 0x464 }, # c (assembly-assisted FIXMUL)
     { name = "func_800BB3E4", vram = 0x800bb3e4, size = 0x5c }, # c (linked 0x800B6CC0)
     { name = "global_resource_state_reset", vram = 0x800bb440, size = 0x50 }, # C
     { name = "func_800BB490", vram = 0x800bb490, size = 0x298 }, # c boundary-corrected
@@ -494,7 +494,7 @@ functions = [
     { name = "func_800BE41C", vram = 0x800be41c, size = 0x20 }, # c
     { name = "func_800BE43C", vram = 0x800be43c, size = 0x20 }, # c
     { name = "func_800BE784", vram = 0x800be784, size = 0x68 }, # asm
-    { name = "func_800BE7EC", vram = 0x800be7ec, size = 0x614 }, # rekey-genuine-row
+    { name = "func_800BE7EC", vram = 0x800be7ec, size = 0x614 }, # c (assembly-assisted FIXMUL)
     { name = "func_800BEE28", vram = 0x800bee28, size = 0x21c }, # asm
     { name = "func_800BF044", vram = 0x800bf044, size = 0x160 }, # asm
     { name = "func_800BF1A4", vram = 0x800bf1a4, size = 0x138 }, # uncatalogued-head
