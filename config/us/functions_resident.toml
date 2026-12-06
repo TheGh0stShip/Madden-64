@@ -435,7 +435,7 @@ functions = [
     { name = "func_80025A4C", vram = 0x80025a4c, size = 0x6c }, # leaf
     { name = "func_80025AB8", vram = 0x80025ab8, size = 0x58 }, # c
     { name = "gameplay_event_prepare", vram = 0x80025b10, size = 0x434 },
-    { name = "gameplay_event_update", vram = 0x80025f44, size = 0x258 }, # asm
+    { name = "gameplay_event_update", vram = 0x80025f44, size = 0x258 }, # c
     { name = "func_8002619C", vram = 0x8002619c, size = 0x134 }, # c
     { name = "gameplay_event_dispatch", vram = 0x800262d0, size = 0x1608 }, # asm
     { name = "func_800278D8", vram = 0x800278d8, size = 0x30 }, # c
