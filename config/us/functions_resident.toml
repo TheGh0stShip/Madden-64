@@ -437,7 +437,7 @@ functions = [
     { name = "gameplay_event_prepare", vram = 0x80025b10, size = 0x434 },
     { name = "gameplay_event_update", vram = 0x80025f44, size = 0x258 }, # c
     { name = "func_8002619C", vram = 0x8002619c, size = 0x134 }, # c
-    { name = "gameplay_event_dispatch", vram = 0x800262d0, size = 0x1608 }, # asm
+    { name = "gameplay_event_dispatch", vram = 0x800262d0, size = 0x1608 }, # c
     { name = "func_800278D8", vram = 0x800278d8, size = 0x30 }, # c
     { name = "interface_mode_configure", vram = 0x80027908, size = 0x8c }, # c
     { name = "roster_profile_update", vram = 0x80027994, size = 0xc4 }, # c
