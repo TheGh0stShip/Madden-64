@@ -328,7 +328,7 @@ functions = [
     { name = "ui_text_layout_update", vram = 0x8001d6a8, size = 0x1f0 }, # asm
     { name = "ui_text_update", vram = 0x8001d898, size = 0x1f8 }, # asm
     { name = "ui_text_layout_forward", vram = 0x8001da90, size = 0x508 }, # asm
-    { name = "ui_text_layout_reverse", vram = 0x8001df98, size = 0x518 }, # asm
+    { name = "ui_text_layout_reverse", vram = 0x8001df98, size = 0x518 }, # c
     { name = "ui_menu_primary", vram = 0x8001e4b0, size = 0x1b8 }, # c
     { name = "ui_menu_secondary", vram = 0x8001e668, size = 0x1b8 }, # c
     { name = "text_glyph_width_sum", vram = 0x8001e820, size = 0xd0 }, # c
