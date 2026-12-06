@@ -13,7 +13,6 @@
 0x4FDD8	0x30	src/libultra/os_writeback_dcache_all.s	-O2 -G0 -mips3 -mgp32 -mfp32	9e2e910cf2dcf19b0d2826eea41187a62acc4584b8fb7316cc74acbd40f4b04f
 0x4F648	0xC0	src/libultra/os_probe_tlb.s	-O2 -G0 -mips3 -mgp32 -mfp32	349227b84b51cb246abaf9de4bf56eba78054d85575e1bfb09acfdb8d1bc0c28
 0x4DD68	0xA0	src/libultra/os_set_int_mask.s	--symbol=D_80074DC0:0x80074DC0 --symbol=D_800775F0:0x800775F0 -O2 -G0 -mips3 -mgp32 -mfp32	86cb8015715ed857a8877c8f765e022385d51b5c1e2cb8645586b08a05f91a23
-0x1E690	0x508	src/code/ui_text_layout_forward.s	-O2 -G0 -mips3 -mgp32 -mfp32	79557dffbe6289089b3a91e444df3f316e1828d31a79b716f99c434fb38e1e45
 0x26ED0	0x1608	src/code/gameplay_event_dispatch.s	-O2 -G0 -mips3 -mgp32 -mfp32	a2a455d3b3234fb80631784fc5e62c865f63ef9b041f523955c2e723ecc85fda
 0x19140	0x1258	src/code/ui_scene_render.s	-O2 -G0 -mips3 -mgp32 -mfp32	cc5d2902d9874ce4437a85cbbafcfe11bd5496c90a6c6ee7d38d169c4407375c
 0x10534	0x1070	src/code/display_object_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	2b8d50ecd697654af8797b353ff0ab83018aff665d1debd7177e159846ef7892
