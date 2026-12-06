@@ -175,7 +175,7 @@ functions = [
     { name = "func_8000ED04", vram = 0x8000ed04, size = 0x20 }, # c
     { name = "func_8000ED24", vram = 0x8000ed24, size = 0x74 }, # leaf
     { name = "object_resource_process", vram = 0x8000ed98, size = 0x2a0 }, # asm
-    { name = "object_resource_update", vram = 0x8000f038, size = 0x294 }, # asm
+    { name = "object_resource_update", vram = 0x8000f038, size = 0x294 }, # c (assembly-assisted FIXMUL8)
     { name = "func_8000F2CC", vram = 0x8000f2cc, size = 0x50 }, # c
     { name = "func_8000F31C", vram = 0x8000f31c, size = 0x8 }, # stub
     { name = "func_8000F324", vram = 0x8000f324, size = 0xc }, # c
