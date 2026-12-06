@@ -378,7 +378,7 @@ functions = [
     { name = "game_session_update", vram = 0x80021500, size = 0x2c8 }, # asm
     { name = "func_800217C8", vram = 0x800217c8, size = 0x2c }, # c
     { name = "game_session_release", vram = 0x800217f4, size = 0xe0 }, # c
-    { name = "game_session_initialize", vram = 0x800218d4, size = 0x604 }, # asm
+    { name = "game_session_initialize", vram = 0x800218d4, size = 0x604 }, # c (assembly-assisted fixed-point scheduling)
     { name = "func_80021ED8", vram = 0x80021ed8, size = 0x8 }, # stub
     { name = "game_session_process", vram = 0x80021ee0, size = 0x198 }, # asm
     { name = "func_80022078", vram = 0x80022078, size = 0x24 }, # c

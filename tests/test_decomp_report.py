@@ -69,8 +69,8 @@ class DecompReportTests(unittest.TestCase):
         self.assertEqual(categories["code"]["matched_code"], "957832")
         self.assertEqual(categories["code"]["total_functions"], 3230)
         self.assertEqual(categories["code"]["matched_functions"], 3088)
-        self.assertEqual(categories["assembly_reference"]["matched_code"], "49216")
-        self.assertEqual(categories["assembly_assisted_reference"]["matched_code"], "21908")
+        self.assertEqual(categories["assembly_reference"]["matched_code"], "47676")
+        self.assertEqual(categories["assembly_assisted_reference"]["matched_code"], "23448")
         self.assertEqual(categories["program_data"]["total_code"], "0")
         self.assertEqual(categories["program_data"]["matched_code"], "0")
         self.assertEqual(categories["program_data"]["total_data"], "155472")
@@ -130,11 +130,11 @@ class DecompReportTests(unittest.TestCase):
             "unit": "functions",
         })
         self.assertEqual(tracks["assembly-reference"]["measurement"], {
-            "kind": "ratio", "completed": 49216, "total": 1082496,
+            "kind": "ratio", "completed": 47676, "total": 1082496,
             "unit": "bytes",
         })
         self.assertEqual(tracks["assembly-assisted-reference"]["measurement"], {
-            "kind": "ratio", "completed": 21908, "total": 1082496,
+            "kind": "ratio", "completed": 23448, "total": 1082496,
             "unit": "bytes",
         })
         self.assertEqual(tracks["proven-handwritten-assembly"]["measurement"], {
