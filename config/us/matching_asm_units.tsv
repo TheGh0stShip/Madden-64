@@ -20,4 +20,3 @@
 0x10534	0x1070	src/code/display_object_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	2b8d50ecd697654af8797b353ff0ab83018aff665d1debd7177e159846ef7892
 0x12764	0xC50	src/code/render_command_dispatch.s	-O2 -G0 -mips3 -mgp32 -mfp32	c4344c589a0abeb25c7558f71c7e842a767e4d05ad194d2d79ee5576bc17e9e5
 0x26B44	0x258	src/code/gameplay_event_update.s	-O2 -G0 -mips3 -mgp32 -mfp32	593790b783e860a6be29683accfd82d2c31b13f6293bc659b99a22e6e97a4752
-0x3D00C	0x200	src/code/audio_stream_process.s	-O2 -G0 -mips3 -mgp32 -mfp32	e2905fad917ec54a4b1ed4707ed27c5223fc010463a9692baef68ce332d0a75f

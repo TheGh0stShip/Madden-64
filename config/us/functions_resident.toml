@@ -800,7 +800,7 @@ functions = [
     { name = "audio_range_value_get", vram = 0x8003c154, size = 0x9c }, # c
     { name = "func_8003C1F0", vram = 0x8003c1f0, size = 0x8 }, # stub
     { name = "audio_stream_update", vram = 0x8003c1f8, size = 0x214 }, # asm
-    { name = "audio_stream_process", vram = 0x8003c40c, size = 0x200 }, # asm
+    { name = "audio_stream_process", vram = 0x8003c40c, size = 0x200 }, # c
     { name = "audio_value_seek", vram = 0x8003c60c, size = 0xa8 }, # c
     { name = "func_8003C6B4", vram = 0x8003c6b4, size = 0x54 }, # leaf
     { name = "func_8003C708", vram = 0x8003c708, size = 0x54 }, # leaf
