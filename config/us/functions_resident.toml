@@ -419,7 +419,7 @@ functions = [
     { name = "func_80024BD4", vram = 0x80024bd4, size = 0x44 }, # leaf
     { name = "frame_group_value_resolve", vram = 0x80024c18, size = 0x84 }, # c
     { name = "frame_index_resolve", vram = 0x80024c9c, size = 0x8c }, # c
-    { name = "roster_state_process", vram = 0x80024d28, size = 0x174 }, # asm
+    { name = "roster_state_process", vram = 0x80024d28, size = 0x174 }, # c (compiler register-allocation shaping)
     { name = "func_80024E9C", vram = 0x80024e9c, size = 0x40 }, # c
     { name = "interface_transfer_begin", vram = 0x80024edc, size = 0x80 }, # c
     { name = "interface_transfer_finalize", vram = 0x80024f5c, size = 0x7c }, # c
