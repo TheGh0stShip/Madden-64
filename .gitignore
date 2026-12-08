@@ -3,6 +3,7 @@
 build/
 baseroms/
 .toolchain
+.n64dk/
 *.z64
 __pycache__/
 *.pyc
