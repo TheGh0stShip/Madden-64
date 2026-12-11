@@ -8,7 +8,7 @@
       "scope": "USA Rev 0 (N8ME) loader, resident executable, and four executable overlays; only byte-identical code compiled from .c sources counts.",
       "measurement": {
         "kind": "ratio",
-        "completed": 968460,
+        "completed": 969748,
         "total": 1082496,
         "unit": "bytes"
       }
@@ -30,7 +30,7 @@
       "scope": "Byte-identical .c units with assembly constructs or function-specific compiler-output rewrites; excluded from C decompilation progress.",
       "measurement": {
         "kind": "ratio",
-        "completed": 11740,
+        "completed": 10452,
         "total": 1082496,
         "unit": "bytes"
       }
@@ -63,7 +63,7 @@
       "scope": "Audited candidate boundaries across the loader, resident image, and four executable overlays; a function counts only when its complete machine code is reproduced from a compiled .c source.",
       "measurement": {
         "kind": "ratio",
-        "completed": 3088,
+        "completed": 3089,
         "total": 3205,
         "unit": "functions"
       }
@@ -85,7 +85,7 @@
       "scope": "Sum of the ordinary C-decompiled and original-inline-asm function tracks; this total is not an ordinary-C claim.",
       "measurement": {
         "kind": "ratio",
-        "completed": 3157,
+        "completed": 3158,
         "total": 3205,
         "unit": "functions"
       }
@@ -107,7 +107,7 @@
       "scope": "Sum of the ordinary C, original-inline-asm and SDK/boot assembly function tracks; this is not an ordinary-C claim.",
       "measurement": {
         "kind": "ratio",
-        "completed": 3186,
+        "completed": 3187,
         "total": 3205,
         "unit": "functions"
       }

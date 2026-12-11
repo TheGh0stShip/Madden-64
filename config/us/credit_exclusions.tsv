@@ -1,6 +1,5 @@
 # source	reason (byte-exact units denied C credit; reported as assembly-assisted reference)
 src/code/gameplay_event_update.c	FINAL-PUSH policy: forbidden codegen device unresolved (do{}while(0) wrapper statements x16 (bare, not a macro)); see final_push/POLICY_DISPOSITION.tsv
-src/code/ui_text_layout_forward.c	FINAL-PUSH policy: forbidden codegen device unresolved (do{}while(0) wrapper statements x3 (bare, not a macro)); see final_push/POLICY_DISPOSITION.tsv
 src/overlays/overlay1/func_800967DC.c	FINAL-PUSH policy: forbidden codegen device unresolved (do{}while(0) wrapper statements x1 (bare, not a macro)); see final_push/POLICY_DISPOSITION.tsv
 src/overlays/overlay1/func_800C224C.c	FINAL-PUSH policy: forbidden codegen device unresolved (do{}while(0) wrapper statements x3 (bare, not a macro)); see final_push/POLICY_DISPOSITION.tsv
 src/code/empty_stack_function.c	FINAL-PUSH policy: forbidden codegen device unresolved (unused local array (whole body of an empty function with a frame) | volatile (no); see final_push/POLICY_DISPOSITION.tsv

@@ -11,7 +11,7 @@ total_functions = 3205
 
 [progress]
 matched_data = 155472
-matched_functions = 3088
+matched_functions = 3089
 original_inline_asm_functions = 69
 sdk_boot_asm_functions = 29
 loader_manifests = [

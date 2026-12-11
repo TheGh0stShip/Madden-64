@@ -48,7 +48,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | overlay_2 | 567 | 565 | 199,192 | 195,240 |
 | overlay_4 | 306 | 276 | 132,696 | 92,480 |
 | overlay_5 | 380 | 377 | 123,688 | 120,796 |
-| resident | 1,358 | 1,305 | 378,080 | 354,744 |
+| resident | 1,358 | 1,306 | 378,080 | 356,032 |
 
 ### Size distribution
 
@@ -61,7 +61,7 @@ heuristic boundary catalogues and are not equivalent measures.
 | 000-0256 | 705 | 13 | 131,480 | 2,424 |
 | 000-0512 | 624 | 23 | 228,408 | 8,392 |
 | 000-1024 | 321 | 30 | 227,360 | 22,112 |
-| 1025+ | 201 | 29 | 390,032 | 58,548 |
+| 1025+ | 201 | 28 | 390,032 | 57,260 |
 
 - Exact duplicate body families: 28
 - Functions participating in those families: 157

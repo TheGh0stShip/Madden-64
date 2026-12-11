@@ -18,7 +18,7 @@ extern void func_8001D088(UiText *object, u8 *dst, u8 *src, s32 arg3);
 extern s32 func_8004DF94(u8 *);
 extern void func_80033308(s32, u8 *, u32, u8);
 extern void ui_text_line_update(s8 x, s8 y, s8 w, s8 h, u8 *surface, u8 *font, u16 k);
-extern void ui_menu_primary(s8 x, s8 y, s8 w, s8 h, u8 *surface, u8 *font, u16 k);
+extern void ui_menu_primary(s8 x, s8 y, s8 surface_width, s8 surface_height, u8 *surface, const u8 *font, u16 glyph);
 
 void ui_text_layout_forward(UiText *text, u8 *surface, u8 *cells, u8 *data, u8 *font, s32 arg5) {
     u16 width;
@@ -54,7 +54,8 @@ void ui_text_layout_forward(UiText *text, u8 *surface, u8 *cells, u8 *data, u8 *
         i = c & 0xF;
         while (i--) {
             data++;
-            D_800784B8[(*data & 0x3F) << 1] = 1;
+            k = *data & 0x3F;
+            D_800784B8[k << 1] = 1;
         }
     } else if ((m = c) != 0) {
         for (m <<= 3; m != 0; m <<= 1) {
@@ -84,7 +85,7 @@ void ui_text_layout_forward(UiText *text, u8 *surface, u8 *cells, u8 *data, u8 *
         } else {
             m = bits & 3;
         }
-        ui_menu_primary(x, y, width, height, surface, (u8 *)arg5, m);
+        ui_menu_primary(x, y, width, height, surface, (const u8 *)arg5, m);
         data++;
         bits >>= 2;
     }
@@ -110,10 +111,10 @@ void ui_text_layout_forward(UiText *text, u8 *surface, u8 *cells, u8 *data, u8 *
                 D_80085027 = 3;
             }
         }
-        if ((u8)k != 0xFF) {
+        if ((k & 0xFF) != 0xFF) {
             ui_text_line_update(x, y, width, height, surface, font, k);
         }
-        ui_menu_primary(x, y, width, height, surface, (u8 *)arg5, m);
+        ui_menu_primary(x, y, width, height, surface, (const u8 *)arg5, m);
         data++;
         bits >>= 2;
         extra >>= 2;
@@ -125,8 +126,7 @@ void ui_text_layout_forward(UiText *text, u8 *surface, u8 *cells, u8 *data, u8 *
         if (m != 0) {
             m <<= 3;
             D_80085027 = 1;
-            do { do { k = 4; } while (0); } while (0);
-            for (; m != 0; m <<= 1, k++) {
+            for (k = 4; m != 0; m <<= 1, k++) {
                 if (m & 0x80) {
                     data++;
                     w = *data;
@@ -145,7 +145,7 @@ void ui_text_layout_forward(UiText *text, u8 *surface, u8 *cells, u8 *data, u8 *
                     base = cells + w;
                     x += base[0] - 2;
                     y += (base[1] & 0x3F) + 7;
-                    ui_menu_primary(x, y, width, height, surface, (u8 *)arg5, k);
+                    ui_menu_primary(x, y, width, height, surface, (const u8 *)arg5, k);
                 }
             }
         }
