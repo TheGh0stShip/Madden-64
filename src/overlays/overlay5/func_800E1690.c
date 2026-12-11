@@ -20,8 +20,7 @@ extern s32 D_80085860;
 s16 func_800E1690(void *arg0) {
     s16 result;
     s32 handle;
-    u16 zero;
-    volatile s32 frame_pad[3];
+    s16 zero;
     void *state;
 
     func_800E2438();

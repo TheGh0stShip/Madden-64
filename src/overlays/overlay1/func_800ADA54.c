@@ -1,57 +1,49 @@
 #include "types.h"
 
 typedef struct {
-    u32 unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    u32 unk_08;
-} DmaReq;
+    void *unk_0;
+    s16 unk_4;
+    s16 unk_6;
+    u8 *unk_8;
+} Sub;
 
-typedef struct {
-    u32 unk_00;
-    u8 pad_04[8];
-    u32 unk_0C;
-    u8 pad_10[0x14];
-} Entry24;
-
-extern u32 D_800869C8;
+extern u8 *D_800869C8;
 extern void *D_8007A16C;
-extern DmaReq *D_8007A170;
-extern Entry24 D_8006B7F8[];
-extern u32 D_8007A0BC[];
+extern Sub *D_8007A170;
+extern void *D_8006B7F8[];
+extern void *D_8007A0BC[];
 
 void func_8000DBA4(void *node, void *context);
-void func_800A9330(s32 a, s32 b) {
-    u16 idx = a;
-    u16 n = b;
-    u32 dst;
-    s32 pad[2];
 
-    if (n != 0) {
-        b = 1;
+void func_800A9330(u16 arg0, u16 arg1) {
+    u16 sel = arg1;
+    u8 *p;
+
+    if (arg1 != 0) {
+        sel = 1;
     }
-    dst = D_800869C8;
-    dst += (u16)(a ^ 1) * 0x40;
-    dst += (u16)b * 0x20;
-    D_8007A170->unk_04 = 0;
-    D_8007A170->unk_06 = 0x10;
-    D_8007A170->unk_00 = D_8006B7F8[idx].unk_00;
-    D_8007A170->unk_08 = dst;
+    p = D_800869C8;
+    p += (u16)(arg0 ^ 1) << 6;
+    p += sel << 5;
+    D_8007A170->unk_4 = 0;
+    D_8007A170->unk_6 = 0x10;
+    D_8007A170->unk_0 = D_8006B7F8[arg0 * 9];
+    D_8007A170->unk_8 = p;
     func_8000DBA4(D_8007A16C, 0);
-    dst = D_800869C8 + 0x80;
-    dst += idx * 0x180;
-    D_8007A170->unk_06 = 0x40;
-    D_8007A170->unk_00 = D_8007A0BC[idx];
-    dst += n * 0x80;
-    D_8007A170->unk_08 = dst;
+    p = D_800869C8 + 0x80;
+    p += arg0 * 0x180;
+    D_8007A170->unk_6 = 0x40;
+    D_8007A170->unk_0 = D_8007A0BC[arg0];
+    p += arg1 * 0x80;
+    D_8007A170->unk_8 = p;
     func_8000DBA4(D_8007A16C, 0);
-    dst = D_800869C8;
-    dst += 0x380;
-    dst += (u16)(a ^ 1) * 0x40;
-    dst += (u16)b * 0x20;
-    D_8007A170->unk_04 = 0;
-    D_8007A170->unk_06 = 0x10;
-    D_8007A170->unk_00 = D_8006B7F8[idx].unk_0C;
-    D_8007A170->unk_08 = dst;
+    p = D_800869C8;
+    p += 0x380;
+    p += (u16)(arg0 ^ 1) << 6;
+    p += sel << 5;
+    D_8007A170->unk_4 = 0;
+    D_8007A170->unk_6 = 0x10;
+    D_8007A170->unk_0 = D_8006B7F8[arg0 * 9 + 3];
+    D_8007A170->unk_8 = p;
     func_8000DBA4(D_8007A16C, 0);
 }

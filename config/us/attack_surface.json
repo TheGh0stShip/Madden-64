@@ -183,26 +183,26 @@
       "overlay_1": {
         "functions": 589,
         "bytes": 226764,
-        "matched_functions": 561,
-        "matched_bytes": 204260
+        "matched_functions": 562,
+        "matched_bytes": 204628
       },
       "overlay_2": {
         "functions": 567,
         "bytes": 199192,
-        "matched_functions": 564,
-        "matched_bytes": 194972
+        "matched_functions": 565,
+        "matched_bytes": 195240
       },
       "overlay_4": {
         "functions": 306,
         "bytes": 132696,
-        "matched_functions": 275,
-        "matched_bytes": 92088
+        "matched_functions": 276,
+        "matched_bytes": 92480
       },
       "overlay_5": {
         "functions": 380,
         "bytes": 123688,
-        "matched_functions": 375,
-        "matched_bytes": 119648
+        "matched_functions": 377,
+        "matched_bytes": 120796
       },
       "resident": {
         "functions": 1358,
@@ -334,14 +334,14 @@
       "000-0512": {
         "functions": 624,
         "bytes": 228408,
-        "matched_functions": 596,
-        "matched_bytes": 218336
+        "matched_functions": 600,
+        "matched_bytes": 219644
       },
       "000-1024": {
         "functions": 321,
         "bytes": 227360,
-        "matched_functions": 290,
-        "matched_bytes": 204380
+        "matched_functions": 291,
+        "matched_bytes": 205248
       },
       "1025+": {
         "functions": 201,

@@ -114,17 +114,17 @@ source of truth. Current audited measures (2026-12-11) are:
 
 | Measure | Verified or identified | Scope | Progress |
 |---|---:|---:|---:|
-| Matching decompiled C code | 965,800 bytes | 1,082,496 bytes | 89.22% |
-| Assembly-assisted C reference coverage | 15,080 bytes | 1,082,496 bytes | 1.39% |
+| Matching decompiled C code | 967,976 bytes | 1,082,496 bytes | 89.42% |
+| Assembly-assisted C reference coverage | 12,904 bytes | 1,082,496 bytes | 1.19% |
 | Matching assembly reference coverage | 26,556 bytes | 1,082,496 bytes | 2.45% |
 | Proven handwritten assembly | 19,176 bytes | 1,082,496 bytes | 1.77% |
 | Evidence-typed initialized data | 155,472 bytes | 155,472 bytes | 100% |
-| Ordinary-C decompiled functions | 3,081 | 3,205 | 96.13% |
+| Ordinary-C decompiled functions | 3,086 | 3,205 | 96.29% |
 | Exact original-inline-asm functions | 68 | 3,205 | 2.12% |
-| Decompiled functions, ordinary C + original macros | 3,149 | 3,205 | 98.25% |
+| Decompiled functions, ordinary C + original macros | 3,154 | 3,205 | 98.41% |
 | Exact SDK/boot assembly functions | 29 | 3,205 | 0.90% |
-| Byte-exact functions, all evidence classes | 3,178 | 3,205 | 99.16% |
-| Functions remaining | 27 | 3,205 | 0.84% |
+| Byte-exact functions, all evidence classes | 3,183 | 3,205 | 99.31% |
+| Functions remaining | 22 | 3,205 | 0.69% |
 | Physical ROM mapping | 12,582,912 bytes | 12,582,912 bytes | 100% |
 | Archive record inventory | 1,353 records | 1,353 records | 100% |
 | Physical content classification | 1,353 records | 1,353 records | 100% |

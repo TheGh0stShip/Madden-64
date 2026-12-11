@@ -43,6 +43,7 @@ s16 func_800E17A8(void) {
     s32 size;
     void *buffer;
     SaveImage *image;
+    s16 heap;
 
     overlay5_runtime_system_initialize();
     overlay5_runtime_selected_record_process();
@@ -67,10 +68,9 @@ s16 func_800E17A8(void) {
         func_800E2480();
         return result;
     }
-    buffer = func_80032E00(0, 0x7B00);
+    heap = 0;
+    buffer = func_80032E00(heap, 0x7B00);
     if (func_800E2B44(buffer) == 0) {
-        char unused[8];
-
         result = overlay5_runtime_result_translate(
             func_8004B594(&D_80085860[D_80084F6C], file_no, 1, 0, size, buffer));
     } else {
@@ -82,7 +82,7 @@ s16 func_800E17A8(void) {
         result = overlay5_runtime_result_translate(
             func_8004BBF8(&D_80085860[D_80084F6C], 0x3639, 0x4E384D45, game_name, ext_name, &file_no));
     }
-    func_80032F3C(0, buffer);
+    func_80032F3C(heap, buffer);
     func_800E2480();
     return result;
 }

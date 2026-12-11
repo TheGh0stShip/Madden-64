@@ -5,14 +5,9 @@ src/code/ui_text_layout_forward.c	FINAL-PUSH policy: forbidden codegen device un
 src/overlays/overlay1/func_800967DC.c	FINAL-PUSH policy: forbidden codegen device unresolved (do{}while(0) wrapper statements x1 (bare, not a macro)); see final_push/POLICY_DISPOSITION.tsv
 src/overlays/overlay1/func_800C224C.c	FINAL-PUSH policy: forbidden codegen device unresolved (do{}while(0) wrapper statements x3 (bare, not a macro)); see final_push/POLICY_DISPOSITION.tsv
 src/overlays/overlay1/gameplay_state_initialize.c	FINAL-PUSH policy: forbidden codegen device unresolved (do{}while(0) wrapper statements x6 (bare, not a macro)); see final_push/POLICY_DISPOSITION.tsv
-src/overlays/overlay2/func_800A8694.c	FINAL-PUSH policy: forbidden codegen device unresolved (do{}while(0) wrapper statements x1 (bare, not a macro)); see final_push/POLICY_DISPOSITION.tsv
-src/overlays/overlay4/func_800C98F8.c	FINAL-PUSH policy: forbidden codegen device unresolved (do{}while(0) wrapper statements x1 (bare, not a macro)); see final_push/POLICY_DISPOSITION.tsv
 src/code/empty_stack_function.c	FINAL-PUSH policy: forbidden codegen device unresolved (unused local array (whole body of an empty function with a frame) | volatile (no); see final_push/POLICY_DISPOSITION.tsv
 src/overlays/overlay1/func_800AA094.c	FINAL-PUSH policy: forbidden codegen device unresolved (unused local array (7:m)); see final_push/POLICY_DISPOSITION.tsv
-src/overlays/overlay1/func_800ADA54.c	FINAL-PUSH policy: forbidden codegen device unresolved (unused local array (28:pad)); see final_push/POLICY_DISPOSITION.tsv
 src/overlays/overlay1/func_800B164C.c	FINAL-PUSH policy: forbidden codegen device unresolved (unused local array (43:pad)); see final_push/POLICY_DISPOSITION.tsv
-src/overlays/overlay5/func_800E1690.c	FINAL-PUSH policy: forbidden codegen device unresolved (unused local array (24:frame_pad) | volatile (not in VOLATILE_FIX_QUEUE / volati); see final_push/POLICY_DISPOSITION.tsv
-src/overlays/overlay5/func_800E17A8.c	FINAL-PUSH policy: forbidden codegen device unresolved (unused local array (72:unused)); see final_push/POLICY_DISPOSITION.tsv
 src/overlays/overlay1/func_80097F90.c	FINAL-PUSH policy: forbidden codegen device unresolved (identical-arm if/else); see final_push/POLICY_DISPOSITION.tsv
 src/overlays/overlay1/func_800A7E28.c	FINAL-PUSH policy: forbidden codegen device unresolved (identical-arm if/else); see final_push/POLICY_DISPOSITION.tsv
 src/overlays/overlay2/func_800AF0DC.c	FINAL-PUSH policy: forbidden codegen device unresolved (identical-arm if/else); see final_push/POLICY_DISPOSITION.tsv
