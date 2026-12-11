@@ -1,6 +1,6 @@
 #include "types.h"
 #include "fixmul.h"
-/* original inline asm: FIXMUL8 from fixmul.h only. */
+/* FIXMUL8 (include/fixmul.h): nine sra 8/sra 8/mult $t6,$t7/mflo/nop/nop sites in target asm (ASSISTED). */
 
 typedef struct Body {
     u8 pad00[0x1C];
@@ -45,16 +45,15 @@ void func_800D6314(Actor *actor)
 {
     Vec4i delta;
     Vec4i velocity;
-    s32 numerator;
-    s32 second;
     s32 distance;
-    s32 angle;
-    s32 target_speed;
-    s32 denominator;
-    s32 difference;
     s32 speed;
-    s32 speed_flag;
-    s32 total;
+    s32 target_speed;
+    s32 first;
+    s32 second;
+    s32 angle;
+    s32 difference;
+    s32 numerator;
+    s32 denominator;
     Actor *target;
 
     target = actor->target;
@@ -70,33 +69,22 @@ void func_800D6314(Actor *actor)
     }
     velocity.x = target->body->vx >> 4;
     velocity.y = target->body->vy >> 4;
-    {
-        s32 first;
-
-        target_speed = func_8002E99C(FIXMUL8(velocity.x, velocity.x) + FIXMUL8(velocity.y, velocity.y));
-        first = FIXMUL8(distance, speed);
-        total = speed + target_speed;
-        first = func_8002E7A0(first, total);
-        second = func_8002E7A0(FIXMUL8(distance, target_speed), total);
-        angle = func_800B9208(&delta);
-        if (second < 0) {
-            target_speed = -target_speed;
-        }
-        difference = func_800B9208(&velocity);
-        difference -= angle;
-        if (second < 0) {
-            target_speed = -target_speed;
-        }
-        if (((difference + 0x3FF) & 0xFFF) >= 0x800) {
-            difference = (0x7FF - difference) & 0xFFF;
-        }
-        numerator = FIXMUL8(func_8002E848(difference), second);
-        denominator = func_8002E828(difference);
-        if ((denominator >> 8) == 0) {
-            denominator = 0x100;
-        }
-        difference = func_8002E890(first, func_8002E7A0(numerator, denominator));
-        angle = (angle - 0x7FF) & 0xFFF;
-        actor->result = (angle - difference) & 0xFFF;
+    target_speed = func_8002E99C(FIXMUL8(velocity.x, velocity.x) + FIXMUL8(velocity.y, velocity.y));
+    first = FIXMUL8(distance, speed);
+    first = func_8002E7A0(first, speed + target_speed);
+    second = func_8002E7A0(FIXMUL8(distance, target_speed), speed + target_speed);
+    angle = func_800B9208(&delta);
+    difference = func_800B9208(&velocity);
+    difference -= angle;
+    if (((difference + 0x3FF) & 0xFFF) >= 0x800) {
+        difference = (0x7FF - difference) & 0xFFF;
     }
+    numerator = FIXMUL8(func_8002E848(difference), second);
+    denominator = func_8002E828(difference);
+    if ((denominator >> 8) == 0) {
+        denominator = 0x100;
+    }
+    second = func_8002E890(first, func_8002E7A0(numerator, denominator));
+    angle = (angle - 0x7FF) & 0xFFF;
+    actor->result = (angle - second) & 0xFFF;
 }

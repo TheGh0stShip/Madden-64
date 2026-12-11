@@ -11,8 +11,8 @@ total_functions = 3205
 
 [progress]
 matched_data = 155472
-matched_functions = 3086
-original_inline_asm_functions = 68
+matched_functions = 3087
+original_inline_asm_functions = 69
 sdk_boot_asm_functions = 29
 loader_manifests = [
   "config/us/matching_loader_kmc_units.tsv",

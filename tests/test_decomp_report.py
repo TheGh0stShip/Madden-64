@@ -78,24 +78,24 @@ class DecompReportTests(unittest.TestCase):
         totals = report["measures"]
         self.assertEqual(report["version"], 2)
         self.assertEqual(totals["total_code"], "1082496")
-        self.assertEqual(totals["matched_code"], "967976")
+        self.assertEqual(totals["matched_code"], "968088")
         self.assertEqual(totals["total_data"], "155472")
         self.assertEqual(totals["matched_data"], "155472")
         self.assertEqual(totals["total_functions"], 3205)
-        self.assertEqual(totals["matched_functions"], 3086)
+        self.assertEqual(totals["matched_functions"], 3087)
         categories = {item["id"]: item["measures"] for item in report["categories"]}
         self.assertEqual(set(categories), {
             "code", "assembly_reference", "assembly_assisted_reference",
             "sdk_boot_asm", "original_inline_asm", "program_data",
         })
         self.assertEqual(categories["code"]["total_code"], "1082496")
-        self.assertEqual(categories["code"]["matched_code"], "967976")
+        self.assertEqual(categories["code"]["matched_code"], "968088")
         self.assertEqual(categories["code"]["total_functions"], 3205)
-        self.assertEqual(categories["code"]["matched_functions"], 3086)
+        self.assertEqual(categories["code"]["matched_functions"], 3087)
         self.assertEqual(categories["assembly_reference"]["matched_code"], "26556")
-        self.assertEqual(categories["assembly_assisted_reference"]["matched_code"], "12904")
-        self.assertEqual(categories["original_inline_asm"]["matched_code"], "62940")
-        self.assertEqual(categories["original_inline_asm"]["matched_functions"], 68)
+        self.assertEqual(categories["assembly_assisted_reference"]["matched_code"], "12112")
+        self.assertEqual(categories["original_inline_asm"]["matched_code"], "63620")
+        self.assertEqual(categories["original_inline_asm"]["matched_functions"], 69)
         self.assertEqual(categories["sdk_boot_asm"]["matched_code"], "4604")
         self.assertEqual(categories["sdk_boot_asm"]["matched_functions"], 29)
         self.assertEqual(categories["program_data"]["total_code"], "0")
@@ -108,7 +108,7 @@ class DecompReportTests(unittest.TestCase):
                                  for unit in report["units"]), 3205)
         self.assertEqual(len(report["units"]), 3205)
         self.assertEqual(sum(unit["metadata"]["complete"]
-                             for unit in report["units"]), 3086)
+                             for unit in report["units"]), 3087)
         partial_units = {
             unit["name"]: (
                 int(unit["measures"]["matched_code"]),
@@ -145,7 +145,7 @@ class DecompReportTests(unittest.TestCase):
         tracks = {track["id"]: track for track in report["tracks"]}
         self.assertEqual(report["format"], "decomphub.progress/v1")
         self.assertEqual(tracks["matching-code"]["measurement"], {
-            "kind": "ratio", "completed": 967976, "total": 1082496,
+            "kind": "ratio", "completed": 968088, "total": 1082496,
             "unit": "bytes",
         })
         self.assertEqual(tracks["initialized-data"]["measurement"], {
@@ -153,7 +153,7 @@ class DecompReportTests(unittest.TestCase):
             "unit": "bytes",
         })
         self.assertEqual(tracks["matching-functions"]["measurement"], {
-            "kind": "ratio", "completed": 3086, "total": 3205,
+            "kind": "ratio", "completed": 3087, "total": 3205,
             "unit": "functions",
         })
         self.assertEqual(tracks["assembly-reference"]["measurement"], {
@@ -161,7 +161,7 @@ class DecompReportTests(unittest.TestCase):
             "unit": "bytes",
         })
         self.assertEqual(tracks["assembly-assisted-reference"]["measurement"], {
-            "kind": "ratio", "completed": 12904, "total": 1082496,
+            "kind": "ratio", "completed": 12112, "total": 1082496,
             "unit": "bytes",
         })
         self.assertEqual(tracks["proven-handwritten-assembly"]["measurement"], {
@@ -173,11 +173,11 @@ class DecompReportTests(unittest.TestCase):
             "unit": "bytes",
         })
         self.assertEqual(tracks["original-inline-asm-functions"]["measurement"], {
-            "kind": "ratio", "completed": 68, "total": 3205,
+            "kind": "ratio", "completed": 69, "total": 3205,
             "unit": "functions",
         })
         self.assertEqual(tracks["decompiled-functions-combined"]["measurement"], {
-            "kind": "ratio", "completed": 3154, "total": 3205,
+            "kind": "ratio", "completed": 3156, "total": 3205,
             "unit": "functions",
         })
         self.assertEqual(tracks["sdk-boot-assembly-functions"]["measurement"], {
@@ -185,7 +185,7 @@ class DecompReportTests(unittest.TestCase):
             "unit": "functions",
         })
         self.assertEqual(tracks["exact-functions-all-classes"]["measurement"], {
-            "kind": "ratio", "completed": 3183, "total": 3205,
+            "kind": "ratio", "completed": 3185, "total": 3205,
             "unit": "functions",
         })
         self.assertIsNone(tracks["asset-reconstruction"]["measurement"])
