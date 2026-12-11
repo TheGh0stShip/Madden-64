@@ -59,7 +59,7 @@ extern Mask *D_80072720[];
 extern s32 D_8008B360[];
 extern s32 D_800878A8[];
 extern s16 D_80086C24[];
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s16 D_800892D0;
 extern Table *D_800895DC;
 extern TeamBlock D_80080CF8[];

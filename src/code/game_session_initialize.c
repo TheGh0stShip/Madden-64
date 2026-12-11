@@ -69,7 +69,7 @@ extern void func_80031A98(void);
 extern void func_80030910(void);
 extern void func_8004583C(void);
 extern s32 func_80030DF0(void);
-extern void func_80041620(void);
+extern void func_80041620(Scene *, s32);
 extern void func_800458F8(void);
 extern void func_8003D78C(s32);
 extern void func_8003CA4C(void);
@@ -80,8 +80,8 @@ extern void func_8000D4AC(void);
 extern void func_8000B7E4(void *);
 extern void func_8000B614(void);
 
-extern u8 D_80000420[];
-extern u8 D_8000041C[];
+extern u8 func_80000420[];
+extern u8 func_8000041C[];
 extern u8 D_80069A30[];
 extern u8 D_8008B3D0[];
 extern u8 D_800696F0[];
@@ -90,24 +90,23 @@ extern s32 D_80087A64;
 extern SessionCfg D_8006A520[];
 extern s32 D_8008A6D0[];
 
-#define FX(a, b) ((s32)(((s64)(a) * (b)) >> 16))
+#include "fixmul.h"
 
 void game_session_initialize(s32 idx, s8 skip) {
     SceneParams p;
     u16 saved;
     s16 res;
-    register u16 end __asm__("$21");
-    register Scene *scene __asm__("$22");
+    u16 end;
+    Scene *scene;
     Clock *clock;
     s32 done1;
     s32 done2;
-    register volatile s32 *v __asm__("$16");
 
     saved = func_8000BEF8();
     func_8000BEE8(4);
     func_80031A78();
     func_8003C7E4(0, 3);
-    res = func_800356C4(D_80000420, 0x648);
+    res = func_800356C4(func_80000420, 0x648);
     func_8002FE58();
     func_8000B2E0(D_80069A30);
     func_8000C930(D_8008B3D0, 0, 0, 0);
@@ -132,100 +131,18 @@ void game_session_initialize(s32 idx, s8 skip) {
     end = D_8006A520[idx].unk06;
     scene = func_8000D740(D_80087A64, 0x10, &p);
     clock = scene->clock;
-    v = D_8008A6D0;
-    func_8002CB18((s32 *)v);
-    __asm__ volatile(
-        "lw $8,0($16)\n\t"
-        "addiu $9,$0,0x1000\n\t"
-        "mult $8,$9\n\t"
-        "mfhi $14\n\t"
-        "mflo $15\n\t"
-        "sll $14,$14,16\n\t"
-        "srl $15,$15,16\n\t"
-        "or $8,$14,$15\n\t"
-        "addiu $2,$16,4\n\t"
-        "sw $8,0($16)\n\t"
-        "addiu $8,$0,0x1000\n\t"
-        "lw $2,0($2)\n\t"
-        "mult $2,$8\n\t"
-        "mfhi $14\n\t"
-        "mflo $15\n\t"
-        "sll $14,$14,16\n\t"
-        "srl $15,$15,16\n\t"
-        "or $8,$14,$15\n\t"
-        "addiu $2,$16,8\n\t"
-        "sw $8,4($16)\n\t"
-        "lw $2,0($2)\n\t"
-        "mult $2,$9\n\t"
-        "mfhi $14\n\t"
-        "mflo $15\n\t"
-        "sll $14,$14,16\n\t"
-        "srl $15,$15,16\n\t"
-        "or $9,$14,$15\n\t"
-        "addiu $2,$16,12\n\t"
-        "addiu $8,$0,0x1000\n\t"
-        "sw $9,8($16)\n\t"
-        "lw $2,0($2)\n\t"
-        "mult $2,$8\n\t"
-        "mfhi $14\n\t"
-        "mflo $15\n\t"
-        "sll $14,$14,16\n\t"
-        "srl $15,$15,16\n\t"
-        "or $8,$14,$15\n\t"
-        "addiu $2,$16,16\n\t"
-        "addiu $9,$0,0x1000\n\t"
-        "sw $8,12($16)\n\t"
-        "lw $2,0($2)\n\t"
-        "mult $2,$9\n\t"
-        "mfhi $14\n\t"
-        "mflo $15\n\t"
-        "sll $14,$14,16\n\t"
-        "srl $15,$15,16\n\t"
-        "or $9,$14,$15\n\t"
-        "addiu $2,$16,20\n\t"
-        "addiu $8,$0,0x1000\n\t"
-        "sw $9,16($16)\n\t"
-        "lw $2,0($2)\n\t"
-        "mult $2,$8\n\t"
-        "mfhi $14\n\t"
-        "mflo $15\n\t"
-        "sll $14,$14,16\n\t"
-        "srl $15,$15,16\n\t"
-        "or $8,$14,$15\n\t"
-        "addiu $2,$16,24\n\t"
-        "addiu $9,$0,0x1000\n\t"
-        "sw $8,20($16)\n\t"
-        "lw $2,0($2)\n\t"
-        "mult $2,$9\n\t"
-        "mfhi $14\n\t"
-        "mflo $15\n\t"
-        "sll $14,$14,16\n\t"
-        "srl $15,$15,16\n\t"
-        "or $9,$14,$15\n\t"
-        "addiu $2,$16,28\n\t"
-        "addiu $8,$0,0x1000\n\t"
-        "sw $9,24($16)\n\t"
-        "lw $2,0($2)\n\t"
-        "mult $2,$8\n\t"
-        "mfhi $14\n\t"
-        "mflo $15\n\t"
-        "sll $14,$14,16\n\t"
-        "srl $15,$15,16\n\t"
-        "or $8,$14,$15\n\t"
-        "addiu $2,$16,32\n\t"
-        "sw $8,28($16)\n\t"
-        "lw $2,0($2)\n\t"
-        "addiu $9,$0,0x1000\n\t"
-        "mult $2,$9\n\t"
-        "mfhi $14\n\t"
-        "mflo $15\n\t"
-        "sll $14,$14,16\n\t"
-        "srl $15,$15,16\n\t"
-        "or $9,$14,$15\n\t"
-        "sw $9,32($16)"
-        : : "r"(v) : "$2", "$14", "$15", "hi", "lo", "memory");
+    func_8002CB18(D_8008A6D0);
+    D_8008A6D0[0] = FIXMUL(D_8008A6D0[0], 0x1000);
+    D_8008A6D0[1] = FIXMUL(D_8008A6D0[1], 0x1000);
+    D_8008A6D0[2] = FIXMUL(D_8008A6D0[2], 0x1000);
+    D_8008A6D0[3] = FIXMUL(D_8008A6D0[3], 0x1000);
+    D_8008A6D0[4] = FIXMUL(D_8008A6D0[4], 0x1000);
+    D_8008A6D0[5] = FIXMUL(D_8008A6D0[5], 0x1000);
+    D_8008A6D0[6] = FIXMUL(D_8008A6D0[6], 0x1000);
+    D_8008A6D0[7] = FIXMUL(D_8008A6D0[7], 0x1000);
+    D_8008A6D0[8] = FIXMUL(D_8008A6D0[8], 0x1000);
     if (D_8006A520[idx].unk1C != 0) {
-        func_8003C8E0(D_8000041C, 0xB1C, 0x42, 1);
+        func_8003C8E0(func_8000041C, 0xB1C, 0x42, 1);
         func_8003D158(D_8006A520[idx].unk1C);
     }
     if (D_8006A520[idx].unk14 != 0) {
@@ -244,33 +161,22 @@ void game_session_initialize(s32 idx, s8 skip) {
     func_8000BF08();
     func_80031A98();
     func_80030910();
-    while (clock->unk16 < end) {
-        if (!(((D_80088090->flags >> 3) & 1) & (done2 ^ 1))) {
-            goto cleanup_ready;
-        }
-        {
-            register Scene *scene_arg __asm__("$4") = scene;
-            __asm__("" : : "r"(scene_arg));
+    while (clock->unk16 < end && (((D_80088090->flags >> 3) & 1) & (done2 ^ 1))) {
             func_8004583C();
-        }
-        func_8000BF08();
-        func_80030910();
-        if (D_8006A520[idx].unk20 & 2) {
-        s32 ge = clock->unk16 >= D_8006A520[idx].unk1E;
-        if (ge & (done1 ^ 1)) {
-            func_8000CE10(D_80088090, 0, D_8006A520[idx].unk25);
-            done1 = 1;
-        }}
-        if (skip != 0 && (func_80030DF0() & 0x1000)) {
-            done2 = 1;
-        }
+            func_8000BF08();
+            func_80030910();
+            if (D_8006A520[idx].unk20 & 2) {
+                s32 ge = clock->unk16 >= D_8006A520[idx].unk1E;
+                if (ge & (done1 ^ 1)) {
+                    func_8000CE10(D_80088090, 0, D_8006A520[idx].unk25);
+                    done1 = 1;
+                }
+            }
+            if (skip != 0 && (func_80030DF0() & 0x1000)) {
+                done2 = 1;
+            }
     }
-    {
-        register Scene *cleanup_scene __asm__("$4") = scene;
-        __asm__("" : : "r"(cleanup_scene));
-    }
-cleanup_ready:
-    __asm__ volatile(".set noreorder\n\tjal func_80041620\n\taddu $5,$0,$0\n\t.set reorder" : : : "memory");
+    func_80041620(scene, 0);
     func_8000BF08();
     func_8000BF08();
     func_8000BF08();

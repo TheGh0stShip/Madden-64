@@ -22,7 +22,7 @@ extern s32 D_80080C10;
 extern u16 D_8008A71C;
 extern s16 D_80080C20;
 extern u16 D_8008A3FC;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u16 D_80064A4E;
 extern char D_80087124[];
 extern ObjectSlot D_80086DEC[];

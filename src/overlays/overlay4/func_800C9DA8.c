@@ -51,9 +51,7 @@ void func_800C9DA8(void) {
 inner:
     if (ax <= 0x3AFFFF) {
         if (h > 0x410000) {
-            do {
-                func_800C8620();
-            } while (0);
+            func_800C8620();
             func_800A1A84(0x1101);
             return;
         }

@@ -1,25 +1,23 @@
 #include "types.h"
 
-extern u8* D_800869EC;
+extern u8 *D_800869EC;
 
-void func_800221E8(s32 row, s32 column, s16* output) {
-    u32 row_value;
-    u32 offset;
-    u32 entry;
-    u8* base;
+void func_800221E8(u16 row, u16 column, s16 *output) {
+    u32 row_index;
+    u32 column_index;
+    u32 base;
+    u32 row_offset;
+    u32 column_offset;
+    u32 row_addr;
+    u8 *entry;
 
-    do {
-        row_value = (u16)row;
-    } while (0);
-    entry = (u16)column;
-    do {
-        base = D_800869EC;
-    } while (0);
-    entry <<= 1;
-    offset = row_value * 25;
-    offset += (u32)base;
-    entry += offset;
-
-    output[0] = (s8)((u8*)entry)[0];
-    output[1] = ((u8*)entry)[1] & 0x3F;
+    row_index = row;
+    column_index = column;
+    base = (u32)D_800869EC;
+    column_offset = column_index * 2;
+    row_offset = row_index * 25;
+    row_addr = row_offset + base;
+    entry = (u8 *)(column_offset + row_addr);
+    output[0] = (s8)entry[0];
+    output[1] = entry[1] & 0x3F;
 }

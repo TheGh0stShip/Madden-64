@@ -35,8 +35,8 @@ extern StateDC978 *D_80072380;
 
 extern void func_8003190C(u32 value);
 extern void *func_80032E00(s32 pool, s32 size);
-extern void *func_800E0188(void);
-extern void func_800E0B68(void);
+extern void *overlay5_runtime_object_system_initialize(void);
+extern void overlay5_runtime_list_initialize(void);
 extern void *func_8000C8A0(void *owner);
 extern void *func_8000D5BC(s32, s32, s32);
 extern void *func_8000B6F8(s32, s32);
@@ -53,8 +53,8 @@ void func_800DC978(void *owner, u8 *config, s32 extra) {
 
     func_8003190C(0xD00F);
     D_80072380 = func_80032E00(0, 0xA4);
-    D_80072380->field14 = func_800E0188();
-    func_800E0B68();
+    D_80072380->field14 = overlay5_runtime_object_system_initialize();
+    overlay5_runtime_list_initialize();
     D_80072380->field00 = func_80032E00(0, 0x28);
     D_80072380->buffer0C = func_80032E00(0, 0x800);
     D_80072380->config = config;

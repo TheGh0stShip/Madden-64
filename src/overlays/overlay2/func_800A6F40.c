@@ -6,7 +6,7 @@
 
 s32 func_80030C74(s32 *);                       /* extern */
 s32 func_800A6FA0(void *);                      /* extern */
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_800A6F40(void *arg0) {
     s32 sp10;

@@ -106,7 +106,7 @@ extern s32 D_80089380[];
 extern s16 D_800894FC;
 extern Player *D_8008A058;
 extern u16 D_8008A5B2;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_800C2368(void) {
     Player *lead;

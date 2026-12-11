@@ -49,10 +49,8 @@ extern void func_8005FB9C(void);
 extern void func_8005FAD4(void);
 extern void func_8005F868(ImageDecodeContext *context);
 
-#define IMAGE_DECODE_ERROR(context, value) do { \
-    (context)->event->type = (value); \
-    (context)->event->dispatch(context); \
-} while (0)
+#define IMAGE_DECODE_ERROR(context, value) \
+    ((context)->event->type = (value), (*(context)->event->dispatch)(context))
 
 void image_block_decode(ImageDecodeContext *context)
 {
@@ -100,20 +98,17 @@ void image_block_decode(ImageDecodeContext *context)
             IMAGE_DECODE_ERROR(context, 0x19);
         }
         break;
-    case 2: {
-        u32 format = *(volatile u32 *)&context->format;
-
+    case 2:
         context->decoded_count = 3;
-        if (format == 3) {
+        if (context->format == 3) {
             block->handler = func_8005F998;
             func_8005F868(context);
-        } else if (format == 2) {
+        } else if (context->format == 2) {
             block->handler = func_8005FAD4;
         } else {
             IMAGE_DECODE_ERROR(context, 0x19);
         }
         break;
-    }
     case 4:
         context->decoded_count = 4;
         if (context->format == 5) {

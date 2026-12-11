@@ -30,7 +30,7 @@ void roster_record_update(void)
     BuildDescriptor descriptor;
     s16 team = 0;
 
-    *(volatile u32 *)&descriptor.count = 0;
+    descriptor.count = 0;
     descriptor.mode = 3;
     descriptor.field06 = 0;
     descriptor.field08 = 0;

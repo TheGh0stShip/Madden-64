@@ -87,7 +87,7 @@ extern s16 D_80087A68;
 extern s32 D_80088090;
 extern s32 D_80088620;
 extern u16 D_800894FC;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_8008B3D0;
 
 /*

@@ -15,7 +15,7 @@ typedef struct AudioTimelineState {
 } AudioTimelineState;
 
 extern AudioTimelineState *D_80074D78;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern void func_8003CE88(u16 command, s16 first, s16 second);
 
 void audio_timeline_update(void)

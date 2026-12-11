@@ -30,7 +30,7 @@ typedef struct Overlay5ObjectSystem {
 
 extern Overlay5ObjectSystem *D_80072460;
 extern s16 D_800880A8;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 u16 func_80031A1C(s32);
 void func_800DF72C(void);

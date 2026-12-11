@@ -18,7 +18,7 @@ extern s16 STATE;
 void func_80011AF4(void);
 void func_800D67B8(s32 *records);
 s16 func_800D6454(Overlay5ResourceMenu *menu);
-void func_800DD514(void *resource);
+void overlay5_resource_enqueue(void *resource);
 
 s32 overlay5_resource_menu_initialize(void) {
     Overlay5ResourceMenu menu;
@@ -32,7 +32,7 @@ s32 overlay5_resource_menu_initialize(void) {
     menu.enabled = 1;
     if (func_800D6454(&menu) == 0) {
         STATE = 7;
-        func_800DD514(0);
+        overlay5_resource_enqueue(0);
     }
     return 25;
 }

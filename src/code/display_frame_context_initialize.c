@@ -22,7 +22,7 @@ extern volatile u32 D_80086170[];
 extern volatile u32 D_80087908[];
 extern volatile s32 D_80088620;
 extern volatile u32 D_8008B638;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern volatile u16 D_8007130C;
 typedef struct ObjectChainNode ObjectChainNode;
 typedef struct ObjectChildList ObjectChildList;

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct ResourceInput {
-    volatile u16 flags;
+    u16 flags;
     u16 pad2;
     u32 first;
     u32 second;
@@ -38,19 +38,23 @@ typedef struct Resource {
     void *field24;
 } Resource;
 
-extern u8 *volatile D_80069294;
+typedef struct ResourceGlobals {
+    u16 pending;
+    u16 owner;
+    void *index;
+    u8 *base;
+    s32 *table98;
+    void *table9C;
+} ResourceGlobals;
+
+extern ResourceGlobals D_8006928C;
 extern s32 D_800692AC;
-extern s32 *D_80069298;
 extern Resource *D_8007947C[];
 
 void *object_children_create();
 void resource_buffers_allocate(Resource *, ResourceData *);
 void *memory_pool_range_take(s32, u32);
 void func_80033308(s32, void *, u32, s32);
-
-static inline u8 *resolve(u32 offset) {
-    return (u8 *)(*(u32 *)((offset & 0xFFFC) + (u32)D_80069294) + (u32)D_80069294);
-}
 
 void resource_buffers_update(Resource *resource, ResourceInput *input) {
     ResourceData *data = resource->data;
@@ -60,7 +64,7 @@ void resource_buffers_update(Resource *resource, ResourceInput *input) {
     data->flags = input->flags;
     data->first = (void *)input->first;
     data->second = (void *)input->second;
-    data->record = resolve(input->flags);
+    data->record = (void *)(*(u32 *)((input->flags & 0xFFFC) + (u32)D_8006928C.base) + (u32)D_8006928C.base);
     data->index = D_800692AC;
     D_8007947C[D_800692AC++] = resource;
     resource->active = 1;
@@ -68,8 +72,8 @@ void resource_buffers_update(Resource *resource, ResourceInput *input) {
     data->handle = object_children_create(0, 0, 0);
     data->count = input->count + 2;
     resource_buffers_allocate(resource, data);
-    if (D_80069298 ) {
-        count = *D_80069298;
+    if (D_8006928C.table98) {
+        count = *D_8006928C.table98;
         size = count + 1;
         data->global_copy = memory_pool_range_take(0, size);
         func_80033308(0, data->global_copy, size, 0);
@@ -81,7 +85,7 @@ void resource_buffers_update(Resource *resource, ResourceInput *input) {
         data->global_copy = 0;
         data->global_words = 0;
     }
-    if (data->first ) {
+    if (data->first) {
         count = *(s32 *)data->first;
         size = count + 1;
         data->first_copy = memory_pool_range_take(0, size);

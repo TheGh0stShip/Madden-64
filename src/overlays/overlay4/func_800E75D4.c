@@ -24,7 +24,7 @@ extern u8 D_800A3164[];
 extern u16 D_800886FC;
 extern s32 D_80087A64;
 extern s32 D_80085298;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern void func_800448C4(void);
 extern void func_8000C8AC(s32 arg0);
 extern void func_8000C930(s32 *fade, s32 r, s32 g, s32 b);

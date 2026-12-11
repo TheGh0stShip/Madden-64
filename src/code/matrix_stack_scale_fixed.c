@@ -1,33 +1,20 @@
 #include "types.h"
+#include "fixmul.h"
 
 extern s32 D_8008B35C;
 extern s32 D_80085E68[][12];
 
-#define SCALE_CELL(index, scale) do { \
-    value = matrix[(index)]; \
-    product.full = (s64)value * (scale); \
-    product.half.high <<= 16; \
-    product.half.low >>= 16; \
-    value = product.half.high | product.half.low; \
-    matrix[(index)] = value; \
-} while (0)
-
 void matrix_stack_scale_fixed(s32 x, s32 y, s32 z)
 {
-    register union {
-        s64 full;
-        struct { s32 high; u32 low; } half;
-    } product __asm__("$14");
-    register s32 *matrix = D_80085E68[D_8008B35C];
-    register s32 value __asm__("$7");
+    s32 *matrix = D_80085E68[D_8008B35C];
 
-    SCALE_CELL(0, x);
-    SCALE_CELL(1, x);
-    SCALE_CELL(2, x);
-    SCALE_CELL(3, y);
-    SCALE_CELL(4, y);
-    SCALE_CELL(5, y);
-    SCALE_CELL(6, z);
-    SCALE_CELL(7, z);
-    SCALE_CELL(8, z);
+    matrix[0] = FIXMUL(matrix[0], x);
+    matrix[1] = FIXMUL(matrix[1], x);
+    matrix[2] = FIXMUL(matrix[2], x);
+    matrix[3] = FIXMUL(matrix[3], y);
+    matrix[4] = FIXMUL(matrix[4], y);
+    matrix[5] = FIXMUL(matrix[5], y);
+    matrix[6] = FIXMUL(matrix[6], z);
+    matrix[7] = FIXMUL(matrix[7], z);
+    matrix[8] = FIXMUL(matrix[8], z);
 }

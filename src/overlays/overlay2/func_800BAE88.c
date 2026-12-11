@@ -44,15 +44,13 @@ void func_800BAE88(PlayerCard *card) {
     u32 level_index;
     u32 j;
     s32 value;
-    u8 *dst;
     s16 level;
+    u8 *ratings = card->ratings;
 
     func_8002E65C(card->name, D_800895EC->name);
-    do {
-        card->unk_0D = D_800895EC->unk_4C;
-        card->unk_0E = D_800895EC->unk_4B;
-        card->ratings[0] = D_800895EC->unk_4D;
-    } while (0);
+    card->unk_0D = D_800895EC->unk_4C;
+    card->unk_0E = D_800895EC->unk_4B;
+    card->ratings[0] = D_800895EC->unk_4D;
     card->ratings[1] = D_800895EC->unk_0D + 60;
     card->unk_21 = D_800895EC->unk_4F;
     card->unk_20 = D_800895EC->unk_4E;
@@ -61,16 +59,15 @@ void func_800BAE88(PlayerCard *card) {
     card->unk_27 = 0;
     card->unk_26 = 0;
     card->unk_23 = 0;
-    dst = &card->ratings[2];
-    for (i = 2; i < 17; i++, dst++) {
+    for (i = 2; i < 17; i++) {
         value = D_800895EC->slots[i];
         if (value != -1) {
-            *dst = ((value * 253) / 100) + 1;
+            ratings[i] = ((value * 253) / 100) + 1;
         } else {
             j = D_800895EC->unk_5C[i];
             if (!(D_800C3684[D_800895EC->unk_4B][j * 2] & 0x80)) {
                 value = D_800895EC->unk_50[j];
-                *dst = ((value * 253) / 100) + 1;
+                ratings[i] = ((value * 253) / 100) + 1;
             }
         }
     }

@@ -22,7 +22,7 @@ struct WorkNode {
 
 extern EventState D_8008B080[];
 extern WorkNode *volatile D_80071308;
-extern WorkNode *volatile D_80071304;
+extern WorkNode *D_80071304;
 extern void *D_800724E0;
 extern volatile u8 D_800712F8;
 extern volatile s32 D_80088070;

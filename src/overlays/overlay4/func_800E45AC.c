@@ -59,6 +59,22 @@ extern void func_800C0BBC(Obj *obj, s32 anim);
 extern u16 func_800C0D00(Obj *obj, s32 anim);
 extern s16 func_800C157C(Obj *obj);
 
+/*
+ * Shared dive reaction: keep `quarters`/4 of the body velocity, launch along
+ * the command direction, set the spin and, unless an animation was already
+ * started, play `anim`.
+ */
+#define DIVE(obj, quarters, speed, spin, anim)                       \
+    {                                                                \
+        (obj)->body->velX = (obj)->body->velX * (quarters) / 4;      \
+        (obj)->body->velY = (obj)->body->velY * (quarters) / 4;      \
+        func_800C0AE4((obj), (obj)->cmd.raw << 4, (speed));          \
+        func_800C0B64((obj), (spin));                                \
+        if (!handled) {                                              \
+            func_800C0BBC((obj), (anim));                            \
+        }                                                            \
+    }
+
 static __inline__ s32 abs_distance(s32 x)
 {
     if (x < 0) {
@@ -164,32 +180,13 @@ s32 func_800E45AC(Obj *obj) {
     obj->flags |= 0x10;
     switch (mode) {
     case 0:
-        /* This mode preserves both velocity components and writes them back. */
-        obj->body->velX = obj->body->velX;
-        obj->body->velY = obj->body->velY;
-        func_800C0AE4(obj, obj->cmd.raw << 4, 0xE000);
-        func_800C0B64(obj, -0xAAAA);
-        if (!handled) {
-            func_800C0BBC(obj, 0xB0006);
-        }
+        DIVE(obj, 4, 0xE000, -0xAAAA, 0xB0006);
         break;
     case 1:
-        obj->body->velX = obj->body->velX * 3 / 4;
-        obj->body->velY = obj->body->velY * 3 / 4;
-        func_800C0AE4(obj, obj->cmd.raw << 4, 0xE000);
-        func_800C0B64(obj, -0x8000);
-        if (!handled) {
-            func_800C0BBC(obj, 0xB0006);
-        }
+        DIVE(obj, 3, 0xE000, -0x8000, 0xB0006);
         break;
     case 2:
-        obj->body->velX = obj->body->velX * 3 / 4;
-        obj->body->velY = obj->body->velY * 3 / 4;
-        func_800C0AE4(obj, obj->cmd.raw << 4, 0xD000);
-        func_800C0B64(obj, 0x71C7);
-        if (!handled) {
-            func_800C0BBC(obj, 0xB003B);
-        }
+        DIVE(obj, 3, 0xD000, 0x71C7, 0xB003B);
         break;
     }
 

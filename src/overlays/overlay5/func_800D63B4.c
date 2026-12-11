@@ -23,7 +23,7 @@ typedef struct Overlay5RuntimeEvent {
     u8 amount;
 } Overlay5RuntimeEvent;
 
-extern void func_800DD82C(Overlay5RuntimeEvent* event);
+extern void overlay5_runtime_resource_rebuild(Overlay5RuntimeEvent* event);
 
 void func_800D63B4(Overlay5RuntimeState* input) {
     Overlay5RuntimeState* state = input;
@@ -36,7 +36,7 @@ void func_800D63B4(Overlay5RuntimeState* input) {
         event.value = input->value30;
         event.type = 2;
         event.amount = 10;
-        func_800DD82C(&event);
+        overlay5_runtime_resource_rebuild(&event);
     }
     if (state->object38 != 0) {
         state->object38->flags &= ~1;

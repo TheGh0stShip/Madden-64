@@ -6,7 +6,7 @@ extern GfxPair *D_80084F5C;
 extern u16 D_80064A4C, D_80064A4E;
 extern s16 D_8008955C;
 extern f32 D_80065464, D_80087924, D_80087930;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_80065488, D_8006548C, D_80065490, D_80065494, D_80065498, D_8006549C;
 extern SceneVtx *D_80065460;
 extern s32 D_8008B654;

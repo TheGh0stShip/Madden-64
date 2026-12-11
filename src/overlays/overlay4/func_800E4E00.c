@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "types.h"
 
 typedef struct { u8 pad[0x28]; u16 flags; u8 pad2[6]; s16 rating; u8 pad3[0x32]; u8 pos; u8 pad4[0x27]; s32 time; s32 unk90; s32 unk94; } Player;
 u16 func_80031A1C(s32);

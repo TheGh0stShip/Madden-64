@@ -12,7 +12,7 @@ typedef struct Overlay5PreparedState {
 
 Overlay5PreparedState *func_800DD634(void);
 void func_80032F3C(s32 mode, void *resource);
-void func_800DD788(s32 value);
+void overlay5_indexed_resource_release(s32 value);
 u16 func_80016FD4(void);
 void func_80035F88(u16 value, s32 kind);
 void func_800D628C(void *object);
@@ -25,7 +25,7 @@ void overlay5_object_runtime_prepare(Overlay5PreparedObject *object) {
     state->values[1] = 0;
     state->values[2] = 0;
     state->values[3] = 0;
-    func_800DD788(0x10);
+    overlay5_indexed_resource_release(0x10);
     func_80035F88(func_80016FD4(), 0x48);
     func_800D628C(object);
 }

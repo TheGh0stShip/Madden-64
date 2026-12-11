@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8* volatile D_8006542C;
+extern u8* D_8006542C;
 extern u8** D_80087958;
 
 void* func_8009B0FC(u32 size) {

@@ -13,6 +13,6 @@ typedef struct MemoryPoolRegion {
 extern MemoryPoolRegion D_800696DC;
 
 void func_80032B00(MemoryPoolRegion *regions);
-void memory_pool_region_configure(s32 pool, MemoryPoolRegion *region);
+void memory_pool_region_configure(s16 pool, MemoryPoolRegion *region);
 
 #endif

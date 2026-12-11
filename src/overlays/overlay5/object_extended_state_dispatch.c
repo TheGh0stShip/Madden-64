@@ -36,13 +36,13 @@ void func_800D5E0C(
     u8 kind,
     Overlay5ExtendedFlags *runtime
 );
-void func_800D5DA0(Overlay5ExtendedObject *object);
+void overlay5_runtime_event_stop(Overlay5ExtendedObject *object);
 void *func_800E0124(Overlay5ExtendedRoot *root);
-s32 func_800E0138(void *resource);
-void func_800CC5C0(Overlay5ExtendedRoot *root);
+s32 overlay5_linked_index_get(void *resource);
+void overlay5_runtime_option_group_apply(Overlay5ExtendedRoot *root);
 void func_800CC654(Overlay5ExtendedRoot *root);
 void func_800DF72C(void);
-void func_800DD4B8(void);
+void overlay5_runtime_stack_advance(void);
 
 void overlay5_object_extended_state_dispatch(
     Overlay5ExtendedObject *object,
@@ -65,14 +65,14 @@ void overlay5_object_extended_state_dispatch(
             break;
 
         case 12:
-            func_800D5DA0(object);
+            overlay5_runtime_event_stop(object);
             break;
 
         case 26:
             resource = func_800E0124(object->root);
             if (resource == EXPECTED_RESOURCE) {
-                if (func_800E0138(resource) == 1) {
-                    func_800CC5C0(object->root);
+                if (overlay5_linked_index_get(resource) == 1) {
+                    overlay5_runtime_option_group_apply(object->root);
                 } else {
                     func_800CC654(object->root);
                 }
@@ -81,7 +81,7 @@ void overlay5_object_extended_state_dispatch(
 
         case 28:
             func_800DF72C();
-            func_800DD4B8();
+            overlay5_runtime_stack_advance();
             break;
     }
 }

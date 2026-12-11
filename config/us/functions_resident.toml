@@ -16,8 +16,7 @@ functions = [
     { name = "func_80004D34", vram = 0x80004d34, size = 0x3f60 }, # c
     { name = "func_80008C94", vram = 0x80008c94, size = 0x28 }, # leaf
     { name = "func_80008CBC", vram = 0x80008cbc, size = 0x138 }, # c
-    { name = "func_80008DF8", vram = 0x80008df8, size = 0x8 }, # c falls_through
-    { name = "func_80008E00", vram = 0x80008e00, size = 0x48 }, # c
+    { name = "func_80008DF8", vram = 0x80008df8, size = 0x50 }, # boundary_corrected (merge; agent02 BOUNDARY_CORRECTIONS)
     { name = "func_80008E48", vram = 0x80008e48, size = 0x24 }, # c
     { name = "func_80008E6C", vram = 0x80008e6c, size = 0x34 }, # leaf
     { name = "func_80008EA0", vram = 0x80008ea0, size = 0x80 }, # c
@@ -1009,10 +1008,9 @@ functions = [
     { name = "func_80045CE8", vram = 0x80045ce8, size = 0xf8 }, # c
     { name = "func_80045DE8", vram = 0x80045de8, size = 0x44 }, # leaf
     { name = "func_80045E38", vram = 0x80045e38, size = 0x10 }, # asm
-    { name = "func_80045E48", vram = 0x80045e48, size = 0x2c }, # asm falls_through
-    { name = "func_80045E74", vram = 0x80045e74, size = 0x508 }, # asm
+    { name = "func_80045E48", vram = 0x80045e48, size = 0x534 }, # asm (__osException; 0x80045E74 was an interior fragment, merged)
     { name = "func_8004637C", vram = 0x8004637c, size = 0xb4 }, # c
-    { name = "func_80046444", vram = 0x80046444, size = 0x20 }, # asm
+    { name = "func_80046430", vram = 0x80046430, size = 0x34 }, # asm (handle_CpU; entry is beq target at 0x80046030, was mis-started on delay slot 0x80046444)
     { name = "func_80046464", vram = 0x80046464, size = 0x100 }, # asm
     { name = "func_80046564", vram = 0x80046564, size = 0x48 }, # leaf
     { name = "func_800465AC", vram = 0x800465ac, size = 0x10 }, # stub

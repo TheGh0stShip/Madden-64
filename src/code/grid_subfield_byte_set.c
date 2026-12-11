@@ -3,23 +3,18 @@
 extern u8 D_800816A7[];
 
 void func_8002212C(u16 row, u8 value, u16 entry, u16 byte_index) {
-    s32 row_offset;
-    s32 entry_offset;
-    u8* base;
-    u8* entry_base;
-    s32 normalized_entry;
-    u8* row_base;
+    u32 row_offset;
+    u32 index;
+    u32 base;
+    u32 entry_offset;
+    u32 row_addr;
+    u32 entry_addr;
 
-    do {
-        row_offset = row * 0x214C;
-    } while (0);
-    normalized_entry = entry;
-    do {
-        base = D_800816A7;
-    } while (0);
-    entry_offset = normalized_entry * 11;
-    row_base = base + row_offset;
-    entry_offset += (s32)row_base;
-    entry_base = (u8*)entry_offset;
-    entry_base[byte_index] = value;
+    row_offset = row * 0x214C;
+    index = entry;
+    base = (u32)D_800816A7;
+    entry_offset = index * 11;
+    row_addr = base + row_offset;
+    entry_addr = entry_offset + row_addr;
+    *(u8 *)(entry_addr + byte_index) = value;
 }

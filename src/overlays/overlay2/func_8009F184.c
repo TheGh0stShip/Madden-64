@@ -12,10 +12,10 @@ void func_800A2170(s16, EntryList *, s16 *);
 
 void func_8009F184(EntryList *list) {
     u16 i;
+    u16 *value;
 
-    do {
-        list->values[list->selected] = 0x16;
-    } while (0);
+    value = (u16 *)(list->selected * 2 + (u32)list);
+    *value = 0x16;
     for (i = 0; i < (u16)(s8)D_800C4EEB; i++) {
         if (list->flags[i] == 1 &&
             list->values[i] == list->values[list->selected]) {

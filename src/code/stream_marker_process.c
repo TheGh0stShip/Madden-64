@@ -27,47 +27,43 @@ struct MarkerContext {
 
 u32 func_80058624(MarkerContext *context)
 {
-    MarkerContext *saved_context = context;
-    MarkerStream *stream = context->stream;
-    u8 *cursor = *(u8 * volatile *)&stream->cursor;
-    s32 remaining = *(volatile s32 *)&stream->remaining;
-    u32 first;
-    u32 mismatch;
-    u32 second;
-
-    if (remaining == 0) {
-        if (stream->refill(saved_context) == 0) {
-            return 0;
-        }
-        cursor = stream->cursor;
-        remaining = stream->remaining;
-    }
-
-    first = *cursor++;
-    remaining--;
-    if (remaining == 0) {
-        if (stream->refill(saved_context) == 0) {
-            return 0;
-        }
-        cursor = stream->cursor;
-        remaining = stream->remaining;
-    }
+    u32 c;
+    u32 c2;
+    MarkerStream *datasrc = context->stream;
+    u8 *next_input_byte = datasrc->cursor;
+    u32 bytes_in_buffer = datasrc->remaining;
 
     do {
-        second = *cursor;
-        remaining--;
+        if (bytes_in_buffer == 0) {
+            if (!datasrc->refill(context)) {
+                return 0;
+            }
+            next_input_byte = datasrc->cursor;
+            bytes_in_buffer = datasrc->remaining;
+        }
+        bytes_in_buffer--;
+        c = *next_input_byte++;
     } while (0);
-    mismatch = first != 0xFF;
-    mismatch |= second != 0xD8;
-    cursor++;
-    if (mismatch) {
-        saved_context->event->type = 0x34;
-        saved_context->event->first = first;
-        saved_context->event->second = second;
-        saved_context->event->dispatch(saved_context);
+    do {
+        if (bytes_in_buffer == 0) {
+            if (!datasrc->refill(context)) {
+                return 0;
+            }
+            next_input_byte = datasrc->cursor;
+            bytes_in_buffer = datasrc->remaining;
+        }
+        bytes_in_buffer--;
+        c2 = *next_input_byte++;
+    } while (0);
+
+    if (c != 0xFF || c2 != 0xD8) {
+        context->event->type = 0x34;
+        context->event->first = c;
+        context->event->second = c2;
+        context->event->dispatch(context);
     }
-    saved_context->marker = second;
-    stream->cursor = cursor;
-    stream->remaining = remaining;
+    context->marker = c2;
+    datasrc->cursor = next_input_byte;
+    datasrc->remaining = bytes_in_buffer;
     return 1;
 }

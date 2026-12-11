@@ -52,7 +52,7 @@ typedef struct Event {
 
 extern s32 D_8008A058;
 extern u16 D_8008A5B2;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern Ball *D_80086178;
 extern s16 D_8006B7AA;
 extern s32 D_80080C10;

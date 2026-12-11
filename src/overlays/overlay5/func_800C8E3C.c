@@ -19,8 +19,7 @@ extern void *func_800DD634(void);
 extern s32 D_800720B0;
 extern s32 D_80082DD0;
 extern s32 D_80084F1C;
-extern volatile s32 D_800892D8;
-extern volatile s32 D_800892DC;
+extern s32 D_800892D8[4];
 
 #define FIELD(ptr, type, offset) (*(type *)((s8 *)(ptr) + (offset)))
 
@@ -31,7 +30,6 @@ void func_800C8E3C(void *arg0) {
     s32 temp_a2;
     s8 i;
     void *state;
-    volatile s32 *resource;
 
     state = func_800DD634();
     FIELD(state, s32, 0x48) = D_80082DD0;
@@ -44,12 +42,11 @@ void func_800C8E3C(void *arg0) {
     request.kind = 0x82;
     handle = func_8000D8DC(0, &request);
     func_80016FE4(handle);
-    resource = &D_800892D8;
     FIELD(state, s32, 0x44) = handle;
-    FIELD(state, s32, 0x14) = *resource;
-    FIELD(state, s32, 0x18) = D_800892DC;
-    func_80016FF4(*resource);
-    func_80016FF4(D_800892DC);
+    FIELD(state, s32, 0x14) = D_800892D8[0];
+    FIELD(state, s32, 0x18) = D_800892D8[1];
+    func_80016FF4(D_800892D8[0]);
+    func_80016FF4(D_800892D8[1]);
     temp_a2 = (s32)arg0;
     temp_a3 = temp_a2 + 0x74;
     i = 1;

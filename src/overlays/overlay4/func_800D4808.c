@@ -11,7 +11,7 @@ s32 func_800E1C98(Obj *);
 extern s16 D_80086CB0;
 extern s32 D_80087B60;
 extern s16 D_800894FC;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s32 func_800D4808(Obj *arg0) {
     if (func_8001FA38(7) == 0) {

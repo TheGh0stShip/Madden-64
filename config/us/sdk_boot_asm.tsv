@@ -1,0 +1,2 @@
+# source	evidence (handwritten boot/SDK assembly with no external upstream file; byte-exact .s)
+src/boot/entry.s	IPL3 handoff stub at ROM header PC 0x80200400: lui sp,0x803F; ori sp,sp,0xFFF0; jal 0x80200410; nop. Sets $sp with no frame and no return; not expressible in C without register pinning (agent 16, results/16.tsv:2, 16_notes.md "Boot loader")

@@ -34,7 +34,6 @@ s16 func_800BB0F4(Request* req) {
     Result result;
     u8 handle[16];
     s16 i;
-    s32* items;
     s32 ret;
 
     func_800D67B8(req);
@@ -44,9 +43,8 @@ s16 func_800BB0F4(Request* req) {
     func_800945D8(D_800895EC[0x5A], handle);
     query.handles[1] = handle;
     func_8003DDF8(D_800C337C, &query, &result, 0x9B, 0);
-    items = result.items;
     for (i = 0; i < 3; i++) {
-        req->items[i] = (&result.items[0])[i];
+        req->items[i] = *(result.items + i);
     }
     req->unkC = D_800C33A4;
     req->unk10 = D_800C32D0;

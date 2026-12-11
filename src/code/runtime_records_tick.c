@@ -14,7 +14,7 @@ typedef struct RecordContext {
 } RecordContext;
 
 extern RecordContext* D_8008773C;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_80030110(void) {
     RecordNode* node = D_8008773C->first;

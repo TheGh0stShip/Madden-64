@@ -65,7 +65,7 @@ extern s32 D_80084F34;
 extern s16 D_800894FC;
 extern Object *D_8008A058;
 extern u16 D_8008A5B2;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s32 func_800D1E38(Object *object) {
     Message message;

@@ -32,7 +32,7 @@ typedef struct {
 } DisplayMatrix;
 
 extern DisplayGlobals *D_8008B654;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u8 D_800748F4[];
 extern u8 *D_8007A560;
 u32 object_vector_resolve(DisplayObject *, s32 *, s32, s32);

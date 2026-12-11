@@ -39,9 +39,9 @@ void func_800D5E0C(
     u8 kind,
     Overlay5ExtentFlags *runtime
 );
-void func_800D5DA0(Overlay5ExtentObject *object);
-void func_800CA5CC(void);
-void func_800DB44C(void *record, s32 *left, s32 *value, s32 *right);
+void overlay5_runtime_event_stop(Overlay5ExtentObject *object);
+void overlay5_resource_flag_clear(void);
+void overlay5_record_extents_get(void *record, s32 *left, s32 *value, s32 *right);
 void func_800A6590(void *resource, u8 value);
 
 void overlay5_object_state_and_extent_update(
@@ -68,16 +68,16 @@ void overlay5_object_state_and_extent_update(
             break;
 
         case 12:
-            func_800D5DA0(object);
+            overlay5_runtime_event_stop(object);
             break;
 
         case 17:
         case 28:
-            func_800CA5CC();
+            overlay5_resource_flag_clear();
             break;
     }
 
-    func_800DB44C(level->extent->next, &left, &value, &right);
+    overlay5_record_extents_get(level->extent->next, &left, &value, &right);
     current = &CURRENT_EXTENT;
     if (*current != value) {
         func_800A6590(EXTENT_RESOURCE, value);

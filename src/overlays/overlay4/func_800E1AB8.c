@@ -9,7 +9,7 @@ typedef struct {
     s32 unk_48;
 } Obj;
 
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_80085298;
 extern s32 D_80088620;
 

@@ -27,12 +27,15 @@ typedef struct ContextDF508 {
     NodeDF508 *head;
 } ContextDF508;
 
-extern s8 D_80002528[];
-extern s8 D_80002529[];
+typedef struct Name2DF508 {
+    s8 text[2];
+} Name2DF508;
+
+extern Name2DF508 D_80002528;
 
 void func_8002E65C(void *, const void *);
 
-void func_800DF508(u16 id, volatile u8 *destination, ContextDF508 *context) {
+void func_800DF508(u16 id, u8 *destination, ContextDF508 *context) {
     NodeDF508 *node;
     u8 index;
 
@@ -47,11 +50,7 @@ void func_800DF508(u16 id, volatile u8 *destination, ContextDF508 *context) {
 
                 func_8002E65C(destination, names->entries[names->index * 2]);
             } else {
-                s32 first = D_80002528[0];
-                s32 second = D_80002529[0];
-
-                destination[0] = first;
-                destination[1] = second;
+                *(Name2DF508 *)destination = D_80002528;
             }
             break;
         }

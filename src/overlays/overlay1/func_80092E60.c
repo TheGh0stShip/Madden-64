@@ -84,7 +84,7 @@ extern s16 D_80089320;
 extern s32 D_80089380[];
 extern s16 D_80089518;
 extern PlayList *D_800895DC;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s8 D_8008B2A8[];
 extern s32 D_8008B360[];
 extern s8 D_8008B618;

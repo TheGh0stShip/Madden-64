@@ -21,35 +21,26 @@ extern void func_8002E17C(void *destination, void *source, u32 size);
 void resource_payload_prepare(ResourcePayloadContext *context)
 {
     ResourcePayloadState *state = context->state;
-    u32 size = 0;
-    u32 owner;
     u32 flags = state->flags;
+    u32 size = 0;
 
-    do {
-        if (flags & 8) {
-            s32 type = state->type;
-            u32 is_four;
+    if (flags & 8) {
+        s32 type = state->type;
 
-            if (type == 8) {
-                size = 0x100;
-                goto allocate;
-            }
-            owner = 0;
-            if (type >= 9) {
-                goto size_ready;
-            }
-            is_four = type == 4;
-            size = is_four << 4;
-            goto size_ready;
-allocate:
-            owner = 0;
-size_ready:
-            size *= 2;
-            state->payload = func_80032E00(owner, size);
-            func_8002E17C(state->payload, state->source, size);
-            state->flags &= ~8U;
-        } else {
-            state->flags = flags | 0x800;
+        switch (type) {
+        case 4:
+            size = 16;
+            break;
+        case 8:
+            size = 0x100;
+            break;
+        case 16:
+            break;
         }
-    } while (0);
+        state->payload = func_80032E00(0, size * 2);
+        func_8002E17C(state->payload, state->source, size * 2);
+        state->flags &= ~8U;
+    } else {
+        state->flags = flags | 0x800;
+    }
 }

@@ -7,7 +7,7 @@ typedef struct RuntimeConfigPair {
 } RuntimeConfigPair;
 
 extern s32 func_80029944(void);
-extern void func_800DD514(s32 value);
+extern void overlay5_resource_enqueue(s32 value);
 extern void func_800D67B8(RuntimeConfigPair* config);
 extern void func_800D6454(RuntimeConfigPair* config);
 extern u8 D_800895E4;
@@ -19,7 +19,7 @@ s32 func_800C8DAC(void) {
 
     if ((u8)func_80029944() != 0) {
         D_800895E4 = 1;
-        func_800DD514(0);
+        overlay5_resource_enqueue(0);
     } else {
         func_800D67B8(&config);
         config.first = D_8006BCF8;

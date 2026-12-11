@@ -11,7 +11,7 @@ s32 func_8008F924();                            /* extern */
 s32 func_800AF8E0();                            /* extern */
 extern s16 D_800876DC;
 extern u16 D_80087A90;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_80097BD4(s32 arg0) {
     u16 temp_v0;

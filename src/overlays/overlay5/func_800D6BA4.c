@@ -114,7 +114,6 @@ void func_800D6BA4(void *buffer) {
     s32 active;
     u16 search_limit;
     void *caption_node;
-    s32 slot_offset;
     s32 thumbnail_index;
     s32 slot_number;
     u16 previous_resource;
@@ -206,7 +205,6 @@ void func_800D6BA4(void *buffer) {
     if (D_80086DA8 != 0) {
         do {
             slot_number = index & 0xFFFF;
-            slot_offset = slot_number * 4;
             slot_kind = D_80086CAC->template_id[slot_number];
             request.payload = 0;
             request.argument = 0;

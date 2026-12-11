@@ -2,7 +2,7 @@
 
 extern u8 D_80085A00;
 extern volatile s32 D_80086170[];
-extern void * volatile D_800855D8[];
+extern void *D_800855D8[];
 extern volatile s32 D_80087908[];
 extern volatile u16 D_80089516;
 extern volatile u16 D_8008B070;

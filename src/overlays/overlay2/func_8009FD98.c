@@ -38,7 +38,7 @@ extern void func_800DF6EC(void);
 extern void func_800DF72C(void);
 extern s32 D_80072610[];
 extern s32 D_80072618[];
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern Slot6 D_800C4FC0[];
 
 void func_8009FD98(Screen *arg0, s32 arg1, s16 arg2) {

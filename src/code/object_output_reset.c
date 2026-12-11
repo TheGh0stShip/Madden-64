@@ -1,39 +1,70 @@
 #include "types.h"
 
-typedef s32 (*ObjectCallback)(u8 *object);
+/* IJG libjpeg jdhuff.c process_restart(). */
 
-s32 object_output_reset(u8 *object)
+typedef struct jpeg_decompress_struct *j_decompress_ptr;
+
+struct jpeg_marker_reader {
+    void (*reset_marker_reader)(j_decompress_ptr cinfo);
+    s32 (*read_markers)(j_decompress_ptr cinfo);
+    s32 (*read_restart_marker)(j_decompress_ptr cinfo);
+    s32 (*process_COM)(j_decompress_ptr cinfo);
+    s32 (*process_APPn[16])(j_decompress_ptr cinfo);
+    s32 saw_SOI;
+    s32 saw_SOF;
+    s32 next_restart_num;
+    u32 discarded_bytes;
+};
+
+typedef struct {
+    u32 get_buffer;
+    s32 bits_left;
+    s32 printed_eod_warning;
+} bitread_perm_state;
+
+typedef struct {
+    s32 last_dc_val[4];
+} savable_state;
+
+typedef struct {
+    void (*start_pass)(j_decompress_ptr cinfo);
+    s32 (*decode_mcu)(j_decompress_ptr cinfo, void *MCU_data);
+    bitread_perm_state bitstate;
+    savable_state saved;
+    u32 restarts_to_go;
+} huff_entropy_decoder;
+
+typedef huff_entropy_decoder *huff_entropy_ptr;
+
+struct jpeg_decompress_struct {
+    u8 pad000[0x114];
+    u32 restart_interval;
+    u8 pad118[0x144 - 0x118];
+    s32 comps_in_scan;
+    u8 pad148[0x1B4 - 0x148];
+    struct jpeg_marker_reader *marker;
+    void *entropy;
+};
+
+s32 object_output_reset(j_decompress_ptr cinfo)
 {
-    u8 *saved_object = object;
-    u8 *state = *(u8 **)(saved_object + 0x1B8);
-    s32 delta = *(s32 *)(state + 0xC);
-    u8 *owner = *(u8 **)(saved_object + 0x1B4);
-    s32 index;
-    u32 final_value;
-    s32 result;
-    volatile u64 unused;
+    huff_entropy_ptr entropy = (huff_entropy_ptr)cinfo->entropy;
+    s32 ci;
 
-    if (delta < 0) {
-        delta += 7;
-    }
-    *(s32 *)(owner + 0x5C) += delta >> 3;
-    *(s32 *)(state + 0xC) = 0;
-    if (((ObjectCallback)*(u32 *)(*(u8 **)(saved_object + 0x1B4) + 8))
-        (saved_object) == 0) {
+    cinfo->marker->discarded_bytes += entropy->bitstate.bits_left / 8;
+    entropy->bitstate.bits_left = 0;
+
+    if (!(*cinfo->marker->read_restart_marker)(cinfo)) {
         return 0;
     }
-    if (*(s32 *)(saved_object + 0x144) > 0) {
-        index = 0;
-        owner = state;
-        do {
-            *(u32 *)(owner + 0x14) = 0;
-            index++;
-            owner += 4;
-        } while (index < *(s32 *)(saved_object + 0x144));
+
+    for (ci = 0; ci < cinfo->comps_in_scan; ci++) {
+        entropy->saved.last_dc_val[ci] = 0;
     }
-    final_value = *(u32 *)(saved_object + 0x114);
-    result = 1;
-    *(u32 *)(state + 0x10) = 0;
-    *(u32 *)(state + 0x24) = final_value;
-    return result;
+
+    entropy->restarts_to_go = cinfo->restart_interval;
+
+    entropy->bitstate.printed_eod_warning = 0;
+
+    return 1;
 }

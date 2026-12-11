@@ -57,7 +57,7 @@ extern u8 D_80080C90[];
 extern u8 D_80080CF0;
 extern u8 D_8006BFA0[];
 extern Targets D_8008C26C;
-extern s16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_80072380;
 extern u8 D_800C1A54[];
 

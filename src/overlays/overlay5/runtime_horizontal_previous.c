@@ -19,7 +19,7 @@ typedef struct RuntimeHorizontalState {
 extern void func_800DB934(RuntimeHorizontalState* state);
 extern void func_800DBF10(RuntimeHorizontalState* state, s32 direction);
 extern void func_800DC5BC(RuntimeHorizontalState* state);
-extern void func_800DF6EC(void);
+extern void overlay5_resource_mode_notify(void);
 
 s32 func_800DBA70(RuntimeHorizontalState* state) {
     u32 flag = state->flags & 8;
@@ -48,7 +48,7 @@ s32 func_800DBA70(RuntimeHorizontalState* state) {
         func_800DC5BC(state);
     }
     if (state->flags & 0x80) {
-        func_800DF6EC();
+        overlay5_resource_mode_notify();
     }
     return 19;
 no_change:

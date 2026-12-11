@@ -9,7 +9,7 @@ typedef struct Overlay5DataRecord {
 
 extern void *D_80084F28;
 
-Overlay5DataRecord *func_800E24EC(void *collection, void *identifier);
+Overlay5DataRecord *overlay5_data_record_find(void *collection, void *identifier);
 void func_8004DF68(void *destination, void *source, s32 size);
 s32 func_800E24A0(u8 *data, s32 size);
 
@@ -21,7 +21,7 @@ s32 overlay5_data_record_payload_store(
     u8 *data;
     s32 size;
 
-    record = func_800E24EC(D_80084F28, identifier);
+    record = overlay5_data_record_find(D_80084F28, identifier);
     if (record != 0) {
         data = record->data;
         size = record->size - 0xC;

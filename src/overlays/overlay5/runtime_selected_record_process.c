@@ -6,7 +6,7 @@ extern OSMesgQueue D_800880D0;
 
 s32 func_80030EA0(s32 index);
 s32 func_8004A1F8(void *system, void *record, s32 index);
-s32 func_800E25D0(s32 mode);
+s32 overlay5_runtime_result_translate(s32 mode);
 
 s32 overlay5_runtime_selected_record_process(void) {
     s32 result;
@@ -30,7 +30,7 @@ s32 overlay5_runtime_selected_record_process(void) {
             );
         }
         if (result != 0 && result != 2) {
-            result = (s16)func_800E25D0(result);
+            result = (s16)overlay5_runtime_result_translate(result);
         }
     }
     return (s16)result;

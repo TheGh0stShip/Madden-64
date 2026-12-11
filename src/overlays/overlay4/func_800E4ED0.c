@@ -23,7 +23,7 @@ typedef struct {
     s32 cooldown;
 } StateObject;
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u8 D_80074824[];
 extern s16 func_8003F16C(void);
 extern void func_800C0BBC(StateObject *obj, s32 mode);

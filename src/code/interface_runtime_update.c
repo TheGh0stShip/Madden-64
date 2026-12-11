@@ -153,13 +153,11 @@ void interface_runtime_update(RuntimeRoot *root, RuntimeConfig *config) {
     request.saved_mode = func_80016FD4();
     func_80016FC4(group);
 
-    do {
-        request.args.type = 0x18A;
-        request.args.mode = 2;
-        request.source_id = source_id;
-        request.field_04 = 0;
-        request.field_10 = 0;
-    } while (0);
+    request.args.type = 0x18A;
+    request.args.mode = 2;
+    request.source_id = source_id;
+    request.field_04 = 0;
+    request.field_10 = 0;
 
     record_index = 0;
     request.sequence = config->sequence[0];
@@ -248,17 +246,16 @@ void interface_runtime_update(RuntimeRoot *root, RuntimeConfig *config) {
             u8 *source;
             u8 *destination;
 
-            do {
-                destination = (u8 *) entries + destination_offset;
-                source = destination;
-                source = (u8 *) resource + source_offset;
-                func_8002E17C(destination, source, 0x24);
-                func_8002E17C(destination + 0x6C, source, 0x24);
-            } while (0);
+            destination = (u8 *) entries + destination_offset;
+            source = (u8 *) resource + source_offset;
+            func_8002E17C(destination, source, 0x24);
+            destination += 0x6C;
+            func_8002E17C(destination, source, 0x24);
             destination_offset -= 0xA4;
             source_offset -= 0x54;
         } while ((entry_count--) != 0);
     }
+
 
     func_800408C8(config->finalize_id, output->objects);
     D_8008A754 = 0;

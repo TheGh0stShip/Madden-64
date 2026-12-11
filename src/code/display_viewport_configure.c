@@ -1,52 +1,47 @@
 #include "types.h"
 
 extern const f32 D_800006A0;
-extern f32 D_800006A4;
+extern const f32 D_800006A4;
 
-void display_viewport_configure(u8 *object)
-{
-    register u32 width __asm__("$5") = *(u16 *)(object + 0x1FC);
-    register u32 x __asm__("$6") = *(u16 *)(object + 0x1F8);
-    register u32 y __asm__("$3") = *(u16 *)(object + 0x1FA);
-    register u32 height __asm__("$7") = *(u16 *)(object + 0x1FE);
-    register s32 value __asm__("$2");
-    register f32 first __asm__("$f0");
-    register f32 second __asm__("$f2");
+typedef struct DisplayViewport {
+    u8 pad0[0xA];
+    s16 right;              /* 0x00A */
+    s16 bottom;             /* 0x00C */
+    u8 pad1[0x1F8 - 0xE];
+    u16 x;                  /* 0x1F8 */
+    u16 y;                  /* 0x1FA */
+    u16 width;              /* 0x1FC */
+    u16 height;             /* 0x1FE */
+    u8 pad2[0x218 - 0x200];
+    s16 scale[4];           /* 0x218 */
+    s16 trans[2];           /* 0x220 */
+    s16 extra[2];           /* 0x224 */
+    f32 scale_f[2];         /* 0x228 */
+    f32 trans_f[2];         /* 0x230 */
+} DisplayViewport;
 
-    __asm__ volatile("" : "=r"(width), "=r"(x), "=r"(y), "=r"(height)
-                     : "0"(width), "1"(x), "2"(y), "3"(height));
-    first = D_800006A0;
-    second = D_800006A4;
-    __asm__ volatile("" : "=f"(first), "=f"(second) : "0"(first), "1"(second));
-    *(volatile u16 *)(object + 0x218) = 0x280;
-    *(volatile u16 *)(object + 0x21A) = 0x1E0;
-    *(volatile u16 *)(object + 0x21C) = 0x3FF;
-    __asm__ volatile("" : : "m"(*(volatile u16 *)(object + 0x21C)));
-    value = x + width;
-    y += height;
-    width >>= 1;
-    x += width;
-    *(volatile u16 *)(object + 0xC) = y;
-    y = *(u16 *)(object + 0x1FE);
-    width = *(u16 *)(object + 0x1FA);
-    *(volatile u16 *)(object + 0x21E) = 0;
-    *(volatile u16 *)(object + 0x224) = 0;
-    *(volatile u16 *)(object + 0x226) = 0;
-    *(volatile u16 *)(object + 0xA) = value;
-    value = (s16)x;
-    *(volatile f32 *)(object + 0x228) = first;
-    first = value;
-    __asm__ volatile("" : "=f"(first) : "0"(first), "r"(value));
-    x <<= 2;
-    *(volatile f32 *)(object + 0x22C) = second;
-    *(volatile f32 *)(object + 0x230) = first;
-    *(volatile u16 *)(object + 0x220) = x;
-    y >>= 1;
-    width += y;
-    value = (s16)width;
-    first = value;
-    __asm__ volatile("" : "=f"(first) : "0"(first), "r"(value));
-    width <<= 2;
-    *(volatile f32 *)(object + 0x234) = first;
-    *(u16 *)(object + 0x222) = width;
+void display_viewport_configure(DisplayViewport* vp) {
+    u16 width = vp->width;
+    u16 x = vp->x;
+    u16 y = vp->y;
+    u16 height = vp->height;
+    s16 cx;
+    s16 cy;
+
+    vp->scale[0] = 0x280;
+    vp->scale[1] = 0x1E0;
+    vp->scale[2] = 0x3FF;
+    vp->right = x + width;
+    vp->bottom = y + height;
+    cx = x + width / 2;
+    cy = vp->y + vp->height / 2;
+    vp->scale[3] = 0;
+    vp->extra[0] = 0;
+    vp->extra[1] = 0;
+    vp->scale_f[0] = D_800006A0;
+    vp->scale_f[1] = D_800006A4;
+    vp->trans_f[0] = cx;
+    vp->trans_f[1] = cy;
+    vp->trans[0] = cx << 2;
+    vp->trans[1] = cy << 2;
 }

@@ -15,7 +15,7 @@ extern void *RESOURCE_B;
 extern void *RESOURCE_C;
 extern void *RESOURCE_D;
 
-void func_800D5D28(Overlay5ResetObject *object);
+void overlay5_resource_bundle_release(Overlay5ResetObject *object);
 Overlay5ResetState *func_800DD634(void);
 void func_8000BE80(void);
 void func_8000DA98(void *resource);
@@ -25,7 +25,7 @@ void overlay5_runtime_resources_reset(Overlay5ResetObject *object) {
     Overlay5ResetState *state;
     s8 index;
 
-    func_800D5D28(object);
+    overlay5_resource_bundle_release(object);
     state = func_800DD634();
     index = 1;
     do {

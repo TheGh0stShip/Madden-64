@@ -38,7 +38,7 @@ typedef struct {
 
 extern GfxWords *D_80084F5C;
 extern s32 D_8008A3E0;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u8 D_80074A64[];
 extern PartTable D_8007A8E8[];
 extern u8 D_00076D00[];

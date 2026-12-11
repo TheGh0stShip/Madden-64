@@ -18,7 +18,7 @@ void func_800D049C(
 );
 void func_800DF72C(void);
 void func_800DE84C(void *resource);
-void func_800DD4B8(void);
+void overlay5_runtime_stack_advance(void);
 void func_800D63B4(Overlay5DispatchObject *object);
 
 void overlay5_object_resource_dispatch(
@@ -36,7 +36,7 @@ void overlay5_object_resource_dispatch(
         case 28:
             func_800DF72C();
             func_800DE84C(&RESOURCE);
-            func_800DD4B8();
+            overlay5_runtime_stack_advance();
             break;
 
         case 12:

@@ -63,7 +63,7 @@ extern Ctl D_80087FA0;
 #define G_OFF D_80087FA0.off
 extern u8 D_80088110[];
 extern u8 D_80088488[];
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s16 D_8008B674;
 extern u8 D_8008B790[];
 

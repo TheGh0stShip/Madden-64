@@ -5,21 +5,20 @@ typedef struct {
 } Palette;
 
 typedef struct {
+    u16 palette[108];
+    s8 color[18];
+} SideTable;
+
+typedef struct {
     u8 pad000[0x14C];
-    u8 unk_14C;
+    u8 index;
     u8 pad14D;
-    u16 unk_14E;
-    u16 unk_150;
-    u8 unk_152;
-    u8 unk_153;
-    Palette *unk_154;
-    Palette *unk_158;
+    u16 palette[2];
+    u8 color[2];
+    Palette *dest[2];
 } Screen;
 
-extern u16 D_800C5A60[];
-extern u16 D_800C5B4A[];
-extern s8 D_800C5B38[];
-extern s8 D_800C5C22[];
+extern SideTable D_800C5A60[2];
 
 Palette *func_8003AA28(u16);
 void func_8001F25C(s32, s32, s32);
@@ -28,19 +27,18 @@ void func_8001FA0C(void);
 
 void func_800B9010(Screen *screen) {
     Palette *pal;
-    s32 unused[2];
 
-    screen->unk_14E = D_800C5A60[screen->unk_14C];
-    screen->unk_150 = D_800C5B4A[screen->unk_14C];
-    pal = func_8003AA28(screen->unk_14E);
-    *screen->unk_154 = *pal;
-    func_8001F25C(0, D_800C5B38[screen->unk_14C], 0);
+    screen->palette[0] = D_800C5A60[0].palette[screen->index];
+    screen->palette[1] = D_800C5A60[1].palette[screen->index];
+    pal = func_8003AA28(screen->palette[0]);
+    *screen->dest[0] = *pal;
+    func_8001F25C(0, D_800C5A60[0].color[screen->index], 0);
     func_8001F2B4(0, pal);
-    pal = func_8003AA28(screen->unk_150);
-    *screen->unk_158 = *pal;
-    func_8001F25C(1, D_800C5C22[screen->unk_14C], 0);
+    pal = func_8003AA28(screen->palette[1]);
+    *screen->dest[1] = *pal;
+    func_8001F25C(1, D_800C5A60[1].color[screen->index], 0);
     func_8001F2B4(1, pal);
     func_8001FA0C();
-    screen->unk_152 = D_800C5B38[screen->unk_14C];
-    screen->unk_153 = D_800C5C22[screen->unk_14C];
+    screen->color[0] = D_800C5A60[0].color[screen->index];
+    screen->color[1] = D_800C5A60[1].color[screen->index];
 }

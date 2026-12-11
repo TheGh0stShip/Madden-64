@@ -127,14 +127,14 @@ functions = [
     { name = "func_800D04F4", vram = 0x800d04f4, size = 0xe0 }, # c
     { name = "func_800D05D4", vram = 0x800d05d4, size = 0x38 }, # c
     { name = "func_800D060C", vram = 0x800d060c, size = 0x6e0 }, # c
-    { name = "func_800D0CEC", vram = 0x800d0cec, size = 0x3a8 }, # c
-    { name = "func_800D1094", vram = 0x800d1094, size = 0x3e4 }, # c corrected late start
+    { name = "func_800D0CEC", vram = 0x800d0cec, size = 0x3a8 }, # c (original_inline_asm; agent20 batch9)
+    { name = "func_800D1094", vram = 0x800d1094, size = 0x3e4 }, # c (original_inline_asm; agent20 batch11)
     { name = "func_800D1478", vram = 0x800d1478, size = 0x3c4 }, # c
     { name = "func_800D183C", vram = 0x800d183c, size = 0xf0 }, # c
     { name = "func_800D192C", vram = 0x800d192c, size = 0x188 }, # c
     { name = "func_800D1AB4", vram = 0x800d1ab4, size = 0x1ec }, # leaf
     { name = "func_800D1CA0", vram = 0x800d1ca0, size = 0x8 }, # stub
-    { name = "func_800D1CA8", vram = 0x800d1ca8, size = 0x3c0 }, # c boundary-corrected
+    { name = "func_800D1CA8", vram = 0x800d1ca8, size = 0x3c0 }, # c (agent20 batch19)
     { name = "func_800D2068", vram = 0x800d2068, size = 0x34 }, # c
     { name = "func_800D20A0", vram = 0x800d20a0, size = 0x5b0 }, # c
     { name = "func_800D2650", vram = 0x800d2650, size = 0x14 }, # leaf

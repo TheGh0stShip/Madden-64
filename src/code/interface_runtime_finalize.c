@@ -70,7 +70,7 @@ extern void integer_vectors_submit(ObjectH1088 *, EntryH1088 *, EntryH1088 *);
 extern void resource_node_update(ObjectH1088 *);
 extern void audio_vectors_transform(SourceH1088 *, EntryH1088 *, VectorH1088 *);
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u32 D_8008A754;
 extern void *D_8008B654;
 

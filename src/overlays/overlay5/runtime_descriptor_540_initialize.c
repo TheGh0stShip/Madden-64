@@ -9,11 +9,11 @@ typedef struct RuntimeDescriptor {
 
 extern u8 D_800E73C8[];
 
-void func_800D5C1C(s32 start, RuntimeDescriptor *descriptor, void *table);
+void overlay5_runtime_object_construct(s32 start, RuntimeDescriptor *descriptor, void *table);
 
 void overlay5_runtime_descriptor_540_initialize(RuntimeDescriptor *descriptor) {
     descriptor->end = 0x548;
     descriptor->current = 0;
     descriptor->count = 0x14A;
-    func_800D5C1C(0x540, descriptor, D_800E73C8);
+    overlay5_runtime_object_construct(0x540, descriptor, D_800E73C8);
 }

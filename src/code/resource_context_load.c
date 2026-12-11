@@ -23,14 +23,17 @@ typedef struct ResourceTable {
     ResourceEntry *entries[32];
 } ResourceTable;
 
-typedef struct ResourceState {
-    u32 base;
-    u32 value8;
-    u32 valueC;
-} ResourceState;
-
 extern ResourceTable D_8007947C;
-extern ResourceState D_80069294;
+typedef struct ResourceGlobals {
+    u16 pending;
+    u16 owner;
+    void *index;
+    u8 *base;
+    void *table98;
+    void *table9C;
+} ResourceGlobals;
+
+extern ResourceGlobals D_8006928C;
 extern u32 D_800692AC;
 extern void func_80032F3C(s32 zero, void *source);
 
@@ -41,15 +44,15 @@ void resource_context_load(ResourceContext *context)
 
     D_8007947C = *(ResourceTable *)context->entries;
     D_800692AC = context->count;
-    D_80069294.value8 = context->value8;
-    D_80069294.valueC = context->valueC;
+    D_8006928C.table98 = (void *)context->value8;
+    D_8006928C.table9C = (void *)context->valueC;
     func_80032F3C(0, context->entries);
     func_80032F3C(0, context);
     if (D_800692AC != 0) {
         i = D_800692AC - 1;
         do {
             item = D_8007947C.entries[i]->item;
-            item->resolved = *(u32 *)((item->offset & 0xFFFC) + D_80069294.base) + D_80069294.base;
+            item->resolved = *(u32 *)((item->offset & 0xFFFC) + (u32)D_8006928C.base) + (u32)D_8006928C.base;
         } while (i-- != 0);
     }
 }

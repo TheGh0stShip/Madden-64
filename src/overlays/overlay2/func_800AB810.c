@@ -17,7 +17,7 @@ typedef struct Overlay2RuntimeAB810 {
     void *field44;
 } Overlay2RuntimeAB810;
 
-extern s16 D_800892B4;
+extern s16 D_800892B4[];
 extern s16 D_800BDF0C;
 extern u16 D_800C3A1C;
 extern s16 D_800C5016;
@@ -32,8 +32,8 @@ void func_800AB810(Overlay2ObjectAB810 *object) {
     Overlay2RuntimeAB810 *runtime;
     void *value;
 
-    D_800892B4 = D_800C5016;
-    func_80032F3C(0, *(void * volatile *)&object->field60);
+    D_800892B4[0] = D_800C5016;
+    func_80032F3C(0, object->field60);
     func_80032F3C(0, object->field64);
     func_80032F3C(0, object->field68);
 

@@ -8,26 +8,15 @@ typedef struct RangeEntry {
 
 typedef struct RangeTable {
     u8 pad00[0x18];
-    RangeEntry* entries;
+    u8 *data;
 } RangeTable;
 
-void func_80034768(RangeTable* table, s32 first_arg, s32 count_arg, u32 amount) {
-    u32 first = (u16)first_arg;
-    u32 last = first + (u16)count_arg - 1;
-    RangeEntry* entries = table->entries;
-    volatile RangeEntry* entry = (RangeEntry*)((u8*)entries + 4);
-    u32 entry_address;
-    u32 entry_offset;
+void func_80034768(RangeTable *table, u16 first, u16 count, u32 amount) {
+    RangeEntry *entries = (RangeEntry *)(table->data + 4);
+    u32 i = first;
+    u32 last = first + count - 1;
 
-    if (last >= first) {
-        entry_offset = first * sizeof(RangeEntry);
-        entry_address = entry_offset;
-        entry_address += (u32)entry;
-        entry = (volatile RangeEntry*)entry_address;
-        do {
-            entry->value += amount;
-            first++;
-            entry++;
-        } while (first <= last);
+    for (; i <= last; i++) {
+        entries[i].value += amount;
     }
 }

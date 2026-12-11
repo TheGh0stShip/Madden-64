@@ -8,34 +8,28 @@ typedef struct StateC6454 {
     u16 mode;
 } StateC6454;
 
-s32 func_800C6318(void);
-s32 func_800C61B8(s32 value);
+s32 overlay5_random_event_select(void);
+s16 func_800C61B8(s16 value);
 s32 func_800C63A8(s32 value);
 s32 func_80022538(u32 team, u32 roster, s32 first, s32 second);
 s32 func_80022638(u32 team, u32 roster, s32 value, u32 occurrence);
 
-s32 func_800C6454(StateC6454 *state, s16 value) {
-    s32 result;
-    s32 shifted;
-    s32 signed_result;
-    u8 unused[8];
+s16 func_800C6454(StateC6454 *state, s16 value) {
+    s16 handle;
 
     if (state->mode != 0) {
         if (state->mode == 1) {
-            result = func_800C6318();
+            handle = overlay5_random_event_select();
         } else {
-            result = func_800C61B8(value);
+            handle = func_800C61B8(value);
         }
-        shifted = result << 16;
-        signed_result = shifted >> 16;
-        if (shifted < 0) {
-            result = func_80022538(state->second_id, 3, result & 0x7FFF, 1);
+        if (handle & 0x8000) {
+            handle = func_80022538(state->second_id, 3, handle & 0x7FFF, 1);
         } else {
-            result = func_80022538(state->second_id, 16, signed_result, 0);
+            handle = func_80022538(state->second_id, 16, handle, 0);
         }
     } else {
-        result = func_800C63A8(value);
-        result = func_80022638(state->first_id, 6, (s16)result, 0);
+        handle = func_80022638(state->first_id, 6, (s16)func_800C63A8(value), 0);
     }
-    return (s16)result;
+    return handle;
 }

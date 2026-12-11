@@ -16,20 +16,15 @@ typedef struct {
 } SObj;
 
 extern SObj *D_80086178;
-extern u16 D_800876E2;
+extern s16 D_800876E0[3];
 extern SObj *D_80087B54;
 
 void func_800C7FFC(void) {
     if (D_80086178->unk14 & 1) {
-        do {
-            D_80087B54->unk14 |= 1;
-            D_80087B54->unk1C = D_80086178->unk1C;
-            D_80087B54->unk20 = D_80086178->unk20;
-        } while (0);
-        {
-            u16 value = D_800876E2;
-            D_80087B54->unk8->unk12 = value + 0x400;
-        }
+        D_80087B54->unk14 |= 1;
+        D_80087B54->unk1C = D_80086178->unk1C;
+        D_80087B54->unk20 = D_80086178->unk20;
+        D_80087B54->unk8->unk12 = D_800876E0[1] + 0x400;
     } else {
         D_80087B54->unk14 &= ~1;
     }

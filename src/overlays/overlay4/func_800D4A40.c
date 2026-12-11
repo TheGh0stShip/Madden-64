@@ -25,7 +25,7 @@ typedef struct {
     s32 unk_34;
 } Game;
 
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern Game *D_80086178;
 extern u8 D_80074824[];
 

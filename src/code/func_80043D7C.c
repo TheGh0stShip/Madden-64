@@ -5,7 +5,7 @@ typedef struct MenuResourceState {
     u32 state;
 } MenuResourceState;
 
-extern volatile u16 D_8008AFD4;
+extern u16 D_8008AFD4;
 extern u32 D_8007A564;
 extern u8 display_command_process[];
 extern u32 D_8007A558[];
@@ -30,9 +30,8 @@ void func_80043D7C(MenuResourceState *state, void *source)
 
     if (D_8007A564 != current) {
         func_80008F30(source, display_command_process, state, 200);
-        current = D_8008AFD4;
-        D_8007A560 = D_8007A558[current];
-        D_8007A9A0 = D_8007A998[current];
+        D_8007A560 = D_8007A558[D_8008AFD4];
+        D_8007A9A0 = D_8007A998[D_8008AFD4];
         func_8004291C();
         D_8007A9B4 = 0;
         D_8007A564 = D_8008AFD4;

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct {
-    volatile u8 count;
+    u8 count;
     u8 pad01[0x9C1];
     s16 lists[2][0x75];
 } Roster;

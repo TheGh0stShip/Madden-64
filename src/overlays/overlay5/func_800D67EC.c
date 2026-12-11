@@ -28,20 +28,13 @@ void func_800D67EC(void *object, s16 mode) {
     RequestD67EC request;
     s32 status;
     void *resource;
-    s32 type;
-    s32 check;
-    s32 one;
     u16 i;
 
-    check = mode;
-    one = 1;
-    do {
-        type = 0x23;
-        if (check == one) {
-            type = 0x29;
-        }
-    } while (0);
-    func_8003CE88(type, 0x69, 0x10);
+    if (mode == 1) {
+        func_8003CE88(0x29, 0x69, 0x10);
+    } else {
+        func_8003CE88(0x23, 0x69, 0x10);
+    }
     values[0] = 9;
     for (i = 1; i < 10; i++) {
         values[i] = 0;
@@ -61,11 +54,11 @@ void func_800D67EC(void *object, s16 mode) {
         }
         func_80030C74(&status);
     }
-    type = 0x23;
     if (mode == 1) {
-        type = 0x29;
+        func_8003CE88(0x29, 0x69, 0x10);
+    } else {
+        func_8003CE88(0x23, 0x69, 0x10);
     }
-    func_8003CE88(type, 0x69, 0x10);
     func_8000D874(D_80087AA8, resource);
     func_8000D834(D_8008931C, resource);
     func_8003E23C(values);

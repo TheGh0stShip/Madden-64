@@ -19,7 +19,7 @@ extern s32 D_80087A64;
 extern u16 D_80087A90;
 extern s32 D_800892C4;
 extern s32 D_8008931C;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_800934B0;
 
 void func_80097AE0(s32 arg0) {

@@ -35,13 +35,13 @@ extern u8 D_8008B358;
 extern u8 D_80072198[];
 
 void func_800D5E0C(DispatchNode *, void *, u8, DispatchFlags *);
-void func_800D5DA0(DispatchObject *);
+void overlay5_runtime_event_stop(DispatchObject *);
 void func_800DF72C(void);
 s32 func_800E0124(DispatchRoot *root);
-void func_800DB44C(void *, s32 *, s32 *, s32 *);
-s32 func_800E0138(s32);
-void func_800DD514(void *);
-void func_800DD4B8(void);
+void overlay5_record_extents_get(void *, s32 *, s32 *, s32 *);
+s32 overlay5_linked_index_get(s32);
+void overlay5_resource_enqueue(void *);
+void overlay5_runtime_stack_advance(void);
 
 void func_800CC7A0(void *arg, s32 unused, s16 state) {
     DispatchObject *object = arg;
@@ -66,21 +66,21 @@ void func_800CC7A0(void *arg, s32 unused, s16 state) {
             object->runtime->flags |= 1;
             break;
         case 12:
-            func_800D5DA0(object);
+            overlay5_runtime_event_stop(object);
             break;
         case 8:
             func_800DF72C();
             level = object->root->next;
             extent = level->extent->next;
             row = func_800E0124(object->root);
-            func_800DB44C(extent, &first, &second, &third);
+            overlay5_record_extents_get(extent, &first, &second, &third);
             D_800892B0 = 0;
-            D_8008B358 = choices[second * 4 + func_800E0138(row)];
-            func_800DD514(D_80072198);
+            D_8008B358 = choices[second * 4 + overlay5_linked_index_get(row)];
+            overlay5_resource_enqueue(D_80072198);
             break;
         case 28:
             func_800DF72C();
-            func_800DD4B8();
+            overlay5_runtime_stack_advance();
             break;
     }
 }

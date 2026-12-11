@@ -22,7 +22,7 @@ typedef struct {
     s32 unk_9C;
 } Obj;
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 void func_800C16A0(Obj *, s32);
 
 s32 func_800D32B8(Obj *arg0) {

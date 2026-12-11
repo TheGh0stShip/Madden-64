@@ -12,7 +12,7 @@ extern void func_800E1A84(Obj *, Msg *);
 extern void func_800E1C98(void);
 extern s32 D_80080C10;
 extern s16 D_800894FC;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s16 (*D_80069E40[])(Obj *, u16);
 
 s32 func_800DBCA8(Obj *arg0) {

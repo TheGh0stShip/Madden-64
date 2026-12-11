@@ -6,7 +6,7 @@ typedef struct Obj {
     u8 pad2[0x65 - 0x2A]; u8 x65; u8 pad3[0x8C - 0x66]; s32 x8C;
 } Obj;
 
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 s32 func_800C0018(Obj *, s32, s32);
 s32 func_800C0C8C(Obj *, s32);
 

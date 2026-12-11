@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_800E2A5C(void* object, s16 index, u16 enabled);
+extern void overlay5_packed_bit_set(void* object, s16 index, u16 enabled);
 
 void func_800E2AC4(void* object, s16 index, s32 count, s32 bits) {
     s16 remaining = count - 1;
@@ -12,7 +12,7 @@ void func_800E2AC4(void* object, s16 index, s32 count, s32 bits) {
             if (current == 0) {
                 break;
             }
-            func_800E2A5C(object, index, bits & 1);
+            overlay5_packed_bit_set(object, index, bits & 1);
             bits = current >> 1;
             index++;
         } while (remaining-- != 0);

@@ -30,26 +30,19 @@ void func_80030050(void) {
 
         D_80089528 = -1;
         remaining = node->timer;
-        if (remaining >= 31) {
+        if (remaining > 30) {
             remaining = 30;
         }
-        if (remaining == 0) {
-            goto clear_record;
-        }
-        node->counter = node->initial_counter;
-inner_loop:
-        if (D_80089528 != -1) {
-            *(volatile s16*)&node->timer = 0;
-            goto advance_record;
-        }
-        node->callback(node);
-        remaining--;
         if (remaining != 0) {
-            goto inner_loop;
+            node->counter = node->initial_counter;
+            for (; remaining != 0; remaining--) {
+                if (D_80089528 != -1) {
+                    break;
+                }
+                node->callback(node);
+            }
         }
-clear_record:
         node->timer = 0;
-advance_record:
         node = next;
     }
 }

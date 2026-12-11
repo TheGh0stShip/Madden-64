@@ -94,7 +94,7 @@ extern s32 D_800893A8;
 extern s32 D_800893AC;
 extern void *D_8008A058;
 extern u16 D_8008A5B2;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s32 func_8000C8EC(s32 handle);
 s32 func_8000D740(s32, s32, Request *);

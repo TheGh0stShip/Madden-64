@@ -34,12 +34,12 @@ extern s16 D_800BDF0C;
 extern WorkDA598 *func_800DD634(void);
 extern void func_8000D874(void *a, void *b);
 extern void func_8000D834(void *a, void *b);
-extern void func_800DD788(s32 value);
+extern void overlay5_indexed_resource_release(s32 value);
 extern u16 func_80016FD4(void);
 extern void func_80035F88(u16 value, s32 amount);
 extern void func_80017C24(void *value);
 extern void func_800D628C(StateDA598 *state);
-extern void func_800D57CC(void);
+extern void overlay5_runtime_resource_arrays_clear(void);
 extern void func_80032F3C(s32 zero, void *value);
 extern s16 func_80028A58(u16 id);
 
@@ -52,7 +52,7 @@ void func_800DA598(void *arg) {
 
     func_8000D874(D_80087AA8, value);
     func_8000D834(D_8008931C, value);
-    func_800DD788(0x12);
+    overlay5_indexed_resource_release(0x12);
     current = state;
     if (D_800E6C34 != one) {
         func_80035F88(func_80016FD4(), 0x48);
@@ -64,7 +64,7 @@ void func_800DA598(void *arg) {
     }
     work->field48 = 0;
     func_800D628C(current);
-    func_800D57CC();
+    overlay5_runtime_resource_arrays_clear();
     work->field44 = 0;
     func_80032F3C(0, current->field6C);
     func_80032F3C(0, current->field70);

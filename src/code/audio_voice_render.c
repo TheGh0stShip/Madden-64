@@ -22,7 +22,7 @@ extern s32 D_800734F8;
 extern s32 D_80086CB8;
 extern VoiceRecord *D_80087B6C;
 extern s32 D_800880A4;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern void func_8003D2D4(s32 index, s32 value);
 
 void audio_voice_render(void)

@@ -62,16 +62,13 @@ void func_800DA6B4(u16 arg0, DA6B4State *state) {
         if (D_800E6C34 == 2) {
             value = func_8003FA40(team, arg0, 0);
             record = func_8003ACA0(team, func_8003FA40(team, arg0, 2));
+            D_800E7A90 = record->unk25 | (record->unk24 << 8);
         } else {
             value = func_8003FA40(team, arg0, 0);
             record = func_8003AA28(func_8003FA40(team, arg0, 2));
+            D_800E7A90 = record->unk25 | (record->unk24 << 8);
         }
-        D_800E7A90 = record->unk25 | (record->unk24 << 8);
-        if (D_800E6C34 == 2) {
-            func_8001F5A4(0, record, value);
-        } else {
-            func_8001F5A4(0, record, value);
-        }
+        func_8001F5A4(0, record, value);
         overlay5_indexed_assignment_update(D_800E7A90, 0);
         func_800167FC(record->unk0D, buf);
         text->unk04 = buf;

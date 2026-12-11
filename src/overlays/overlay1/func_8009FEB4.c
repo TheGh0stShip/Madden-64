@@ -51,7 +51,7 @@ extern Camera *D_80086178;
 extern Object *D_800876CC;
 extern s32 D_80087B60;
 extern Object *D_8008A054;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 u16 func_800B8C90(Controller *, u16);
 s16 func_800B9208(Vec3i *);

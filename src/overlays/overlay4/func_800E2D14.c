@@ -68,7 +68,7 @@ extern u32 D_8007A1D4;
 extern Stadium *D_800861B8[];
 extern u16 D_8008712C;
 extern u16 D_8008794A;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u16 D_8008AFD4;
 
 void func_8003D464(s32 handle);

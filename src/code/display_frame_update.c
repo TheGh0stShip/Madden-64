@@ -34,7 +34,7 @@ typedef struct DisplayCommand {
 } DisplayCommand;
 
 extern TransformWords D_8000300C;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u32 stream_position_resolve(void *stream, u32 **result, u32 *secondary, u32 position, u16 step);
 extern void display_command_finalize(DisplayCommand *command, u32 *x, u32 y, u8 mode, u8 flags);
 extern void func_8002CAD0(void);

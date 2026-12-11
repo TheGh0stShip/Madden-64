@@ -1,12 +1,17 @@
 #include "types.h"
-/* Field access at a byte offset from a base whose layout is not yet named. */
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 #ifndef NULL
 #define NULL 0
 #endif
-extern u8 D_80082DBC[];
-extern u8 D_80082DC1[];
+/* Per-team 0x214C-byte records, viewed from their field at 0x80082DBC. */
+typedef struct TeamAudioState {
+    u8 *mode_flags;     /* 0x00 */
+    u8 pad04;
+    u8 sequence;        /* 0x05 */
+    u8 pad06[0x214C - 6];
+} TeamAudioState;
+
+extern TeamAudioState D_80082DBC[];
 
 extern s32 func_800393E0(u8 value);
 s32 func_800A365C(s32);                     /* extern */
@@ -117,7 +122,7 @@ void audio_sequence_process(void) {
         D_80082DB4[0].stats = D_80088094 + (D_80082DB4[0].mode * 0x28);
         D_80082DB4[1].roster = D_80087894 + (D_80082DB4[1].mode * 0x84);
         D_80082DB4[1].stats = D_80088094 + (D_80082DB4[1].mode * 0x28);
-    } else if ((s16)func_800393E0(M2C_FIELD((s8 *)&D_80082DC1 + (D_80088AE4 * 0x214C), u8 *, 0)) == 0) {
+    } else if ((s16)func_800393E0(D_80082DBC[D_80088AE4].sequence) == 0) {
         temp_v1 = D_80088AE4;
         D_80082DB4[temp_v1].roster = (s32) (D_80087894 + (D_80082DB4[temp_v1].mode * 0x84));
         D_80082DB4[temp_v1].stats = (s32) (D_80088094 + (D_80082DB4[temp_v1].mode * 0x28));
@@ -172,7 +177,7 @@ void audio_sequence_process(void) {
             D_800876D0 = 9 - info[1];
         }
     }
-    if ((s16)func_800393E0(M2C_FIELD((s8 *)&D_80082DC1 + (D_80088AE4 * 0x214C), u8 *, 0)) != 0 && (D_8006B7AA & 0x2000)) {
+    if ((s16)func_800393E0(D_80082DBC[D_80088AE4].sequence) != 0 && (D_8006B7AA & 0x2000)) {
         switch (func_800DEC38()) {
         case 3:
             if (D_80072E08[D_80082DB4[D_80088AE4].mode].ptr != &D_8006B190) {
@@ -210,7 +215,7 @@ void audio_sequence_process(void) {
             break;
         }
     }
-    if ((*M2C_FIELD((s8 *)&D_80082DBC + (D_80088AE4 * 0x214C), u8 **, 0) & 0x60) == 0x60) {
+    if ((*D_80082DBC[D_80088AE4].mode_flags & 0x60) == 0x60) {
         if (D_80089320 != -1) {
             temp_a0_7 = D_80080C10 | 0x100;
             D_80080C10 = temp_a0_7;

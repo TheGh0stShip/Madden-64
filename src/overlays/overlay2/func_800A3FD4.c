@@ -52,8 +52,6 @@ void func_80035F88(u16, s32);
 void func_800A3FD4(s32 side, Music *m) {
     Obj *obj = func_800DD634();
     s32 h;
-    s32 value;
-    Sub *sub;
 
     if (m->cur[side] == m->want[side]) {
         if (func_800364E4(D_80084F40, m->cur[side]) < 0) {
@@ -63,16 +61,11 @@ void func_800A3FD4(s32 side, Music *m) {
                     return;
                 }
                 if (side != 0) {
-                    sub = m->unk74;
+                    m->req.data = m->unk74->unk08;
                 } else {
-                    sub = m->unk50;
+                    m->req.data = m->unk50->unk08;
                 }
-                do {
-                    value = sub->unk08;
-                    m->req.data = value;
-                } while (0);
-                value = 0x18;
-                m->req.size = value;
+                m->req.size = 0x18;
                 m->req.id = m->cur[side];
                 m->handle[side] = func_8000D8DC(0, &m->req);
                 func_80016FE4(m->handle[side]);

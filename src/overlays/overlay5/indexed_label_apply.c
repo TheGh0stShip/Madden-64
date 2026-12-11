@@ -7,7 +7,7 @@ typedef struct IndexedLabelBuffer {
 
 extern char D_80002234[];
 extern char D_800C2EE0[];
-extern void func_800E2068(const char* name, IndexedLabelBuffer* buffer, s32 mode);
+extern void overlay5_data_record_copy_verified(const char* name, IndexedLabelBuffer* buffer, s32 mode);
 extern void* func_8003AA28(u16 value);
 extern void func_8002E65C(void* object, void* value);
 
@@ -15,7 +15,7 @@ void func_800D8B74(u16 index, void* object) {
     IndexedLabelBuffer buffer;
     s16 value;
 
-    func_800E2068(D_80002234, &buffer, 0);
+    overlay5_data_record_copy_verified(D_80002234, &buffer, 0);
     value = buffer.values[index];
     if (value & 0x8000) {
         func_8002E65C(object, D_800C2EE0);

@@ -30,7 +30,7 @@ extern void func_8002950C(u8, u8, s32, s8);
 extern u8 func_800297FC(Rec *);
 extern void func_80041DD4(s32, s32, s32);
 extern void func_80041E54(s32);
-extern void func_800AD5D0(s32, s32, Rec *, Rec *);
+extern void func_800AD5D0(s32, s16, Rec *, Rec *);
 extern void func_800AD77C(s32);
 extern s32 func_800B932C(s16, s16);
 extern Event *func_800C6010(u16);
@@ -65,7 +65,6 @@ void gameplay_event_dispatch(u16 count, s32 end) {
     s16 d;
     s32 v;
     s32 r;
-    u8 ct;
 
     func_800AD77C(0);
     D_800892A4[0] = 0;
@@ -98,7 +97,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
                 D_800892A4[2] = func_800297FC(cur);
                 D_800892A4[3] = 0xFF;
             }
-            do { do { do { state = 0x1E; } while (0); } while (0); } while (0);
+            state = 0x1E;
             break;
         case 15:
             cur = ev->rec;
@@ -114,7 +113,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
         case 13:
             cur = ev->rec;
             start = ev->pos;
-            do { do { do { state = 0; } while (0); } while (0); } while (0);
+            state = 0;
             break;
         case 19:
             if (cur != 0) {
@@ -136,7 +135,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
                 }
                 func_80025794(cur->team, cur->slot, 0xC, 1);
             }
-            do { do { do { state = 0x7FFF; } while (0); } while (0); } while (0);
+            state = 0x7FFF;
             start = ev->pos;
             mode = 1;
             sp44 = 0;
@@ -149,7 +148,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
             func_80025794(cur->team, cur->slot, 7, 1);
             func_80025944(cur->team, 3, 1);
             cur = ev->rec;
-            do { do { do { state = 0x30; } while (0); } while (0); } while (0);
+            state = 0x30;
             func_80025794(cur->team, cur->slot, 0x14, 1);
             func_800AD5D0(4, 0, cur, prev);
             start = ev->pos;
@@ -170,18 +169,12 @@ void gameplay_event_dispatch(u16 count, s32 end) {
             start = ev->pos;
             if (cur != 0) {
                 func_800AD5D0(0x12, 0, cur, ev->rec);
+            } else if (D_80080C10 & 1) {
+                func_800AD5D0(0x12, 0, D_80085040[D_800886E0][0], ev->rec);
             } else {
-                s32 t;
-                Rec *next;
-                if (D_80080C10 & 1) {
-                    t = D_800886E0;
-                } else {
-                    t = D_80088AE4;
-                }
-                next = *(Rec * volatile *)&ev->rec;
-                func_800AD5D0(0x12, 0, D_80085040[t][0], next);
+                func_800AD5D0(0x12, 0, D_80085040[D_80088AE4][0], ev->rec);
             }
-            do { do { do { state = 0x16; } while (0); } while (0); } while (0);
+            state = 0x16;
             cur = ev->rec;
             func_80025794(cur->team, cur->slot, 0x16, 1);
             if (sp44 != 0) {
@@ -190,7 +183,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
             break;
         case 4:
             cur = ev->rec;
-            do { do { do { state = 0x8000; } while (0); } while (0); } while (0);
+            state = 0x8000;
             break;
         case 6:
             func_80025794(cur->team, cur->slot, 4, 1);
@@ -200,7 +193,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
         case 8:
             cur = ev->rec;
             if ((u16)state == 0x8000) {
-                do { do { do { state = 0xA; } while (0); } while (0); } while (0);
+                state = 0xA;
             }
             break;
         case 10:
@@ -237,13 +230,13 @@ void gameplay_event_dispatch(u16 count, s32 end) {
                     } else {
                         func_800AD5D0(0x15, 0, cur, 0);
                     }
-                    do { do { do { state = 0x32; } while (0); } while (0); } while (0);
+                    state = 0x32;
                     mode = 3;
                 }
             }
             break;
         case 23:
-            do { do { do { state = 0; } while (0); } while (0); } while (0);
+            state = 0;
             func_800AD5D0(9, 0, prev, 0);
             D_800892A4[0] = 2;
             D_800892A4[1] = 0;
@@ -263,16 +256,16 @@ void gameplay_event_dispatch(u16 count, s32 end) {
             }
             break;
         case 16:
-            do { do { do { state = 0; } while (0); } while (0); } while (0);
+            state = 0;
             if (D_80089320 == 0) {
                 func_80025794(cur->team, cur->slot, 0x1B, 1);
                 func_800AD5D0(5, 0, cur, 0);
             } else {
                 s32 v = func_800278D8(start, D_80085E5C);
                 func_80025794(cur->team, cur->slot, 0x18, 1);
-                do { do { func_80025794(cur->team, cur->slot, 0x28, v); } while (0); } while (0);
-                do { do { func_800AD5D0(7, v, cur, 0); } while (0); } while (0);
-                { s16 r; do { r = func_800278D8(start, D_80085E5C); } while (0); func_8002950C(ID(cur), 0xFF, 7, r); }
+                func_80025794(cur->team, cur->slot, 0x28, v);
+                func_800AD5D0(7, v, cur, 0);
+                func_8002950C(ID(cur), 0xFF, 7, func_800278D8(start, D_80085E5C));
                 D_800892A4[0] = 7;
                 D_800892A4[1] = v;
                 D_800892A4[2] = func_800297FC(cur);
@@ -313,11 +306,11 @@ void gameplay_event_dispatch(u16 count, s32 end) {
                 }
                 if ((u16)state == 0x25 && ev->pos < -0x320 && D_80087AF0 >= 0) {
                     func_800AD5D0(0xD, 0x7FFF, 0, 0);
-                    do { do { do { state = 0x7FFF; } while (0); } while (0); } while (0);
+                    state = 0x7FFF;
                 }
                 if ((u16)state == 0x22 && ev->pos < -0x320 && D_80087AF0 >= 0) {
                     func_800AD5D0(0xE, 0x7FFF, 0, 0);
-                    do { do { do { state = 0x7FFF; } while (0); } while (0); } while (0);
+                    state = 0x7FFF;
                 }
             } else if (ev->kind != 3) {
                 sp44 = ev->rec;
@@ -328,7 +321,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
         case 12:
             if (ev->rec != 0) {
                 func_800AD5D0(0xE, 0x7FFF, cur, 0);
-                do { do { do { state = 0x7FFF; } while (0); } while (0); } while (0);
+                state = 0x7FFF;
             } else {
                 func_800AD5D0(0xE, func_800278D8(ev->pos, start), cur, 0);
                 state = 0x7FFF;
@@ -340,10 +333,10 @@ void gameplay_event_dispatch(u16 count, s32 end) {
                 func_800AD5D0(4, 0x7FFF, cur, prev);
             } else if ((u16)state == 0x16 && mode == 1) {
             } else {
-                do { do { do { state = 0; } while (0); } while (0); } while (0);
+                state = 0;
                 if (ev->rec != 0) {
                     func_800AD5D0(0xD, 0x7FFF, 0, 0);
-                    do { do { do { state = 0x7FFF; } while (0); } while (0); } while (0);
+                    state = 0x7FFF;
                 } else {
                     if (start < ev->pos) {
                         func_80027C3C(cur, func_800278D8(start, ev->pos));
@@ -389,11 +382,11 @@ void gameplay_event_dispatch(u16 count, s32 end) {
             }
             if ((u16)state == 0x25 && ev->pos < -0x320 && D_80087AF0 >= 0) {
                 func_800AD5D0(0xD, 0x7FFF, 0, 0);
-                do { do { do { state = 0x7FFF; } while (0); } while (0); } while (0);
+                state = 0x7FFF;
             }
             if ((u16)state == 0x22 && ev->pos < -0x320 && D_80087AF0 >= 0) {
                 func_800AD5D0(0xE, 0x7FFF, 0, 0);
-                do { do { do { state = 0x7FFF; } while (0); } while (0); } while (0);
+                state = 0x7FFF;
             }
             break;
         case 31:
@@ -421,7 +414,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
                     func_80041DD4(0x3A, 0xE, 0xB4);
                 }
             }
-            do { do { do { state = 0; } while (0); } while (0); } while (0);
+            state = 0;
             cur = 0;
             break;
         case 2:
@@ -438,13 +431,13 @@ void gameplay_event_dispatch(u16 count, s32 end) {
             func_80025794(cur->team, cur->slot, 0xB, 1);
             switch (mode) {
             case 1:
-                { s16 r; do { r = func_800278D8(start, (s16)end); } while (0); func_8002950C(ID(cur), 0xFF, 5, r); }
+                func_8002950C(ID(cur), 0xFF, 5, func_800278D8(start, (s16)end));
                 break;
             case 2:
-                { s16 r; do { r = func_800278D8(start, (s16)end); } while (0); func_8002950C(ID(cur), 0xFF, 6, r); }
+                func_8002950C(ID(cur), 0xFF, 6, func_800278D8(start, (s16)end));
                 break;
             default:
-                { s16 r; do { r = func_800278D8(start, (s16)end); } while (0); func_8002950C(ID(cur), 0xFF, 1, r); }
+                func_8002950C(ID(cur), 0xFF, 1, func_800278D8(start, (s16)end));
                 break;
             }
         }
@@ -452,7 +445,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
         break;
     case 0x30:
         if ((s16)end >= 0x320) {
-            { s16 r; do { r = func_800278D8(start, (s16)end); } while (0); func_8002950C(ID(cur), 0xFF, 6, r); }
+            func_8002950C(ID(cur), 0xFF, 6, func_800278D8(start, (s16)end));
         }
         func_800AD5D0(1, (s16)(end - start), cur, 0);
         break;
@@ -471,11 +464,11 @@ void gameplay_event_dispatch(u16 count, s32 end) {
         }
         if ((s16)end >= 0x320) {
             if (mode != 0) {
-                { s16 r; do { r = func_800278D8(start, (s16)end); } while (0); func_8002950C(ID(cur), 0xFF, 5, r); }
+                func_8002950C(ID(cur), 0xFF, 5, func_800278D8(start, (s16)end));
             } else if (D_80082DC0[team][0] == 2) {
-                { s16 r; do { r = func_800278D8(start, (s16)end); } while (0); func_8002950C(ID(cur), 0xFF, 0xA, r); }
+                func_8002950C(ID(cur), 0xFF, 0xA, func_800278D8(start, (s16)end));
             } else {
-                { s16 r; do { r = func_800278D8(start, (s16)end); } while (0); func_8002950C(ID(cur), 0xFF, 0xB, r); }
+                func_8002950C(ID(cur), 0xFF, 0xB, func_800278D8(start, (s16)end));
             }
         }
         break;
@@ -494,7 +487,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
         func_800AD5D0(0xD, (s16)(end - start), 0, cur);
         if ((s16)end >= 0x320) {
             func_80025794(cur->team, cur->slot, 0x26, 1);
-            { s16 r; do { r = func_800278D8(start, (s16)end); } while (0); func_8002950C(ID(cur), 0xFF, 4, r); }
+            func_8002950C(ID(cur), 0xFF, 4, func_800278D8(start, (s16)end));
         }
         break;
     case 0x22:
@@ -502,7 +495,7 @@ void gameplay_event_dispatch(u16 count, s32 end) {
         func_800AD5D0(0xE, (s16)(end - start), 0, cur);
         if ((s16)end >= 0x320) {
             func_80025794(cur->team, cur->slot, 0x23, 1);
-            { s16 r; do { r = func_800278D8(start, (s16)end); } while (0); func_8002950C(ID(cur), 0xFF, 3, r); }
+            func_8002950C(ID(cur), 0xFF, 3, func_800278D8(start, (s16)end));
         }
         break;
     case 0x32:

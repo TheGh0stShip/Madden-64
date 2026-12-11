@@ -27,7 +27,7 @@ extern void (*D_80071904[])(void);
 extern s32 D_8007A24C;
 extern Cam *D_8008794C;
 extern s16 D_80087B5C;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s16 D_8008A644;
 extern u16 D_8008A648;
 extern u16 D_8008A664[];

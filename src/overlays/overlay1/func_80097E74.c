@@ -11,7 +11,7 @@ extern Handler *D_80086A2C;
 extern s32 D_80087A64;
 extern s32 D_80088090;
 extern s32 D_80089490[];
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_8000BF08(void);
 void func_8000DC7C(s32);

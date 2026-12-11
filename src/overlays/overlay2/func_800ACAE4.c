@@ -1,12 +1,12 @@
-#include "m2c.h"
+#include "types.h"
 
-M2C_UNK func_80092B98();                            /* extern */
-M2C_UNK func_80094028();                            /* extern */
-M2C_UNK func_80094080();                            /* extern */
+void func_80092B98(void);
+void func_80094028(void);
+void func_80094080(void);
 s32 func_800ACFA4();                             /* extern */
-M2C_UNK func_800E1418();                     /* extern */
+void func_800E1418(s32);
 s16 func_800E154C();                             /* extern */
-M2C_UNK func_800E1F28();                            /* extern */
+void func_800E1F28(void);
 extern s16 D_80084F6C;
 
 s32 func_800ACAE4(void) {

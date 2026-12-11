@@ -18,7 +18,7 @@ typedef struct {
 
 extern u16 D_8006A7C0[];
 extern void (*D_8006A740[])(Object *);
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_8000B7A4(Model *, u16);
 void func_8000C9AC(Model *, void *);

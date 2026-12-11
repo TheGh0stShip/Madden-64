@@ -42,7 +42,7 @@ extern s16 D_80088AE4;
 extern s16 D_800894FC;
 extern Object *D_8008A058;
 extern u16 D_8008A5B2;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s32 func_800D2378(Object *object) {
     Message message;

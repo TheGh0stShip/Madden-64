@@ -43,7 +43,7 @@ extern MenuObject *D_8008A058;
 extern s32 D_80087A70;
 extern s32 D_80087A74;
 extern u16 D_80080C08;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern MenuPosition *D_80086178;
 extern s16 D_80086CB2;
 

@@ -14,7 +14,7 @@ typedef struct C651CState {
 
 void func_800259E4(u16, s32, s32);
 void func_80025A4C(u16, u16, s32, s32);
-void func_800C6170(C651CState *);
+void overlay5_runtime_sequence_prepare(C651CState *);
 u16 func_800C6454(C651CState *, s16);
 u16 func_80031A1C(s32);
 u16 func_80022188(u16, s32, u16);
@@ -36,7 +36,7 @@ s32 func_800C651C(C651CState *state, s16 amount, s32 kind) {
 
     state->secondary -= delta;
     if (state->position < -60) {
-        func_800C6170(state);
+        overlay5_runtime_sequence_prepare(state);
         if (state->triggered != 0) {
             func_800259E4(state->first_id, 16, 1);
             func_800259E4(state->second_id, 19, 1);

@@ -42,7 +42,7 @@ extern Sub *D_80086178;
 extern s32 D_8008793C;
 extern u16 D_80089320;
 extern s16 D_800894FC;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 u16 func_80031A1C(s32);
 void func_800B9274(s16, Vec *, s32);

@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "types.h"
 
 typedef struct { u16 pad; u16 id; } Entry;
 typedef struct { s32 pad[3]; s32 unkC; } Node;

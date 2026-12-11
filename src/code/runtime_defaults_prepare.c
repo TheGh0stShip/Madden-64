@@ -3,7 +3,7 @@
 extern void* D_80071310;
 
 void func_8002EA24(void) {
-    volatile u16 values[4];
+    u16 values[4];
 
     if (D_80071310 != 0) {
         values[0] = 0x3D0;

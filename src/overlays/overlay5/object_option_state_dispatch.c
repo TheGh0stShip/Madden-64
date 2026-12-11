@@ -15,11 +15,11 @@ extern u8 OPTION_ACTIVE;
 extern u8 CURRENT_OPTION;
 extern u8 OPTION_RESOURCE[];
 void func_800D5E0C(OptionLevel *, void *, u8, OptionFlags *);
-void func_800D5DA0(OptionObject *);
+void overlay5_runtime_event_stop(OptionObject *);
 void func_800DF72C(void);
-void func_800DB44C(void *, s32 *, s32 *, s32 *);
-void func_800DD514(void *);
-void func_800DD4B8(void);
+void overlay5_record_extents_get(void *, s32 *, s32 *, s32 *);
+void overlay5_resource_enqueue(void *);
+void overlay5_runtime_stack_advance(void);
 
 void overlay5_object_option_state_dispatch(OptionObject *object, s32 unused, s16 state) {
     u8 options[8] = { 3, 16, 17, 18, 15, 5, 4, 6 };
@@ -37,19 +37,19 @@ void overlay5_object_option_state_dispatch(OptionObject *object, s32 unused, s16
             object->runtime->flags |= 1;
             break;
         case 12:
-            func_800D5DA0(object);
+            overlay5_runtime_event_stop(object);
             break;
         case 8:
             func_800DF72C();
             level = object->root->next;
-            func_800DB44C(level->extent->next, &left, &value, &right);
+            overlay5_record_extents_get(level->extent->next, &left, &value, &right);
             OPTION_ACTIVE = 1;
             CURRENT_OPTION = option_ptr[value];
-            func_800DD514(OPTION_RESOURCE);
+            overlay5_resource_enqueue(OPTION_RESOURCE);
             break;
         case 28:
             func_800DF72C();
-            func_800DD4B8();
+            overlay5_runtime_stack_advance();
             break;
     }
 }

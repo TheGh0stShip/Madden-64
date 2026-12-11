@@ -5,16 +5,16 @@ typedef struct RuntimeIndexRecord {
 } RuntimeIndexRecord;
 
 extern RuntimeIndexRecord D_80085860[];
-extern void func_800E2438(s32 index);
-extern void func_800E2354(void);
+extern void overlay5_runtime_system_initialize(s32 index);
+extern void overlay5_runtime_selected_record_process(void);
 extern s32 func_8004A0A8(RuntimeIndexRecord* record, u32* value);
 extern void func_800E2480(void);
 
 u32 func_800E14D0(s32 index) {
     u32 value;
 
-    func_800E2438(index);
-    func_800E2354();
+    overlay5_runtime_system_initialize(index);
+    overlay5_runtime_selected_record_process();
     index <<= 16;
     index >>= 16;
     if (func_8004A0A8(&D_80085860[index], &value) == 1) {

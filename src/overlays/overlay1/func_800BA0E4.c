@@ -15,7 +15,7 @@ typedef struct {
 
 extern SeqTable *D_800718E8;
 extern u16 D_80087AC4;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s16 D_8008AF80;
 extern u16 D_8008AFD2;
 

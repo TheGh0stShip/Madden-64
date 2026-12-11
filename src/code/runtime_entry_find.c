@@ -1,35 +1,25 @@
 #include "types.h"
 
+typedef struct RuntimeEntry {
+    u8 unk0[0x0A];
+    u16 result;
+    u8 unkC;
+    u8 key;
+    u8 unkE[0x06];
+} RuntimeEntry;
+
 extern u8 D_800724DA;
-extern u8 *volatile D_800724DC;
+extern RuntimeEntry *D_800724DC;
 
 u32 runtime_entry_find(u32 value, s16 *index_out)
 {
-    u32 key;
-    u32 masked;
-    u32 index;
-    u32 offset;
-    u32 count = D_800724DA;
-    volatile u64 unused;
+    u32 i;
 
-    index = 0;
-    if (count != 0) {
-        masked = value & 0xFF00;
-        key = masked >> 8;
-        offset = 0;
-        do {
-            u8 *entry = (u8 *)(offset + (u32)D_800724DC);
-
-            if (entry[0x0D] == key) {
-                u8 *found;
-
-                *index_out = index;
-                found = (u8 *)(offset + (u32)D_800724DC);
-                return *(u16 *)(found + 0x0A);
-            }
-            index++;
-            offset += 0x14;
-        } while (index < D_800724DA);
+    for (i = 0; i < D_800724DA; i++) {
+        if (D_800724DC[i].key == ((value & 0xFF00) >> 8)) {
+            *index_out = i;
+            return D_800724DC[i].result;
+        }
     }
     *index_out = -1;
     return 3;

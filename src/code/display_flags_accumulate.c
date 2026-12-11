@@ -5,15 +5,11 @@ extern u32 func_80030B54(s16 index);
 
 u32 display_flags_accumulate(void)
 {
-    s16 index = 0;
+    s16 index;
     u32 flags = 0;
-    volatile u64 unused;
 
-    if (D_80086DA8 > 0) {
-        do {
-            flags |= func_80030B54(index);
-            index++;
-        } while (index < D_80086DA8);
+    for (index = 0; index < D_80086DA8; index++) {
+        flags |= func_80030B54(index);
     }
     if (flags & 0x800) {
         flags &= -0x401;

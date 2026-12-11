@@ -19,7 +19,7 @@ typedef struct Overlay5LookupOwner {
     Overlay5LookupResource *resource;
 } Overlay5LookupOwner;
 
-void func_800DB44C(u8 *state, s32 *first, s32 *second, s32 *third);
+void overlay5_record_extents_get(u8 *state, s32 *first, s32 *second, s32 *third);
 void func_8001F070(void *owner, s32 index, void *output);
 
 void overlay5_resource_coordinate_lookup(
@@ -31,7 +31,7 @@ void overlay5_resource_coordinate_lookup(
     s32 second;
 
     resource = owner->resource;
-    func_800DB44C(&resource->state, &first, &second, &second);
+    overlay5_record_extents_get(&resource->state, &first, &second, &second);
     func_8001F070(
         resource->config->coordinate_owner,
         resource->config->first_index + first,

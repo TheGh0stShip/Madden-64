@@ -114,7 +114,7 @@ void ui_resource_render(UiOwner *owner, void *list) {
     u32 *vtx;
     UiNode *node;
     UiModel *model;
-    register UiModel *model15 __asm__("$7");
+    UiModel *entry;
     s16 *pos;
     s16 x;
     s16 y;
@@ -123,14 +123,10 @@ void ui_resource_render(UiOwner *owner, void *list) {
     u8 slot;
     u8 c;
     u8 k;
-    s32 id;
-    register s32 tag __asm__("$2");
-    register UiModelInfo *info15 __asm__("$3");
-    register void *call_list __asm__("$4");
-    register void *callback15 __asm__("$5");
-    register s32 middle15 __asm__("$6");
+    u8 m;
+    s32 tag;
     s32 dd;
-    register volatile u8 *cursor __asm__("$16");
+    s32 lo;
 
     res = owner->res;
     vtx = (u32 *)res->vtx[D_8008AFD4];
@@ -148,97 +144,95 @@ void ui_resource_render(UiOwner *owner, void *list) {
             func_80017000(node, dx + pos[0], dy + pos[1]);
         }
     }
-    cursor = D_80079478;
-    while (~*cursor & 0xFF) {
-        if (*cursor & 0x80) {
+    while (~*D_80079478 & 0xFF) {
+        if (*D_80079478 & 0x80) {
             ui_text_block_render(res, list);
         } else {
-            D_80079478 = (u8 *)cursor + 1;
-            c = *cursor;
+            c = *D_80079478++;
             switch (c & 0x1F) {
             case 0:
             case 16:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 vtx[3] = vtx[7] = vtx[11] = vtx[15] = D_80079504.rgba | 0xFF;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 1:
             case 17:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 vtx[3] = vtx[7] = D_80079504.rgba | 0xFF;
                 vtx[11] = vtx[15] = D_80079508.rgba;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 2:
             case 18:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 vtx[3] = vtx[11] = D_80079504.rgba | 0xFF;
                 vtx[7] = vtx[15] = D_80079508.rgba;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 3:
             case 19:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 vtx[7] = vtx[15] = D_80079504.rgba | 0xFF;
                 vtx[11] = D_80079508.rgba;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 4:
             case 20:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 vtx[11] = vtx[15] = D_80079504.rgba | 0xFF;
                 vtx[3] = vtx[7] = D_80079508.rgba;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 6:
             case 9:
             case 22:
             case 25:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 vtx[3] = vtx[7] = D_80079504.rgba | 0xFF;
                 vtx[11] = vtx[15] = D_80079508.rgba | 0xFF;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 7:
             case 8:
             case 23:
             case 24:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 vtx[3] = vtx[11] = D_80079504.rgba | 0xFF;
                 vtx[7] = vtx[15] = D_80079508.rgba | 0xFF;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 5:
             case 21:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 vtx[3] = vtx[7] = vtx[11] = vtx[15] = DIM(D_80079504.rgba);
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 13:
             case 29:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 func_8001C4E4(id);
@@ -248,11 +242,11 @@ void ui_resource_render(UiOwner *owner, void *list) {
                 vtx[11] = D_8007950C.rgba | 0xFF;
                 vtx[15] = D_80079510.rgba | 0xFF;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 10:
             case 26:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 func_8001C4E4(id);
@@ -262,11 +256,11 @@ void ui_resource_render(UiOwner *owner, void *list) {
                 vtx[11] = DIM(D_8007950C.rgba);
                 vtx[15] = DIM(D_80079510.rgba);
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 11:
             case 27:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 func_8001C4E4(id);
@@ -276,11 +270,11 @@ void ui_resource_render(UiOwner *owner, void *list) {
                 vtx[3] = D_8007950C.rgba;
                 vtx[7] = D_80079510.rgba;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 12:
             case 28:
-                id = c;
+                { s32 id = c;
                 func_8001C444(id);
                 func_8001C494(id);
                 func_8001C4E4(id);
@@ -290,7 +284,7 @@ void ui_resource_render(UiOwner *owner, void *list) {
                 vtx[3] = D_8007950C.rgba | 0xFF;
                 vtx[7] = D_80079510.rgba;
                 func_8001C584(vtx, x, y, id);
-                vtx += 16;
+                vtx += 16; }
                 break;
             case 15:
                 D_80079514 = func_8001C670();
@@ -298,28 +292,24 @@ void ui_resource_render(UiOwner *owner, void *list) {
                 k = *D_80079478;
                 D_80079478++;
                 if (D_8006929C.table != NULL) {
-                    model15 = D_8006929C.table->models[k];
-                    if (model15 != NULL) {
-                        dd = D_80079514;
+                    model = D_8006929C.table->models[k];
+                    if (model != NULL) {
                         tag = k + 1;
-                        __asm__("" : "=r"(tag) : "0"(tag), "r"(dd));
+                        lo = D_80079518;
+                        lo &= 0xFFF;
+                        dd = D_80079514;
+                        dd &= 0xFFF;
+                        dd <<= 12;
+                        dd |= lo;
                         tag <<= 24;
-                        call_list = list;
-                        callback15 = (void *)func_8001B738;
-                        __asm__("" : "=r"(model15) : "0"(model15), "r"(tag), "r"(call_list), "r"(callback15));
-                        info15 = model15->info;
-                        middle15 = (dd & 0xFFF) << 12;
-                        __asm__("" : "=r"(info15) : "0"(info15), "r"(middle15));
-                        func_80008F30(call_list, callback15,
-                                      tag | (middle15 | (D_80079518 & 0xFFF)),
-                                      info15->layer);
+                        func_80008F30(list, func_8001B738, tag | dd, model->info->layer);
                     }
                 }
                 break;
             case 30:
                 D_80079514 = func_8001C670();
                 D_80079518 = func_8001CA44() + 1;
-                c = *D_80079478;
+                m = *D_80079478;
                 D_80079478++;
                 D_8007951C = func_8001C670();
                 D_80079520 = func_8001CA44();
@@ -327,18 +317,17 @@ void ui_resource_render(UiOwner *owner, void *list) {
                 D_800784EC[slot].y = D_80079518;
                 D_800784EC[slot].width = D_80079520;
                 D_800784EC[slot].height = D_8007951C;
-                D_800784EC[slot].model = c + 1;
+                D_800784EC[slot].model = m + 1;
                 if (D_8006929C.table != NULL) {
-                    model = D_8006929C.table->models[c];
-                    if (model != NULL) {
-                        func_80008F30(list, func_8001B7C0, slot + 1, model->info->layer);
+                    entry = D_8006929C.table->models[m];
+                    if (entry != NULL) {
+                        func_80008F30(list, func_8001B7C0, slot + 1, entry->info->layer);
                     }
                 }
                 slot++;
                 break;
             }
         }
-        cursor = D_80079478;
     }
     func_8000DB20(res->nodes, list);
     res->drawn = 1;

@@ -9,7 +9,7 @@ typedef struct {
 } Mover;
 
 extern s32 D_80080C10;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 u16 func_80030B54(s16);
 void func_800A365C(s32);

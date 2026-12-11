@@ -14,7 +14,7 @@ typedef struct {
     s32 distance;
 } FreeCamera;
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 s32 func_80030B54(s16);
 void func_80030EF4(s16, u8 *, u8 *);
 

@@ -31,12 +31,17 @@ typedef struct {
     s32 reserved[4];
 } PlayerMenuChainArgs;
 
-extern u8 *D_80084F1C;
-extern u8 *volatile D_80084F14;
-extern u8 *volatile D_80082DD0;
-extern u8 *volatile D_80082DC8;
-extern volatile u16 D_80084EE2;
-extern volatile u16 D_80082D96;
+typedef struct TeamBlockC8598 {
+    u8 pad00[8];
+    u8 *roster;
+    u8 pad0C[4];
+    u8 *lineup;
+    u8 pad14[0x214C - 0x14];
+} TeamBlockC8598;
+
+extern TeamBlockC8598 D_80082DC0[2];
+extern u16 D_80084EE2[];
+extern u16 D_80082D96[];
 extern u8 D_80088098;
 extern s8 D_80084FA8;
 extern s32 D_800E6D0C[4];
@@ -57,23 +62,21 @@ extern void func_800DFAF8(void *object, void *key, s16 value);
 
 void func_800C8598(PlayerMenuObject *arg0) {
     PlayerMenuObject *object;
-    volatile PlayerMenuRuntime *runtime;
+    PlayerMenuRuntime *runtime;
     PlayerMenuChainArgs args;
     u8 *chain;
     s8 i;
-    volatile u16 *count;
-    u8 **first = &D_80084F1C;
 
     runtime = func_800DD634();
     object = arg0;
-    runtime->first = *first;
-    runtime->second = D_80084F14;
-    runtime->third = D_80082DD0;
-    runtime->fourth = D_80082DC8;
-    func_80017010(D_80082DD0, 4);
-    func_80017010(D_80082DC8, 4);
-    func_80017010(*first, 4);
-    func_80017010(D_80084F14, 4);
+    runtime->first = D_80082DC0[1].lineup;
+    runtime->second = D_80082DC0[1].roster;
+    runtime->third = D_80082DC0[0].lineup;
+    runtime->fourth = D_80082DC0[0].roster;
+    func_80017010(D_80082DC0[0].lineup, 4);
+    func_80017010(D_80082DC0[0].roster, 4);
+    func_80017010(D_80082DC0[1].lineup, 4);
+    func_80017010(D_80082DC0[1].roster, 4);
 
     menu_player_finalize(0, 0, 1);
     menu_player_finalize(1, 1, 0);
@@ -100,15 +103,13 @@ void func_800C8598(PlayerMenuObject *arg0) {
     func_80016FE4(chain);
     object->chain = chain;
 
-    count = &D_80084EE2;
-    for (i = 0; i < *count; i++) {
+    for (i = 0; i < D_80084EE2[0]; i++) {
         runtime->first_rows[i] = chain;
     }
     for (; i < 3; i++) {
         runtime->first_rows[i] = 0;
     }
-    count = &D_80082D96;
-    for (i = 0; i < *count; i++) {
+    for (i = 0; i < D_80082D96[0]; i++) {
         runtime->second_rows[i] = chain;
     }
     for (; i < 3; i++) {

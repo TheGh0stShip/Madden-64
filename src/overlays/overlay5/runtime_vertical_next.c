@@ -20,7 +20,7 @@ typedef struct RuntimeVerticalNextState {
 extern void func_800DB934(RuntimeVerticalNextState* state);
 extern void func_800DC1C8(RuntimeVerticalNextState* state, s32 direction);
 extern void func_800DC5BC(RuntimeVerticalNextState* state);
-extern void func_800DF6EC(void);
+extern void overlay5_resource_mode_notify(void);
 
 s32 func_800DBD88(RuntimeVerticalNextState* state) {
     u8 value;
@@ -46,7 +46,7 @@ s32 func_800DBD88(RuntimeVerticalNextState* state) {
             return 25;
         }
         if (state->flags & 0x80) {
-            func_800DF6EC();
+            overlay5_resource_mode_notify();
         }
         return 22;
     }

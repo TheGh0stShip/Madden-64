@@ -12,65 +12,32 @@ struct ObjectNode {
 
 extern ObjectNode* D_80087940;
 
+/* swap two adjacent list nodes: first currently precedes second */
+static inline void object_list_swap(ObjectNode* first, ObjectNode* second) {
+    if (first->previous == 0) {
+        D_80087940 = second;
+    } else {
+        first->previous->next = second;
+    }
+    if (second->next != 0) {
+        second->next->previous = first;
+    }
+    second->previous = first->previous;
+    first->next = second->next;
+    first->previous = second;
+    second->next = first;
+}
 void func_800BDF44(ObjectNode* node) {
-    register ObjectNode* adjacent asm("$4");
-    register ObjectNode* current asm("$5") = node;
-    __asm__ volatile("" : "=r"(node) : "0"(node));
-    adjacent = node->previous;
-    if (adjacent == 0) {
-        goto forward;
-    }
-backward_loop:
-    if (adjacent->key <= current->key) {
-        goto forward;
-    }
-    if (adjacent->previous == 0) {
-        D_80087940 = current;
-    } else {
-        adjacent->previous->next = current;
-    }
-    if (current->next == 0) {
-        __asm__ volatile("");
-    } else {
-        current->next->previous = adjacent;
-    }
-    current->previous = adjacent->previous;
-    adjacent->next = current->next;
-    adjacent->previous = current;
-    current->next = adjacent;
-    adjacent = current->previous;
-    __asm__ volatile("" ::: "memory");
-    if (adjacent != 0) {
-        goto backward_loop;
-    }
+    ObjectNode* other;
 
-forward:
-    __asm__ volatile("" ::: "memory");
-    adjacent = current->next;
-    if (adjacent == 0) {
-        return;
+    other = node;
+    while ((other = other->previous) != 0 && other->key > node->key) {
+        object_list_swap(other, node);
+        other = node;
     }
-forward_loop:
-    if (adjacent->key >= current->key) {
-        return;
-    }
-    if (current->previous == 0) {
-        D_80087940 = adjacent;
-    } else {
-        current->previous->next = adjacent;
-    }
-    if (adjacent->next == 0) {
-        __asm__ volatile("");
-    } else {
-        adjacent->next->previous = current;
-    }
-    adjacent->previous = current->previous;
-    current->next = adjacent->next;
-    current->previous = adjacent;
-    adjacent->next = current;
-    adjacent = current->next;
-    __asm__ volatile("" ::: "memory");
-    if (adjacent != 0) {
-        goto forward_loop;
+    other = node;
+    while ((other = other->next) != 0 && other->key < node->key) {
+        object_list_swap(node, other);
+        other = node;
     }
 }

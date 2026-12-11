@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern void func_8000D01C(void *object);
 
 void object_active_children_update(u8 *object)

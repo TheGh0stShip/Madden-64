@@ -13,7 +13,7 @@ s32 func_800E1A84(Obj *, Msg *);
 extern s32 D_80080C10;
 extern s16 D_80085112[];
 extern s32 D_80087B60;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_800D5320(Obj *arg0, Msg *arg1) {
     s32 i, found;

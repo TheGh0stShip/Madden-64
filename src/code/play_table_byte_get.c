@@ -3,21 +3,18 @@
 extern u8 D_800816A7[];
 
 u8 func_80022188(u16 primary, u16 secondary, u16 field) {
-    u32 primary_offset;
-    u32 secondary_offset;
-    u32 secondary_value;
-    u8* base;
+    u32 row_offset;
+    u32 index;
+    u32 base;
+    u32 entry_offset;
+    u32 row;
+    u32 entry;
 
-    do {
-        primary_offset = primary * 8524;
-    } while (0);
-    secondary_value = secondary;
-    do {
-        base = D_800816A7;
-    } while (0);
-    secondary_offset = secondary_value * 11;
-    primary_offset += (u32)base;
-    secondary_offset += primary_offset;
-    secondary_offset += field;
-    return *(u8*)secondary_offset;
+    row_offset = primary * 8524;
+    index = secondary;
+    base = (u32)D_800816A7;
+    entry_offset = index * 11;
+    row = base + row_offset;
+    entry = entry_offset + row;
+    return *(u8 *)(entry + field);
 }

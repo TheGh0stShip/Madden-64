@@ -5,7 +5,7 @@ extern s32 D_80085E68[];
 
 void runtime_record_copy(s32 *destination)
 {
-    volatile s32 *source = D_80085E68 + D_8008B35C * 12;
+    s32 *source = D_80085E68 + D_8008B35C * 12;
 
     destination[0] = source[0];
     destination[1] = source[1];

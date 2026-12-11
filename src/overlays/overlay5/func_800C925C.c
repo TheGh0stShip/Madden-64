@@ -111,9 +111,9 @@ extern s8 D_8006BC34[];
 extern s8 D_8006BC38[];
 
 void func_8001F81C(s32, u16);
-Table *func_800D3FF4(s32, s32, Entry *, s16, List *);
+Table *overlay5_flagged_operation_dispatch(s32, s32, Entry *, s16, List *);
 void *func_80032E00(s32, s32);
-void func_800D5C1C(s32, Owner *, s32 *);
+void overlay5_runtime_object_construct(s32, Owner *, s32 *);
 void func_800D54E4(s32);
 State *func_800DD634(void);
 void func_80016FF4(void *);
@@ -144,7 +144,7 @@ void func_800C925C(Owner *owner) {
     D_80086168 = 0;
     D_8008AFC8 = 0;
     D_80085132 = 0;
-    D_8008B25C = func_800D3FF4(0x20002, 0x37, &D_8008AF74->entries[0], D_8007A2CC[D_80072154], D_8008AF74);
+    D_8008B25C = overlay5_flagged_operation_dispatch(0x20002, 0x37, &D_8008AF74->entries[0], D_8007A2CC[D_80072154], D_8008AF74);
     while (D_8008AF74->entries[D_8008A6C2].id != -1) {
         D_8008A6C2++;
     }
@@ -166,7 +166,7 @@ void func_800C925C(Owner *owner) {
     owner->unk18 = 0x250;
     owner->unk1C = 0;
     owner->unk20 = 0xFA;
-    func_800D5C1C(0x240, owner, D_800E6E74);
+    overlay5_runtime_object_construct(0x240, owner, D_800E6E74);
     list[0] = 70;
     func_800D54E4(1);
     state = func_800DD634();

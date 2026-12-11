@@ -10,7 +10,7 @@ extern u8 FLAG;
 extern s16 INDEX;
 extern void *POINTER;
 extern u8 TARGET;
-void func_800DD514(void *resource);
+void overlay5_resource_enqueue(void *resource);
 
 s32 overlay5_resource_descriptor_initialize(void) {
     s16 *index;
@@ -20,6 +20,6 @@ s32 overlay5_resource_descriptor_initialize(void) {
     index = &INDEX;
     *index = 0;
     POINTER = &TARGET;
-    func_800DD514((u8 *)index - 0x1C);
+    overlay5_resource_enqueue((u8 *)index - 0x1C);
     return 25;
 }

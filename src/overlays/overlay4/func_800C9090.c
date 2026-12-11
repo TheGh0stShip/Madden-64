@@ -34,12 +34,10 @@ void func_800C9090(void) {
     func_800C1368();
     D_80087AB0.unk0 = 0x13;
     D_80087AB0.unk2 = D_80086178->unk1C >> 16;
-    do {
-        byte_value = D_80088AE4;
-        second = D_80086178->unk20 >> 16;
-        D_80087AB0.unk1 = byte_value;
-        D_80087AB0.unk4 = second;
-    } while (0);
+    byte_value = D_80088AE4;
+    second = D_80086178->unk20 >> 16;
+    D_80087AB0.unk1 = byte_value;
+    D_80087AB0.unk4 = second;
     func_800C5F80();
     if (D_80088AE4 != 0) {
         func_80041E54(0xC);

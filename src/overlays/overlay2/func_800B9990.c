@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "types.h"
 
 typedef struct { u8 pad[0xD]; u8 unkD; u8 unkE; u8 pad2[0x15]; u8 hi; u8 lo; } Team;
 typedef struct { s32 pad[0x13]; s32 unk4C; } Pic;

@@ -33,7 +33,6 @@ s16 func_800B6398(Request *req, u16 team)
     Query query;
     Result result;
     s16 i;
-    s32 *items;
     s32 ret;
 
     func_800D67B8(req);
@@ -41,9 +40,8 @@ s16 func_800B6398(Request *req, u16 team)
     result.count = 3;
     query.handle = func_80022A3C(0, team);
     func_8003DDF8(D_800C32E8, &query, &result, 0x96, 0);
-    items = result.items;
     for (i = 0; i < 3; i++) {
-        req->items[i] = (&result.items[0])[i];
+        req->items[i] = *(result.items + i);
     }
     req->unkC = D_800C3150;
     req->unk10 = D_800C3154;

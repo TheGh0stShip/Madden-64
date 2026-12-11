@@ -69,7 +69,7 @@ extern s16 D_80089320;
 extern s16 D_800894FC;
 extern PlayState *D_800895DC;
 extern Obj *D_8008A058;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_800C0018(Obj *obj, s16 dir, s32 arg2);
 u32 func_800C157C(Obj *obj);

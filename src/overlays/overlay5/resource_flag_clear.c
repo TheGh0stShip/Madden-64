@@ -2,7 +2,7 @@
 
 extern u16 FLAGS;
 void func_800DF72C(void);
-void func_800DD4B8(void);
+void overlay5_runtime_stack_advance(void);
 
 s32 overlay5_resource_flag_clear(void) {
     u16 *flags;
@@ -10,6 +10,6 @@ s32 overlay5_resource_flag_clear(void) {
     func_800DF72C();
     flags = &FLAGS;
     *flags &= ~8;
-    func_800DD4B8();
+    overlay5_runtime_stack_advance();
     return 25;
 }

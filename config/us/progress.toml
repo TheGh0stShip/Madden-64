@@ -7,11 +7,13 @@ rom = 0x1000
 code_size = 1082496
 data_size = 155472
 libultra_vram = 0x80045928
-total_functions = 3230
+total_functions = 3205
 
 [progress]
 matched_data = 155472
-matched_functions = 3094
+matched_functions = 3081
+original_inline_asm_functions = 68
+sdk_boot_asm_functions = 29
 loader_manifests = [
   "config/us/matching_loader_kmc_units.tsv",
   "config/us/matching_loader_asm_units.tsv",
@@ -33,6 +35,11 @@ overlay_manifests = [
   { id = "overlay_4", path = "config/us/matching_overlay4_kmc_units.tsv", asm_path = "config/us/matching_overlay4_asm_units.tsv", functions = "config/us/functions_overlay4.toml", vram = 0x800C77E8, rom = 0x1000 },
   { id = "overlay_5", path = "config/us/matching_overlay5_kmc_units.tsv", functions = "config/us/functions_overlay5.toml", vram = 0x800C5F48, rom = 0x1000 },
 ]
+
+[original_inline_asm]
+# Only these audited macros qualify; the digest pins them so they cannot be extended.
+header = "include/fixmul.h"
+header_sha256 = "293b607a04beb4d9812f48f102117ae8304e677aaf4ed613769b2bddc92360ec"
 
 [inventory]
 rom_size = 0xC00000

@@ -26,15 +26,15 @@ extern u8 D_800E5F60;
 
 extern void *func_800DD634(void);
 extern u32 func_80030B54(s8 value);
-extern void func_800DF6EC(void);
-extern s32 func_800D30BC(s32 value);
-extern s32 func_800D3030(s32 value);
+extern void overlay5_resource_mode_notify(void);
+extern s32 overlay5_previous_active_slot(s32 value);
+extern s32 overlay5_next_active_slot(s32 value);
 extern void func_800D2D94(void *data);
-extern void func_800D2F90(void *value);
+extern void overlay5_resource_group_release(void *value);
 extern void func_800DB478(InnerD2A00 *inner);
 extern void func_800DF72C(void);
 extern void func_800DE84C(void *data);
-extern void func_800DD4B8(void);
+extern void overlay5_runtime_stack_advance(void);
 extern void func_800D63B4(ObjectD2A00 *object);
 
 void func_800D2A00(ObjectD2A00 *object, s32 unused, s16 mode) {
@@ -49,17 +49,17 @@ void func_800D2A00(ObjectD2A00 *object, s32 unused, s16 mode) {
     data = current->data74;
     input = func_80030B54(D_800E5FB2);
     if ((input & 0x200) && (current->field60 >= 2)) {
-        func_800DF6EC();
-        D_800E7A58 = func_800D30BC(D_800E7A58);
+        overlay5_resource_mode_notify();
+        D_800E7A58 = overlay5_previous_active_slot(D_800E7A58);
         func_800D2D94(data);
-        func_800D2F90(inner->field44);
+        overlay5_resource_group_release(inner->field44);
         func_800DB478(inner);
     }
     if ((input & 0x100) && (current->field60 >= 2)) {
-        func_800DF6EC();
-        D_800E7A58 = func_800D3030(D_800E7A58);
+        overlay5_resource_mode_notify();
+        D_800E7A58 = overlay5_next_active_slot(D_800E7A58);
         func_800D2D94(data);
-        func_800D2F90(inner->field44);
+        overlay5_resource_group_release(inner->field44);
         func_800DB478(inner);
     }
     switch (mode) {
@@ -67,7 +67,7 @@ void func_800D2A00(ObjectD2A00 *object, s32 unused, s16 mode) {
     case 0x1C:
         func_800DF72C();
         func_800DE84C(&D_800E5F60);
-        func_800DD4B8();
+        overlay5_runtime_stack_advance();
         break;
     case 0xC:
         func_800D63B4(current);

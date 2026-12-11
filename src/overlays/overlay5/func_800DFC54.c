@@ -1,4 +1,8 @@
-#include "m2c.h"
+#include "types.h"
+
+#ifndef NULL
+#define NULL 0
+#endif
 
 typedef struct Node { struct Node *prev; struct Node *next; s16 unk8; s32 id; u8 depth; } Node;
 typedef struct { s32 pad[5]; s32 id; } Sel;

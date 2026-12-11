@@ -1,7 +1,7 @@
 #include "types.h"
 
 void func_80037C2C(u8 *entry) {
-    register u8 value;
+    u8 value;
     u32 narrow;
     s32 result;
     s32 raw;
@@ -29,10 +29,8 @@ void func_80037C2C(u8 *entry) {
         break;
 
     case 0x2C:
-        do {
-            entry[1] = 6 - entry[1];
-            entry[2] = 0x1A - entry[2];
-        } while (0);
+        entry[1] = 6 - entry[1];
+        entry[2] = 0x1A - entry[2];
         break;
 
     case 0x16:

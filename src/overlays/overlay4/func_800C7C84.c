@@ -32,7 +32,7 @@ extern u16 D_800878D2;
 extern s32 D_80087B54;
 extern s32 D_8008A058;
 extern u16 D_8008A5B2;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_800C7C84(void) {
     u16 i;

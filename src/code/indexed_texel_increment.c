@@ -1,51 +1,41 @@
 #include "types.h"
 
+typedef u16 histcell;
+typedef histcell *histptr;
+typedef histcell hist1d[32];
+typedef hist1d *hist2d;
+typedef hist2d *hist3d;
+
 typedef struct TexelLookupOwner {
     u8 pad00[0x18];
-    u16 **groups;
+    hist3d histogram;
 } TexelLookupOwner;
 
 typedef struct TexelIndexContext {
     u8 pad000[0x70];
-    s32 width;
+    u32 output_width;
     u8 pad074[0x154];
-    TexelLookupOwner *owner;
+    TexelLookupOwner *cquantize;
 } TexelIndexContext;
 
-void indexed_texel_increment(TexelIndexContext *context, u8 **planes,
-                             void *unused, s32 plane_count)
+void indexed_texel_increment(TexelIndexContext *cinfo, u8 **input_buf,
+                             u8 **output_buf, s32 num_rows)
 {
-    volatile u32 stack_padding;
-    s32 width = context->width;
-    u16 **groups = context->owner->groups;
-    s32 plane;
+    TexelLookupOwner *cquantize = cinfo->cquantize;
+    u8 *ptr;
+    histptr histp;
+    hist3d histogram = cquantize->histogram;
+    s32 row;
+    u32 col;
+    u32 width = cinfo->output_width;
 
-    plane = 0;
-    if (plane_count <= 0) {
-        return;
-    }
-    do {
-        u8 *data = *planes;
-        s32 remaining = width;
-
-        if (remaining != 0) {
-            u8 *cursor = data + 2;
-            do {
-                u16 *entry = (u16 *)((u8 *)groups[data[0] >> 3] +
-                                     ((cursor[-1] >> 2) << 6) +
-                                     ((cursor[0] >> 3) << 1));
-                u16 old_value = *entry;
-                u16 new_value = old_value + 1;
-                *entry = new_value;
-                if (new_value == 0) {
-                    *entry = old_value;
-                }
-                cursor += 3;
-                remaining--;
-                data += 3;
-            } while (remaining != 0);
+    for (row = 0; row < num_rows; row++) {
+        ptr = input_buf[row];
+        for (col = width; col > 0; col--) {
+            histp = &histogram[ptr[0] >> 3][ptr[1] >> 2][ptr[2] >> 3];
+            if (++(*histp) <= 0)
+                (*histp)--;
+            ptr += 3;
         }
-        plane++;
-        planes++;
-    } while (plane < plane_count);
+    }
 }

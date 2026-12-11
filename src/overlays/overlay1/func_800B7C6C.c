@@ -75,7 +75,7 @@ extern s16 D_800876E0[3];
 extern s8 D_80088076;
 extern s32 D_80088090;
 extern Player *D_8008A058;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_8008B8CC;
 
 void func_800B3548(u16 slot) {

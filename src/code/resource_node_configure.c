@@ -1,31 +1,40 @@
 #include "types.h"
 
-extern u8 *volatile D_80069294;
-extern void func_8000BE80(void *owner);
-extern void func_8001B410(void *owner, void *state);
-extern void func_8001B098(void *owner, void *state);
-extern void func_8001B314(void *owner);
-
-void resource_node_configure(u8 *owner, s32 descriptor)
-{
-    u8 *saved_owner = owner;
-    u32 saved_descriptor = descriptor;
-    u8 *state = *(u8 **)(saved_owner + 8);
+typedef struct ResourceGlobals {
+    u16 pending;
+    u16 owner;
+    void *index;
     u8 *base;
-    u32 offset;
+    void *table98;
+    void *table9C;
+} ResourceGlobals;
 
-    func_8000BE80(saved_owner);
-    do {
-        base = D_80069294;
-        offset = saved_descriptor & 0xFFFC;
-        offset = offset + (u32)base;
-        offset = *(u32 *)offset;
-        base = D_80069294;
-        offset = offset + (u32)base;
-        *(u32 *)(state + 0x10) = offset;
-        func_8001B410(saved_owner, state);
-        func_8001B098(saved_owner, state);
-        *(u16 *)(state + 8) = saved_descriptor;
-        func_8001B314(saved_owner);
-    } while (0);
+typedef struct ResourceState {
+    u8 pad00[8];
+    u16 descriptor;
+    u8 pad0A[6];
+    u32 data;
+} ResourceState;
+
+typedef struct ResourceNode {
+    u8 pad00[8];
+    ResourceState *state;
+} ResourceNode;
+
+extern ResourceGlobals D_8006928C;
+extern void func_8000BE80(void);
+extern void func_8001B410(ResourceNode *node, ResourceState *state);
+extern void func_8001B098(ResourceNode *node, ResourceState *state);
+extern void func_8001B314(ResourceNode *node);
+
+void resource_node_configure(ResourceNode *node, s32 descriptor)
+{
+    ResourceState *state = node->state;
+
+    func_8000BE80();
+    state->data = *(u32 *)((descriptor & 0xFFFC) + (u32)D_8006928C.base) + (u32)D_8006928C.base;
+    func_8001B410(node, state);
+    func_8001B098(node, state);
+    state->descriptor = descriptor;
+    func_8001B314(node);
 }

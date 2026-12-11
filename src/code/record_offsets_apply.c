@@ -13,24 +13,10 @@ typedef struct OffsetRecordOwner {
 
 void func_800347B4(OffsetRecordOwner* owner) {
     u32 i;
-    u32 offset;
-    u32* first;
-    u32 count;
-    volatile u64 unused;
+    u32 offset = owner->offset;
+    u32* value = owner->records->values;
 
-    i = 0;
-    count = owner->records->count;
-    first = (u32*)owner->records;
-    offset = owner->offset;
-    first++;
-    if (count != 0) {
-        u32* value;
-
-        value = first;
-        do {
-            *value += offset;
-            i++;
-            value++;
-        } while (i < owner->records->count);
+    for (i = 0; i < owner->records->count; i++) {
+        value[i] += offset;
     }
 }

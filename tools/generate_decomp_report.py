@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import tomllib
@@ -13,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/us/progress.toml"
 LOADER_MAP = ROOT / "config/us/loader_map.tsv"
 HANDWRITTEN_ASM_PROVENANCE = ROOT / "config/us/handwritten_asm_provenance.tsv"
+AGGREGATE_ATTRIBUTION = ROOT / "config/us/aggregate_function_attribution.tsv"
+CREDIT_EXCLUSIONS = ROOT / "config/us/credit_exclusions.tsv"
+SDK_BOOT_EVIDENCE = ROOT / "config/us/sdk_boot_asm.tsv"
 DECOMPHUB_REPORT = ROOT / "decomphub.progress.json"
 INSTRUCTION_ASM = re.compile(
     r'^\s*(?:__asm__|asm)\s*(?:volatile\s*)?\(\s*"([^"]+)',
@@ -28,6 +32,8 @@ ASSEMBLY_SOURCE_ESCAPE = re.compile(
     re.MULTILINE,
 )
 ANY_C_ASM = re.compile(r'\b(?:__asm__|asm)\b')
+C_COMMENT = re.compile(r'/\*.*?\*/|//[^\n]*', re.DOTALL)
+INCLUDE_DIRECTIVE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', re.MULTILINE)
 GENERIC_ASSEMBLER_NORMALIZERS = {
     "--normalizer-enable-FP32-PAIR",
     "--normalizer-enable-KMC-ABS-SYM-PAIR",
@@ -65,12 +71,37 @@ def measures(total_code: int, matched_code: int, total_functions: int,
     }
 
 
+def includes_original_inline_asm(source: str) -> bool:
+    """Return whether a C unit includes the audited original inline-asm header."""
+    header = tomllib.loads(CONFIG.read_text())["original_inline_asm"]["header"]
+    return any(Path(name).name == Path(header).name
+               for name in INCLUDE_DIRECTIVE.findall((ROOT / source).read_text()))
+
+
 def contains_instruction_asm(source: str) -> bool:
     """Return whether a C unit violates genuine compiler-generated provenance."""
     text = (ROOT / source).read_text()
     return bool(ANY_C_ASM.search(text)
                 or INSTRUCTION_ASM.search(text) or AMBIGUOUS_ASM.search(text)
-                or ASSEMBLY_SOURCE_ESCAPE.search(text))
+                or ASSEMBLY_SOURCE_ESCAPE.search(text)
+                or includes_original_inline_asm(source))
+
+
+def is_original_inline_asm(source: str, flags: str) -> bool:
+    """Return whether a C unit's only assembly is the pinned FIXMUL/FIXMUL8 header.
+
+    The header's digest is pinned so the macros cannot be extended; comments are
+    ignored, but any other asm token, register-asm variable, assembly include or
+    function-specific normalizer leaves the unit in the assisted class.
+    """
+    policy = tomllib.loads(CONFIG.read_text())["original_inline_asm"]
+    header = ROOT / policy["header"]
+    if hashlib.sha256(header.read_bytes()).hexdigest() != policy["header_sha256"]:
+        raise ValueError(f"{policy['header']} differs from its pinned digest")
+    if not includes_original_inline_asm(source) or uses_function_specific_normalizer(flags):
+        return False
+    code = C_COMMENT.sub(" ", (ROOT / source).read_text())
+    return not (ANY_C_ASM.search(code) or ASSEMBLY_SOURCE_ESCAPE.search(code))
 
 
 def uses_function_specific_normalizer(flags: str) -> bool:
@@ -82,8 +113,19 @@ def uses_function_specific_normalizer(flags: str) -> bool:
     )
 
 
+def credit_excluded(source: str) -> bool:
+    """Return whether a byte-exact unit is denied credit by an audited exclusion
+    (for example codegen-only volatile steering); it stays in the assisted class."""
+    if not CREDIT_EXCLUSIONS.is_file():
+        return False
+    return any(line.split("\t")[0] == source
+               for line in CREDIT_EXCLUSIONS.read_text().splitlines()
+               if line and not line.startswith("#"))
+
+
 def manifest_ranges(paths: list[Path], suffix: str | None = None,
-                    reject_instruction_asm: bool = False) -> list[tuple[int, int, str]]:
+                    reject_instruction_asm: bool = False,
+                    original_inline_asm: bool = False) -> list[tuple[int, int, str]]:
     ranges = []
     for path in paths:
         for number, line in enumerate(path.read_text().splitlines(), 1):
@@ -96,10 +138,14 @@ def manifest_ranges(paths: list[Path], suffix: str | None = None,
             if suffix is not None and not fields[2].endswith(suffix):
                 continue
             flags = fields[3] if len(fields) >= 4 else ""
+            if (reject_instruction_asm or original_inline_asm) and credit_excluded(fields[2]):
+                continue
             if reject_instruction_asm and (
                 contains_instruction_asm(fields[2])
                 or uses_function_specific_normalizer(flags)
             ):
+                continue
+            if original_inline_asm and not is_original_inline_asm(fields[2], flags):
                 continue
             if size <= 0:
                 raise ValueError(f"{path}:{number}: size must be positive")
@@ -111,10 +157,17 @@ def manifest_ranges(paths: list[Path], suffix: str | None = None,
     return ranges
 
 
+def original_inline_asm_ranges(paths: list[Path]) -> list[tuple[int, int, str]]:
+    """Return exact C rows whose only assembly is the pinned FIXMUL/FIXMUL8 header."""
+    return manifest_ranges(paths, ".c", original_inline_asm=True)
+
+
 def assisted_c_ranges(paths: list[Path]) -> list[tuple[int, int, str]]:
-    """Return C rows that rely on instruction-level assembly assistance."""
+    """Return C rows that rely on other instruction-level assembly assistance."""
     eligible = manifest_ranges(paths, ".c", reject_instruction_asm=True)
-    return [item for item in manifest_ranges(paths, ".c") if item not in eligible]
+    original = original_inline_asm_ranges(paths)
+    return [item for item in manifest_ranges(paths, ".c")
+            if item not in eligible and item not in original]
 
 
 def handwritten_asm_bytes() -> int:
@@ -135,6 +188,30 @@ def handwritten_asm_bytes() -> int:
             )
         total += size
     return total
+
+
+def sdk_boot_sources() -> set[str]:
+    """Handwritten SDK/boot assembly sources: pinned upstream provenance rows plus
+    documented boot entries with no upstream file (config/us/sdk_boot_asm.tsv)."""
+    sources = set()
+    for path in (HANDWRITTEN_ASM_PROVENANCE, SDK_BOOT_EVIDENCE):
+        if not path.is_file():
+            continue
+        for line in path.read_text().splitlines():
+            if not line or line.startswith("#"):
+                continue
+            fields = line.split("\t")
+            source = fields[2] if path == HANDWRITTEN_ASM_PROVENANCE else fields[0]
+            if not source.endswith(".s"):
+                raise ValueError(f"{path}: sdk/boot assembly source must be .s: {source}")
+            sources.add(source)
+    return sources
+
+
+def sdk_boot_ranges(paths: list[Path]) -> list[tuple[int, int, str]]:
+    """Byte-exact .s rows whose handwritten SDK/boot origin is documented."""
+    allowed = sdk_boot_sources()
+    return [item for item in manifest_ranges(paths, ".s") if item[2] in allowed]
 
 
 def loader_functions() -> list[dict[str, object]]:
@@ -174,6 +251,42 @@ def covered(start: int, end: int,
     return total, source_path
 
 
+def aggregate_attribution() -> set[tuple[str, int, int, str]]:
+    """(module, vram, size, source) of functions individually verified inside a multi-function row."""
+    allowed = set()
+    if not AGGREGATE_ATTRIBUTION.is_file():
+        return allowed
+    for number, line in enumerate(AGGREGATE_ATTRIBUTION.read_text().splitlines(), 1):
+        if not line or line.startswith("#"):
+            continue
+        fields = line.split("\t")
+        if len(fields) != 8:
+            raise ValueError(f"{AGGREGATE_ATTRIBUTION}:{number}: malformed row")
+        allowed.add((fields[1], int(fields[2], 0), int(fields[3], 0), fields[4]))
+    return allowed
+
+
+ATTRIBUTED = None
+
+
+def credited(module: str, function: dict[str, object], start: int, end: int,
+             ranges: list[tuple[int, int, str]]) -> tuple[bool, int, str | None]:
+    """A function is complete only when one C row owns exactly its range, or when a
+    multi-function row owns it and the function is listed in the attribution table."""
+    global ATTRIBUTED
+    if ATTRIBUTED is None:
+        ATTRIBUTED = aggregate_attribution()
+    matched, source = covered(start, end, ranges)
+    if matched != end - start:
+        return False, matched, source
+    owners = [(left, right, path) for left, right, path in ranges if left < end and right > start]
+    if len(owners) == 1 and owners[0][0] == start and owners[0][1] == end:
+        return True, matched, source
+    if len(owners) == 1 and (module, int(function["vram"]), end - start, owners[0][2]) in ATTRIBUTED:
+        return True, matched, source
+    return False, matched, source
+
+
 def catalogue(path: Path, minimum_vram: int | None = None) -> list[dict[str, object]]:
     section = tomllib.loads(path.read_text())["section"][0]
     functions = section["functions"]
@@ -184,10 +297,18 @@ def catalogue(path: Path, minimum_vram: int | None = None) -> list[dict[str, obj
 
 
 def function_unit(module: str, function: dict[str, object], rom_start: int,
-                  ranges: list[tuple[int, int, str]]) -> dict[str, object]:
+                  ranges: list[tuple[int, int, str]],
+                  inline_asm_ranges: list[tuple[int, int, str]] | None = None,
+                  sdk_ranges: list[tuple[int, int, str]] | None = None
+                  ) -> dict[str, object]:
     size = int(function["size"])
-    matched, source = covered(rom_start, rom_start + size, ranges)
-    complete = matched == size
+    complete, matched, source = credited(module, function, rom_start, rom_start + size, ranges)
+    inline_complete, _inline_matched, inline_source = credited(
+        module, function, rom_start, rom_start + size, inline_asm_ranges or [])
+    original_inline_asm = not complete and inline_complete
+    sdk_owner = [item for item in (sdk_ranges or [])
+                 if item[0] <= rom_start and rom_start + size <= item[1]]
+    sdk_boot_asm = not complete and not original_inline_asm and len(sdk_owner) == 1
     unit_measures = measures(size, matched, 1, int(complete))
     name = str(function["name"])
     return {
@@ -202,7 +323,12 @@ def function_unit(module: str, function: dict[str, object], rom_start: int,
         }],
         "metadata": {
             "complete": complete,
-            "source_path": source or f"asm/us/{module}/{name}.s",
+            "credit": ("ordinary_c" if complete else
+                       "original_inline_asm" if original_inline_asm else
+                       "sdk_boot_asm" if sdk_boot_asm else "none"),
+            "source_path": (source or inline_source
+                            or (sdk_owner[0][2] if sdk_boot_asm else None)
+                            or f"asm/us/{module}/{name}.s"),
             "progress_categories": ["code"],
             "auto_generated": not complete,
         },
@@ -216,6 +342,7 @@ def build_report() -> dict[str, object]:
     manifests = [ROOT / path for path in progress["manifests"]]
     ranges = manifest_ranges(manifests, ".c", reject_instruction_asm=True)
     assembly_assisted_ranges = assisted_c_ranges(manifests)
+    inline_asm_ranges = original_inline_asm_ranges(manifests)
     assembly_ranges = manifest_ranges(manifests, ".s")
     overlay_configs = progress.get("overlay_manifests", [])
     loader_paths = progress.get("loader_manifests")
@@ -225,14 +352,19 @@ def build_report() -> dict[str, object]:
     loader_ranges = manifest_ranges(loader_manifest_paths, ".c",
                                     reject_instruction_asm=True)
     loader_assisted_ranges = assisted_c_ranges(loader_manifest_paths)
+    loader_inline_asm_ranges = original_inline_asm_ranges(loader_manifest_paths)
     loader_assembly_ranges = manifest_ranges(loader_manifest_paths, ".s")
     vram_base, rom_base = image["vram"], image["rom"]
     units = []
+    inline_asm_code = (
+        sum(end - start for start, end, _source in inline_asm_ranges)
+        + sum(end - start for start, end, _source in loader_inline_asm_ranges))
 
     resident_functions = catalogue(ROOT / progress["resident_functions"], 0x8000047C)
     for function in resident_functions:
         rom_start = rom_base + int(function["vram"]) - vram_base
-        units.append(function_unit("resident", function, rom_start, ranges))
+        units.append(function_unit("resident", function, rom_start, ranges,
+                                   inline_asm_ranges, sdk_boot_ranges(manifests)))
 
     for overlay in overlay_configs:
         overlay_paths = [ROOT / overlay["path"]]
@@ -240,15 +372,21 @@ def build_report() -> dict[str, object]:
             overlay_paths.append(ROOT / overlay["asm_path"])
         overlay_ranges = manifest_ranges(overlay_paths, ".c",
                                          reject_instruction_asm=True)
+        overlay_inline_asm_ranges = original_inline_asm_ranges(overlay_paths)
+        inline_asm_code += sum(end - start for start, end, _source
+                               in overlay_inline_asm_ranges)
         functions = catalogue(ROOT / overlay["functions"])
         module = overlay["id"]
         for function in functions:
             rom_start = overlay["rom"] + int(function["vram"]) - overlay["vram"]
-            units.append(function_unit(module, function, rom_start, overlay_ranges))
+            units.append(function_unit(module, function, rom_start, overlay_ranges,
+                                       overlay_inline_asm_ranges))
 
     for function in loader_functions():
         units.append(function_unit("boot_loader", function,
-                                   int(function["rom"]), loader_ranges))
+                                   int(function["rom"]), loader_ranges,
+                                   loader_inline_asm_ranges,
+                                   sdk_boot_ranges(loader_manifest_paths)))
 
     matched_code = (sum(end - start for start, end, _source in ranges) +
                     sum(end - start for overlay in overlay_configs
@@ -277,6 +415,23 @@ def build_report() -> dict[str, object]:
     total_functions = len(units)
     matched_functions = sum(int(unit["measures"]["complete_units"])
                             for unit in units)
+    inline_asm_functions = sum(
+        1 for unit in units
+        if unit["metadata"]["credit"] == "original_inline_asm")
+    if inline_asm_functions != progress.get("original_inline_asm_functions", 0):
+        raise ValueError(
+            "function catalogues disagree with configured original-inline-asm count: "
+            f"catalogue={inline_asm_functions}, "
+            f"configured={progress.get('original_inline_asm_functions', 0)}"
+        )
+    sdk_boot_functions = sum(
+        1 for unit in units if unit["metadata"]["credit"] == "sdk_boot_asm")
+    if sdk_boot_functions != progress.get("sdk_boot_asm_functions", 0):
+        raise ValueError(
+            "function catalogues disagree with configured sdk-boot-asm count: "
+            f"catalogue={sdk_boot_functions}, "
+            f"configured={progress.get('sdk_boot_asm_functions', 0)}"
+        )
     if total_functions != image["total_functions"]:
         raise ValueError("function catalogues disagree with configured total")
     if matched_functions != progress["matched_functions"]:
@@ -300,6 +455,20 @@ def build_report() -> dict[str, object]:
             "id": "assembly_assisted_reference",
             "name": "Assembly-assisted C reference coverage",
             "measures": measures(image["code_size"], assembly_assisted_code, 0, 0),
+        },
+        {
+            "id": "sdk_boot_asm",
+            "name": "Exact handwritten SDK/boot assembly with documented provenance (not C)",
+            "measures": measures(image["code_size"], sum(
+                int(unit["functions"][0]["size"]) for unit in units
+                if unit["metadata"]["credit"] == "sdk_boot_asm"),
+                total_functions, sdk_boot_functions),
+        },
+        {
+            "id": "original_inline_asm",
+            "name": "Exact C using only the audited FIXMUL/FIXMUL8 inline-asm macros",
+            "measures": measures(image["code_size"], inline_asm_code,
+                                 total_functions, inline_asm_functions),
         },
         {
             "id": "program_data",
@@ -422,6 +591,81 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 "measurement": {
                     "kind": "ratio",
                     "completed": totals["matched_functions"],
+                    "total": totals["total_functions"],
+                    "unit": "functions",
+                },
+            },
+            {
+                "id": "original-inline-asm-functions",
+                "label": "Exact C functions using original inline-asm macros",
+                "scope": (
+                    "Functions reproduced exactly from .c sources whose only "
+                    "assembly is the audited FIXMUL/FIXMUL8 macros of "
+                    "include/fixmul.h, each use matching the original macro "
+                    "expansion; reported separately and never counted as "
+                    "ordinary C."
+                ),
+                "measurement": {
+                    "kind": "ratio",
+                    "completed": int(next(
+                        category["measures"]["complete_units"]
+                        for category in report["categories"]
+                        if category["id"] == "original_inline_asm"
+                    )),
+                    "total": totals["total_functions"],
+                    "unit": "functions",
+                },
+            },
+            {
+                "id": "decompiled-functions-combined",
+                "label": "Decompiled functions (ordinary C + original inline-asm macros)",
+                "scope": (
+                    "Sum of the ordinary C-decompiled and original-inline-asm "
+                    "function tracks; this total is not an ordinary-C claim."
+                ),
+                "measurement": {
+                    "kind": "ratio",
+                    "completed": totals["matched_functions"] + int(next(
+                        category["measures"]["complete_units"]
+                        for category in report["categories"]
+                        if category["id"] == "original_inline_asm"
+                    )),
+                    "total": totals["total_functions"],
+                    "unit": "functions",
+                },
+            },
+            {
+                "id": "sdk-boot-assembly-functions",
+                "label": "Exact handwritten SDK/boot assembly functions",
+                "scope": (
+                    "Catalogue functions owned by byte-exact .s units of handwritten "
+                    "libultra/boot assembly with pinned upstream provenance or documented "
+                    "boot evidence; never counted as decompiled C."
+                ),
+                "measurement": {
+                    "kind": "ratio",
+                    "completed": int(next(
+                        category["measures"]["complete_units"]
+                        for category in report["categories"]
+                        if category["id"] == "sdk_boot_asm"
+                    )),
+                    "total": totals["total_functions"],
+                    "unit": "functions",
+                },
+            },
+            {
+                "id": "exact-functions-all-classes",
+                "label": "Byte-exact functions, all classes (ordinary C + original inline-asm macros + SDK/boot assembly)",
+                "scope": (
+                    "Sum of the ordinary C, original-inline-asm and SDK/boot assembly "
+                    "function tracks; this is not an ordinary-C claim."
+                ),
+                "measurement": {
+                    "kind": "ratio",
+                    "completed": totals["matched_functions"] + sum(int(next(
+                        category["measures"]["complete_units"]
+                        for category in report["categories"]
+                        if category["id"] == cid)) for cid in ("original_inline_asm", "sdk_boot_asm")),
                     "total": totals["total_functions"],
                     "unit": "functions",
                 },

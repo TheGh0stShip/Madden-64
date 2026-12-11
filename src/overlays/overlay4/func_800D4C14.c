@@ -15,7 +15,7 @@ typedef struct {
     s32 unk_8C;
 } Object;
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s32 func_800D4C14(Object *obj) {
     obj->unk_24->unk_14 &= ~0x20;

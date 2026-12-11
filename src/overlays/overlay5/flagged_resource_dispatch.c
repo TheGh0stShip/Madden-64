@@ -6,10 +6,10 @@
 
 extern u8 FLAG;
 extern u8 RESOURCE;
-void func_800DD514(void* resource);
+void overlay5_resource_enqueue(void* resource);
 
 s32 overlay5_flagged_resource_dispatch(void) {
     FLAG = FLAG_VALUE;
-    func_800DD514(&RESOURCE);
+    overlay5_resource_enqueue(&RESOURCE);
     return 25;
 }

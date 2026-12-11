@@ -69,7 +69,7 @@ extern s16 D_800886E0;
 extern s16 D_80089512;
 extern Obj *D_8008A058;
 extern s32 D_8008A3DC;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s32 func_800D1090(Obj *arg0) {
     Msg m;
@@ -78,7 +78,7 @@ s32 func_800D1090(Obj *arg0) {
     Obj *bp, *p;
     Sub *s, *ps, *fs;
     s32 idx;
-    s32 bx, dt, t0;
+    s32 bx, t0; u16 dt;
 
     if (D_8008A058 != arg0) {
         if (arg0->x30 >= 0x14) {

@@ -9,7 +9,7 @@ extern u8 D_80086CE8[];
 extern u8 D_8008951A;
 
 void func_800A2E4C(void *state, void *object);
-void func_800D5D28(void *object);
+void overlay5_resource_bundle_release(void *object);
 void func_800B18DC(void);
 
 void func_800CA508(void *object) {
@@ -30,6 +30,6 @@ void func_800CA508(void *object) {
             }
         }
     }
-    func_800D5D28(object);
+    overlay5_resource_bundle_release(object);
     func_800B18DC();
 }

@@ -52,9 +52,16 @@ s32 func_800A1D28(s32, void *);
 void func_800BD734(s32);
 void func_800BD79C(s32);
 
+/* Create the task, publish it in slot 0, then start it. */
+static inline void player_task_create(void) {
+    Task *task = func_8000D740(D_80085298, 8, D_80069BA8);
+
+    D_80080834[0] = task;
+    func_8000EC58(task);
+}
+
 s32 func_800A6264(s32 arg0, Player *player) {
     Vec3i scale;
-    Task *task;
 
     if (arg0 == 1) {
         D_80087FA0 = player;
@@ -69,15 +76,7 @@ s32 func_800A6264(s32 arg0, Player *player) {
         D_80080838 = 0;
         D_8008085C = 0;
         func_8000F31C();
-        if (D_80088AE4 != 0) {
-            task = func_8000D740(D_80085298, 8, D_80069BA8);
-            D_80080834[0] = task;
-            func_8000EC58(task);
-        } else {
-            task = func_8000D740(D_80085298, 8, D_80069BA8);
-            D_80080834[0] = task;
-            func_8000EC58(task);
-        }
+        player_task_create();
         scale.x = 0x3126;
         scale.y = 0x3126;
         scale.z = 0x3126;

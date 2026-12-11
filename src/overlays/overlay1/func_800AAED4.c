@@ -26,7 +26,7 @@ typedef struct {
     u16 unk_84;
 } Anim;
 
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 void func_8000C9AC(s32, u16 *);
 void func_8000CA20(s32, s32 *);
 s16 func_8001A958(u16);

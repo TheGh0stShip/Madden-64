@@ -29,7 +29,7 @@ typedef struct RuntimeWindowRenderState {
 extern void func_8001ECAC(void* owner, u32 index, s32 color);
 
 void func_800DB934(RuntimeWindowRenderState* state) {
-    volatile u8 scratch[16];
+    u8 scratch[16];
     u32 row;
 
     (void)scratch;

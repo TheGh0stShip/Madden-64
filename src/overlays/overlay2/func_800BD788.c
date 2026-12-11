@@ -32,7 +32,6 @@ s16 func_800BD788(Request* req, u16 team, u16 opponent) {
     Query query;
     Result result;
     s16 i;
-    s32* items;
     s32 ret;
 
     func_800D67B8(req);
@@ -41,9 +40,8 @@ s16 func_800BD788(Request* req, u16 team, u16 opponent) {
     query.handles[0] = func_80022A3C(0, team);
     query.handles[1] = func_80022A3C(1, opponent);
     func_8003DDF8(D_800C313C, &query, &result, 0x96, 0);
-    items = result.items;
     for (i = 0; i < 3; i++) {
-        req->items[i] = (&result.items[0])[i];
+        req->items[i] = *(result.items + i);
     }
     req->unkC = D_800C3150;
     req->unk10 = D_800C3154;

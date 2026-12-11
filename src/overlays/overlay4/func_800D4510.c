@@ -9,7 +9,7 @@ typedef struct Obj {
 
 s32 func_800D2E18(Obj *);
 extern s16 D_80089320;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s16 D_800886E0;
 extern s32 D_80087A70;
 extern s16 D_800857F0;

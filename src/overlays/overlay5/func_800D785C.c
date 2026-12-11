@@ -42,7 +42,7 @@ extern s16 D_80089308[];
 extern s32 D_80089490[];
 extern s16 D_80089598[];
 extern s16 D_8008A5B0;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_8008A758[];
 extern void *D_8008AFA0;
 extern u8 D_800BFE08[];
@@ -72,7 +72,6 @@ void func_800D785C(void *arg0, s32 arg1, s32 arg2) {
     mode = 0;
     self = arg0;
     st = ((Self *)arg0)->st;
-    i = 0;
     timer = 0;
     sp30 = 0;
     for (i = 0; i < D_80086DA8; i++) {
@@ -234,10 +233,11 @@ void func_800D785C(void *arg0, s32 arg1, s32 arg2) {
                 if (sp30 & 0xD000) {
                     done = 1;
                 }
-            } while (0);
-            if (done != 0) {
+                if (done == 0) {
+                    break;
+                }
                 done = func_80011AA8(done);
-            }
+            } while (done == 0);
         }
         func_80011AF4();
         func_800313AC();

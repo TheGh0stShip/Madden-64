@@ -1,13 +1,34 @@
 #include "types.h"
-/* Field access at a byte offset from a base whose layout is not yet named. */
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 #ifndef NULL
 #define NULL 0
 #endif
-extern u8 D_80073524[];
-extern u8 D_80073523[];
-extern u8 D_80086DDC[];
+/* 16-byte records at 0x80073520, indexed by func_8003DDA4(). */
+typedef struct TeamRecord {
+    u8 pad00[3];
+    u8 flags;       /* 0x03 */
+    u8 bank;        /* 0x04 */
+    u8 pad05[11];
+} TeamRecord;
+
+typedef struct Body {
+    u8 pad00[0x1C];
+    s32 x;          /* 0x1C */
+    s32 y;          /* 0x20 */
+} Body;
+
+typedef struct Actor {
+    u8 pad00[0x24];
+    Body *body;     /* 0x24 */
+} Actor;
+
+typedef struct Scene {
+    u8 pad00[8];
+    s32 root;       /* 0x08 */
+} Scene;
+
+extern TeamRecord D_80073520[];
+extern s8 D_80086DDC[];
 
 s32 func_8000B2E0(s32 *);                   /* extern */
 s32 func_8000B6F8(s32, s32);                /* extern */
@@ -25,7 +46,7 @@ s32 func_8000CB78(s32, s32, s32);       /* extern */
 s32 func_8000CE10(s32, s32, s32);       /* extern */
 s32 func_8000D2C0(s32 *);                   /* extern */
 s32 func_8000D5BC(s32, s32, s32);       /* extern */
-void *func_8000D740(s32, s32, u16 *);           /* extern */
+Scene *func_8000D740(s32, s32, u16 *);           /* extern */
 s32 func_8000F31C();                            /* extern */
 s32 func_80016E80(s32, s32 *, s32); /* extern */
 s32 func_80016FC4(s32);                         /* extern */
@@ -105,8 +126,8 @@ extern u8 D_80082DDC;
 extern u16 D_80084F24;
 extern s32 D_80084F30;
 extern s32 D_80084F34;
-extern u8 *D_80085040[];
-extern u8 *D_80085098[];
+extern Actor *D_80085040[];
+extern Actor *D_80085098[];
 extern s32 D_80085298;
 extern s16 D_800857F0;
 extern s32 *D_80085A30;
@@ -216,7 +237,7 @@ void func_800E6290(void) {
     u16 temp_v0_3;
     void **temp_v1;
     void **temp_v1_2;
-    void *temp_v0_5;
+    Scene *temp_v0_5;
 
     D_80086C88 = 0;
     D_8007AB40 = func_8003CBB8();
@@ -273,7 +294,7 @@ void func_800E6290(void) {
     D_8007AB30 = temp_v0_3;
     func_80097194(temp_v0_3 & 0xFFFF, 4);
     func_800BF278(D_8007AB30);
-    temp_s0 = M2C_FIELD((s8 *)&D_80073523 + ((func_8003DDA4() & 0xFFFF) * 0x10), u8 *, 0) & 1;
+    temp_s0 = D_80073520[func_8003DDA4() & 0xFFFF].flags & 1;
     func_80094C08();
     func_800334B8();
     D_800892C0 = NULL;
@@ -312,7 +333,7 @@ void func_800E6290(void) {
         D_800892C0 = func_8000D740(D_80087A64, 0xD, &D_80069BD4);
         func_800334B8();
     }
-    if (!(M2C_FIELD((s8 *)&D_80073523 + ((func_8003DDA4() & 0xFFFF) * 0x10), u8 *, 0) & 4)) {
+    if (!(D_80073520[func_8003DDA4() & 0xFFFF].flags & 4)) {
         D_80064A4C = func_80031A1C(0xFFF) & 0xE00;
         D_80064A4E = func_80031A1C(0x180);
         i = 0;
@@ -326,7 +347,7 @@ void func_800E6290(void) {
     } while (i < 4);
     switch (D_80087A68) {                           /* switch 2; irregular */
     case 1:                                         /* switch 2 */
-        if (!(M2C_FIELD((s8 *)&D_80073523 + ((func_8003DDA4() & 0xFFFF) * 0x10), u8 *, 0) & 8)) {
+        if (!(D_80073520[func_8003DDA4() & 0xFFFF].flags & 8)) {
             D_80069BE2 = 1;
             D_80069BDE = 0x1D;
             D_80069BE0 = 0x1E;
@@ -339,14 +360,14 @@ void func_800E6290(void) {
         }
         break;
     case 3:                                         /* switch 2 */
-        if (!(M2C_FIELD((s8 *)&D_80073523 + ((func_8003DDA4() & 0xFFFF) * 0x10), u8 *, 0) & 8)) {
+        if (!(D_80073520[func_8003DDA4() & 0xFFFF].flags & 8)) {
             D_80069BEB = 4;
             D_80069BE4.id = D_800886FC;
             D_8008A3E8[0] = func_8000D740(D_80087A64, 0xD, &D_80069BE4);
         }
         break;
     case 2:                                         /* switch 2 */
-        if (!(M2C_FIELD((s8 *)&D_80073523 + ((func_8003DDA4() & 0xFFFF) * 0x10), u8 *, 0) & 4)) {
+        if (!(D_80073520[func_8003DDA4() & 0xFFFF].flags & 4)) {
             D_80064A4E = func_80031A1C(0x100) + 0x200;
         }
         break;
@@ -405,9 +426,9 @@ void func_800E6290(void) {
     func_800334B8();
     D_80088630 = func_80033AA8(0, &D_80069C7C);
     func_80095024();
-    func_8003DBB0(M2C_FIELD((s8 *)&D_80073524 + ((func_8003DDA4() & 0xFFFF) * 0x10), u8 *, 0));
+    func_8003DBB0(D_80073520[func_8003DDA4() & 0xFFFF].bank);
     temp_v0_5 = func_8000D740(D_80087A64, 3, NULL);
-    temp_a1 = M2C_FIELD(temp_v0_5, s32 *, 8);
+    temp_a1 = temp_v0_5->root;
     D_80089300 = temp_v0_5;
     D_80085298 = temp_a1;
     func_800BF6F0(0x16, temp_a1);
@@ -425,15 +446,15 @@ void func_800E6290(void) {
     D_80087A6A = 0;
     i = 0;
     while (i < (u16)D_8008B672 >> 1) {
-        M2C_FIELD(M2C_FIELD(D_80085040[i], void **, 0x24), s32 *, 0x1C) = 0xFE700000;
-        M2C_FIELD(M2C_FIELD(D_80085040[i], void **, 0x24), s32 *, 0x20) = i * 0x300000;
+        D_80085040[i]->body->x = 0xFE700000;
+        D_80085040[i]->body->y = i * 0x300000;
         func_800C16A0(D_80085040[i], 0x3FF);
         i++;
     }
     i = 0;
     while (i < (u16)D_8008B672 >> 1) {
-        M2C_FIELD(M2C_FIELD(D_80085098[i], void **, 0x24), s32 *, 0x1C) = 0x01900000;
-        M2C_FIELD(M2C_FIELD(D_80085098[i], void **, 0x24), s32 *, 0x20) = -(i * 0x300000);
+        D_80085098[i]->body->x = 0x01900000;
+        D_80085098[i]->body->y = -(i * 0x300000);
         func_800C16A0(D_80085098[i], 0xBFF);
         i++;
     }
@@ -491,8 +512,8 @@ void func_800E6290(void) {
         D_8008AFC6 = 0;
         D_8008951A = 0;
     }
-    M2C_FIELD((s8 *)&D_80086DDC + (D_80088AE4), s8 *, 0) = 2;
-    M2C_FIELD((s8 *)&D_80086DDC + (D_800886E0), s8 *, 0) = 2;
+    D_80086DDC[D_80088AE4] = 2;
+    D_80086DDC[D_800886E0] = 2;
     func_800334B8();
     func_8000CB78(D_80088090, 0, 0);
     func_800417C0();

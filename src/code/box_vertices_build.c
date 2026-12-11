@@ -1,7 +1,7 @@
 #include "types.h"
 
-void box_vertices_build(s32 *vertices, const volatile s32 *center,
-                        const volatile s32 *extent)
+void box_vertices_build(s32 *vertices, const s32 *center,
+                        const s32 *extent)
 {
     s32 center_x = center[0];
     s32 center_y = center[1];

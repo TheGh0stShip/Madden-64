@@ -1,42 +1,32 @@
 #include "types.h"
 
 extern s16 D_80089320;
-extern volatile u16 D_80082D50[][0x10A6];
+extern u16 D_80082D50[]; /* team records, 0x214C bytes each */
 
-void roster_stat_add(u32 team_arg, u32 stat_arg, s32 amount)
+void roster_stat_add(u16 team, u16 stat, s32 amount)
 {
-    s32 index;
-    s32 stat;
-    u32 team_offset;
+    u32 offset;
+    u8 *base;
 
-    if (D_80089320 != 0) {
-        goto range_23_26;
+    if (D_80089320 == 0) {
+        switch (stat) {
+        case 8:
+        case 9:
+        case 13:
+        case 14:
+            break;
+        default:
+            return;
+        }
     }
-    index = (u16)stat_arg;
-    if (index < 8) {
+    switch (stat) {
+    case 23:
+    case 24:
+    case 25:
+    case 26:
         return;
     }
-    if (index < 10) {
-        goto range_23_26;
-    }
-    if (index >= 15) {
-        return;
-    }
-    if (index < 13) {
-        return;
-    }
-range_23_26:
-    stat = (s32)(u16)stat_arg;
-    if (stat >= 27) {
-        goto update;
-    }
-    if (stat >= 23) {
-        return;
-    }
-update:
-    do {
-        team_offset = (u16)team_arg * 0x214C;
-    } while (0);
-    team_arg = (u32)D_80082D50;
-    ((volatile u16 *)((u8 *)team_arg + team_offset))[stat] += amount;
+    offset = team * 0x214C;
+    base = (u8 *)D_80082D50;
+    ((u16 *)(base + offset))[stat] += amount;
 }

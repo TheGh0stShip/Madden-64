@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u32 D_8008B638;
 extern u16 D_800892B4[];
 extern u16 D_80085A40;

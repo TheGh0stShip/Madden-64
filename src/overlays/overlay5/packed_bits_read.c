@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_800E2968(u8 *data, s16 bit);
+s32 overlay5_packed_bit_get(u8 *data, s16 bit);
 
 s16 overlay5_packed_bits_read(u8 *data, s16 bit, s16 count) {
     s32 shift;
@@ -12,7 +12,7 @@ s16 overlay5_packed_bits_read(u8 *data, s16 bit, s16 count) {
     remaining = count - 1;
     if (count != 0) {
         do {
-            result |= (u16)func_800E2968(data, bit) << shift;
+            result |= (u16)overlay5_packed_bit_get(data, bit) << shift;
             bit++;
             shift++;
         } while (remaining-- != 0);

@@ -4,7 +4,7 @@ extern s32 D_800734F8;
 extern s32 D_80085C08[];
 extern u8 D_80086188;
 extern u32 D_8008929C;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u16 D_8008AFD0;
 
 void func_8003D464(s32 id);

@@ -40,7 +40,7 @@ void func_800D5E0C(
     Overlay5EventFlags *runtime
 );
 void func_800DF72C(void);
-void func_800D5DA0(Overlay5EventObject *object);
+void overlay5_runtime_event_stop(Overlay5EventObject *object);
 
 void overlay5_object_event_dispatch(
     Overlay5EventObject *object,
@@ -74,7 +74,7 @@ void overlay5_object_event_dispatch(
         }
 
         case 12:
-            func_800D5DA0(object);
+            overlay5_runtime_event_stop(object);
             break;
     }
 }

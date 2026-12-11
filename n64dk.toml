@@ -60,3 +60,21 @@ search_ceiling = 40
 [run.images.resident.recipes]
 "config/us/matching_kmc_units.tsv" = "kmc+builtin"
 "config/us/matching_ido_sources.tsv" = "ido5.3"
+"config/us/matching_asm_units.tsv" = "as"
+"config/us/matching_startup_asm_units.tsv" = "gnu-as"
+"config/us/matching_rsp_asm_units.tsv" = "gnu-as"
+"config/us/matching_rsp_graphics_asm_units.tsv" = "rsp-as"
+
+[run.images.overlay1.recipes]
+"config/us/matching_overlay1_kmc_units.tsv" = "kmc+builtin"
+"config/us/matching_overlay1_asm_units.tsv" = "as"
+
+[run.images.overlay2.recipes]
+"config/us/matching_overlay2_kmc_units.tsv" = "kmc+builtin"
+
+[run.images.overlay4.recipes]
+"config/us/matching_overlay4_kmc_units.tsv" = "kmc+builtin"
+"config/us/matching_overlay4_asm_units.tsv" = "as"
+
+[run.images.overlay5.recipes]
+"config/us/matching_overlay5_kmc_units.tsv" = "kmc+builtin"

@@ -4,7 +4,7 @@ extern s32 D_800712C8;
 extern s32 D_800734F8;
 extern s32 D_80086DE0;
 extern void *D_800876C0;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern void func_8003D464(void *value);
 extern void func_8002FFEC(void *callback);
 

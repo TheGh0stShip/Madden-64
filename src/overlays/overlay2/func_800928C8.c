@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "types.h"
 
 typedef struct { u8 pad[2]; s8 unk2; s8 unk3; u8 unk4; } Hdr;
 typedef struct { u8 home, away, hs, as, flags; } Game;

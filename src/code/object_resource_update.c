@@ -1,6 +1,5 @@
 #include "types.h"
-#include "../../include/fixmul.h"
-/* assembly-assisted: FIXMUL8 expands to inline asm in fixmul.h. */
+#include "fixmul.h"
 
 typedef struct Obj {
     u8 pad0[0x28];

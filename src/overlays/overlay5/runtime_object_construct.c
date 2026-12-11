@@ -47,10 +47,10 @@ Overlay5ConstructRegistration *func_8000D740(
     s32 mode,
     Overlay5ConstructArgs *args
 );
-void func_800DD7E8(Overlay5ConstructEvent *event);
+void overlay5_runtime_optional_resource_dispatch(Overlay5ConstructEvent *event);
 void *func_800E06C4(s32 mode, Overlay5ConstructConfig *config);
-void func_800E08A4(void *runtime);
-Overlay5ConstructRegistration *func_800D5F78(s32 value, void *runtime);
+void overlay5_runtime_object_replace(void *runtime);
+Overlay5ConstructRegistration *overlay5_registration_configure(s32 value, void *runtime);
 
 void *overlay5_runtime_object_construct(
     s32 value,
@@ -87,13 +87,13 @@ void *overlay5_runtime_object_construct(
         event.value = 0;
         event.type = 3;
         event.priority = 10;
-        func_800DD7E8(&event);
+        overlay5_runtime_optional_resource_dispatch(&event);
     }
 
     runtime = func_800E06C4(0, config);
     object->runtime = runtime;
-    func_800E08A4(runtime);
-    object->secondary = func_800D5F78(object->secondary_value, runtime);
+    overlay5_runtime_object_replace(runtime);
+    object->secondary = overlay5_registration_configure(object->secondary_value, runtime);
     object->state = 0;
     return runtime;
 }

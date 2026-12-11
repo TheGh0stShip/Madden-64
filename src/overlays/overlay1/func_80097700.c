@@ -16,7 +16,7 @@ extern u16 D_80088074;
 extern s16 D_800886E0;
 extern s16 D_80088AE4;
 extern s16 D_80089320;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_80097700(void) {
     u16 temp_v0;

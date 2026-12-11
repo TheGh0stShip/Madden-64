@@ -48,7 +48,7 @@ extern s16 D_800886E0;
 extern s16 D_80089320;
 extern Obj *D_8008A058;
 extern Obj *D_8008A3DC;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s8 D_8008B320[];
 
 extern u16 func_80031A1C(u16);

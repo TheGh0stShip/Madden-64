@@ -43,7 +43,7 @@ typedef struct {
     u8 pad12[6];
 } Task;
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_80080C10;
 extern s32 D_8008A058;
 extern s32 D_80072C58[];

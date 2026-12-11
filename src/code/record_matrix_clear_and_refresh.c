@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern volatile u8 D_80081602[];
+extern u8 D_80081602[];
 extern u16 D_8008B672;
 extern void func_8003B9C0(u16 value, u16 index, u16 copy);
 

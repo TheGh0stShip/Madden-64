@@ -34,8 +34,8 @@ void func_800D5E0C(
     u8 kind,
     Overlay5DispatchFlags *runtime
 );
-void func_800DD514(s32 value);
-void func_800D5DA0(Overlay5DispatchObject *object);
+void overlay5_resource_enqueue(s32 value);
+void overlay5_runtime_event_stop(Overlay5DispatchObject *object);
 
 void overlay5_object_state_dispatch(
     Overlay5DispatchObject *object,
@@ -57,11 +57,11 @@ void overlay5_object_state_dispatch(
             break;
 
         case 28:
-            func_800DD514(0);
+            overlay5_resource_enqueue(0);
             break;
 
         case 12:
-            func_800D5DA0(object);
+            overlay5_runtime_event_stop(object);
             break;
     }
 }

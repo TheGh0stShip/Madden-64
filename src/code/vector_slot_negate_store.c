@@ -17,14 +17,14 @@ void vector_slot_negate_store(const s32 *vector, u8 *color, u32 slot,
     u32 post_offset;
 
     if (saved_active != 0) {
-        const volatile s32 *saved_vector = vector;
+        const s32 *saved_vector = vector;
         slot_index = (u8)saved_slot;
         offset = slot_index << 2;
         offset += slot_index;
         offset <<= 3;
-        *(volatile s32 *)(D_80078300 + offset) = -saved_vector[0];
-        *(volatile s32 *)(D_80078304 + offset) = -saved_vector[2];
-        *(volatile s32 *)(D_80078308 + offset) = -saved_vector[1];
+        *(s32 *)(D_80078300 + offset) = -saved_vector[0];
+        *(s32 *)(D_80078304 + offset) = -saved_vector[2];
+        *(s32 *)(D_80078308 + offset) = -saved_vector[1];
         func_8000E05C((u8)slot_index, color);
     }
     post_index = (u8)saved_slot;

@@ -33,16 +33,16 @@ class AttackSurfaceTests(unittest.TestCase):
 
     def test_public_function_totals_are_preserved(self):
         modules = self.analysis["functions"]["modules"]
-        self.assertEqual(sum(item["functions"] for item in modules.values()), 3232)
+        self.assertEqual(sum(item["functions"] for item in modules.values()), 3205)
         self.assertEqual(sum(item["matched_functions"] for item in modules.values()),
-                         3084)
+                         3081)
 
     def test_provisional_catalogue_is_not_presented_as_complete_coverage(self):
         status = self.analysis["functions"]["catalogue_status"]
         self.assertTrue(status["provisional"])
         self.assertEqual(status["program_code_bytes"], 1082496)
-        self.assertEqual(status["catalogue_body_bytes"], 1052504)
-        self.assertEqual(status["code_bytes_outside_catalogue_bodies"], 29992)
+        self.assertEqual(status["catalogue_body_bytes"], 1061052)
+        self.assertEqual(status["code_bytes_outside_catalogue_bodies"], 21444)
         self.assertEqual(status["boundary_audits"]["resident"]["in_text_data_bytes"],
                          0x38C8)
         self.assertGreater(

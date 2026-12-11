@@ -15,7 +15,7 @@ typedef struct { s32 x; s32 y; } Pos2;
 extern Pos2 D_80084F30;
 extern s16 D_80089320;
 extern s16 D_800894FC;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_80069E10[3];
 extern s32 D_80069E1C[3];
 

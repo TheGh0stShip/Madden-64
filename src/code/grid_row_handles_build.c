@@ -20,7 +20,7 @@ void grid_row_handles_build(u16 group, u16 start, u16 row)
         GridRow *entry;
         u8 *base;
 
-        *(volatile u32 *)((u8 *)D_8007A8E8 + offset + 0x28) = store_value;
+        *(u32 *)((u8 *)D_8007A8E8 + offset + 0x28) = store_value;
         base = (u8 *)D_8007A8E8;
         index = 0;
         entry = (GridRow *)(offset + (u32)base);

@@ -23,7 +23,7 @@ typedef struct Overlay5PackedStopEvent {
     u8 priority;
 } Overlay5PackedStopEvent;
 
-void func_800DD82C(Overlay5PackedStopEvent *event);
+void overlay5_runtime_resource_rebuild(Overlay5PackedStopEvent *event);
 
 void overlay5_runtime_event_stop(Overlay5RuntimeStop *object) {
     if (object->event != 0) {
@@ -34,7 +34,7 @@ void overlay5_runtime_event_stop(Overlay5RuntimeStop *object) {
         event.event = object->event;
         event.type = 2;
         event.priority = 10;
-        func_800DD82C(&event);
+        overlay5_runtime_resource_rebuild(&event);
     }
     object->runtime->flags &= ~1;
 }

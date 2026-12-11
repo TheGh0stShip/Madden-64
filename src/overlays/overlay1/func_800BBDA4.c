@@ -1,5 +1,17 @@
 #include "types.h"
 
+typedef struct Node {
+    struct Node *next;
+    struct Node *prev;
+} Node;
+
+typedef struct {
+    Node *head;
+    Node *cur;
+    u8 pad08[4];
+    u8 active;
+} Queue;
+
 typedef struct {
     u8 unk_00[0x14];
     s32 unk_14;
@@ -46,9 +58,8 @@ extern s16 D_800718E2;
 extern Setup *D_800718E8;
 extern s16 D_800718EC;
 extern void (*D_80071904[])(void);
-extern s32 *D_80071938;
-extern s32 *volatile D_8007193C;
-extern s32 D_80071940;
+extern Node *D_80071938;
+extern Queue D_8007193C;
 extern s8 D_80071948;
 extern Player *D_80085040[][22];
 extern Obj *D_800850A4;
@@ -72,8 +83,8 @@ s32 func_800B7680(u16 mode, s32 arg1) {
 
     func_800B6CC0();
     func_800B6D6C(mode, arg1);
-    D_8007193C = D_80071938;
-    D_80071940 = *D_8007193C;
+    D_8007193C.head = D_80071938;
+    D_8007193C.cur = D_8007193C.head->next;
     D_800718E0 = 1;
     D_800718E2 = 1;
     func_8000CB78(D_80088090, 0, 0);

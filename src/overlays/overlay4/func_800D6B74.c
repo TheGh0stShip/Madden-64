@@ -41,7 +41,7 @@ extern s16 D_800886E0;
 extern s16 D_80089320;
 extern s8 D_80089550[];
 extern Player *D_8008A058;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s8 D_8008B310[];
 extern s8 D_8008B320[];
 extern void func_800DBFA8(Team *teams);

@@ -1,2 +1,5 @@
 # IDO 5.3; VRAM SIZE STATUS
-func_8000DBF8	8000DBF8	8	matched
+# Legacy status table (read by no project tool). Its only row duplicated the ROM-keyed owner
+# config/us/matching_ido_sources.tsv:8 (0xE7F8 0x8 src/code/func_8000DBF8.c) and produced a duplicate-owner report;
+# kept here commented for provenance (agent 20, campaign QA item 3).
+# func_8000DBF8	8000DBF8	8	matched

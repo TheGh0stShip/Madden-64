@@ -14,7 +14,7 @@ typedef struct {
     s32 state;
 } Obj;
 
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_800C0BBC(Obj *, s32);
 void func_800C0C8C(Obj *, s32);

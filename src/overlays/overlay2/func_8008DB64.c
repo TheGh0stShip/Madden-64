@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "types.h"
 
 extern char D_80001408[];
 extern u16 D_800C4AD0[];

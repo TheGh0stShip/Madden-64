@@ -1,6 +1,6 @@
 #include "types.h"
 
-s16 func_800AD9B0(u16);
+s16 overlay2_return_zero(u16);
 
 s32 func_800AD9B8(u16 count) {
     s32 found;
@@ -11,7 +11,7 @@ s32 func_800AD9B8(u16 count) {
         i = 0;
         if (count != 0) {
             do {
-                if (func_800AD9B0(i) != 0) {
+                if (overlay2_return_zero(i) != 0) {
                     found = 1;
                     break;
                 }

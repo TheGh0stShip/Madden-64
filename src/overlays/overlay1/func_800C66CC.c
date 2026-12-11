@@ -15,7 +15,7 @@ extern Target *D_80087B58;
 extern s16 D_800894FC;
 extern s32 D_80089520;
 extern Target *D_8008A058;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s16 D_8008B62A;
 
 s32 func_800A29C0(Target *);

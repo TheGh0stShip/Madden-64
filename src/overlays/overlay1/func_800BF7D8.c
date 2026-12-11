@@ -18,22 +18,20 @@ extern s32 D_80080C1C;
 extern Actor *D_8008A058;
 
 s32 func_800BD694(Actor *);
-s32 func_800BD6CC(void);
+s32 func_800BD6CC(Actor *);
 void func_800BD79C(s32, s32);
 
 s32 func_800BF7D8(Actor *actor) {
-    s32 mask = func_800BD6CC();
+    s32 mask = func_800BD6CC(actor);
     s32 bits = func_800BD694(actor);
     s32 slot;
 
     mask &= ~bits;
     if (actor != D_8008A058) {
-        do {
-            slot = actor->slot & 0xBF;
-            if (bits & D_80072720[D_8008B2A8[slot]]->mask) {
-                func_800BD79C(slot, bits);
-            }
-        } while (0);
+        slot = actor->slot & 0xBF;
+        if (bits & D_80072720[D_8008B2A8[slot]]->mask) {
+            func_800BD79C(slot, bits);
+        }
     } else if (D_80080C1C & mask) {
         actor->unk8C = -actor->unk8C;
     }

@@ -7,7 +7,7 @@ typedef struct {
     s32 timer;
 } TimedObject;
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s32 func_800E3D64(TimedObject *obj) {
     s32 remaining;

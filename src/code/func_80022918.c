@@ -19,7 +19,7 @@ void func_80022918(s32 input0, s32 input1, s32 input2)
     u16 arg2 = input2;
     s32 first;
     s16 second;
-    u16 value;
+    s32 value;
     u16 index = 0;
     u8 type = 1;
 

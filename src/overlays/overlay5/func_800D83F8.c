@@ -32,7 +32,7 @@ extern void func_8000D874(void *owner, void *resource);
 extern void func_8000D834(void *owner, void *resource);
 extern void func_80032F3C(s32 pool, void *memory);
 extern void func_80017C24(void *memory);
-extern void func_800DD788(s32 value);
+extern void overlay5_indexed_resource_release(s32 value);
 extern u16 func_80016FD4(void);
 extern void func_80035F88(u16 value, s32 sound);
 
@@ -59,10 +59,10 @@ void func_800D83F8(ObjectD83F8 *object) {
         func_8000D874(D_80087AA8, object->resources[i]);
         func_8000D834(D_8008931C, object->resources[i]);
     }
-    func_800DD788(0x13);
-    func_800DD788(0x14);
-    func_800DD788(0x15);
-    func_800DD788(0x16);
+    overlay5_indexed_resource_release(0x13);
+    overlay5_indexed_resource_release(0x14);
+    overlay5_indexed_resource_release(0x15);
+    overlay5_indexed_resource_release(0x16);
     if (D_800E6C28 == 2) {
         func_80035F88(func_80016FD4(), 0x8F);
     }

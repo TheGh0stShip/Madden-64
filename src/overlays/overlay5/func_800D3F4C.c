@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s16 func_800D3F4C(s16 steps, s32 *position, s16 limit, s16 direction) {
     s32 next;

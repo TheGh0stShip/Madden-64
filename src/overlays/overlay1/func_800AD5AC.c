@@ -12,7 +12,7 @@ extern s8 D_8006B7C4[];
 extern s32 D_8007A100;
 extern u16 D_8007A160;
 extern s32 D_80080C10;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_800AD5AC(void) {
     u16 temp_v0;

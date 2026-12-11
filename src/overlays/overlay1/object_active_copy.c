@@ -1,24 +1,25 @@
 #include "types.h"
 
-extern u8 *D_8008794C;
-extern u8 *D_8008A5EC;
-extern s16 D_800718EC;
+typedef struct {
+    u8 unk_00[0x14];
+    s32 flags;
+    u8 unk_18[0x4];
+    s32 x;
+    s32 y;
+} Cam;
 
-void func_800BAA9C(u8 *object)
+extern Cam *D_8008794C;
+extern Cam *D_8008A5EC[];
+extern u16 D_800718EC;
+
+void func_800BAA9C(Cam *cam)
 {
-    u8 *active;
-    u32 position;
-    u32 flags;
+    Cam *active;
 
     active = D_8008794C;
-    D_8008A5EC = object;
-    do {
-        *(u32 *)(active + 0x1C) = *(u32 *)(object + 0x1C);
-        position = *(u32 *)(object + 0x20);
-    } while (0);
-    flags = *(u32 *)(active + 0x14);
+    D_8008A5EC[0] = cam;
+    active->x = cam->x;
+    active->y = cam->y;
     D_800718EC = 20;
-    flags &= ~1;
-    *(u32 *)(active + 0x20) = position;
-    *(u32 *)(active + 0x14) = flags;
+    active->flags &= ~1;
 }

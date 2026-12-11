@@ -20,7 +20,7 @@ extern Obj *D_8007A100;
 extern s32 D_8007A108[];
 extern s32 D_8007A110[];
 extern s16 D_8007A15C[];
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_800A8CC0(u16 side) {
     s32 n;

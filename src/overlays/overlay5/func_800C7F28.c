@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "types.h"
 
 typedef struct { s8 x, y; } Step;
 typedef struct { Step *buf; s32 timer; s16 count; u16 index; u8 pad[0x3C]; s16 dx; s16 dy; s16 x; s16 y; } Rec;

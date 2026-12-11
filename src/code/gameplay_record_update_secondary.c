@@ -1,6 +1,5 @@
 #include "types.h"
-#include "../../include/fixmul.h"
-/* assembly-assisted: FIXMUL expands to inline asm in fixmul.h. */
+#include "fixmul.h"
 
 extern s32 D_8008B35C;
 extern s32 D_80085E68[][12];

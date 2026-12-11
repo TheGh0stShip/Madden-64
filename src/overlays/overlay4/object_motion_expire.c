@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s32 func_800D4C14(u8* object_arg) {
     register u8* object asm("$6") = object_arg;

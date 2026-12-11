@@ -34,8 +34,7 @@ typedef struct StateD85D8 {
     s32 values[70];
 } StateD85D8;
 
-extern volatile u32 D_800892D8;
-extern u32 D_800892DC;
+extern u32 D_800892D8[4];
 extern void *D_80087AA8;
 extern u8 D_80072234[];
 extern s32 D_800E6C38;
@@ -45,17 +44,16 @@ extern void func_800D54E4(s32 value);
 extern WorkD85D8 *func_800DD634(void);
 extern void func_80016FF4(u32 value);
 extern void *func_8000D740(void *owner, s32 one, ConfigD85D8 *config);
-extern void func_800DD7E8(RefD85D8 *ref);
+extern void overlay5_runtime_optional_resource_dispatch(RefD85D8 *ref);
 extern void func_800D6060(s32 id, void *data, StateD85D8 *state);
 
 void func_800D85D8(StateD85D8 *state) {
     s8 i;
     s32 *values = state->values;
-    volatile WorkD85D8 *work;
+    WorkD85D8 *work;
     ConfigD85D8 config;
     RefD85D8 ref;
     void *object;
-    volatile u32 *first;
 
     func_800DD694(0x48, 0x11, 9);
     for (i = 1; i < 70; i++) {
@@ -64,15 +62,10 @@ void func_800D85D8(StateD85D8 *state) {
     values[0] = 70;
     func_800D54E4(1);
     work = func_800DD634();
-    first = &D_800892D8;
-    do {
-        work->field14 = *first;
-    } while (0);
-    do {
-        work->field18 = D_800892DC;
-    } while (0);
-    func_80016FF4(*first);
-    func_80016FF4(D_800892DC);
+    work->field14 = D_800892D8[0];
+    work->field18 = D_800892D8[1];
+    func_80016FF4(D_800892D8[0]);
+    func_80016FF4(D_800892D8[1]);
 
     config.type = 0x390;
     config.values = state->values;
@@ -85,7 +78,7 @@ void func_800D85D8(StateD85D8 *state) {
     ref.field04 = 0;
     ref.field06 = 1;
     ref.field07 = 10;
-    func_800DD7E8(&ref);
+    overlay5_runtime_optional_resource_dispatch(&ref);
 
     state->field34 = 0x3A0;
     state->object = object;

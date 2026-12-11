@@ -20,7 +20,7 @@ typedef struct Overlay5CleanupOwner {
 
 extern void* D_80087AA8;
 extern void* D_8008931C;
-extern void func_800D6370(void* object);
+extern void overlay5_dual_system_register(void* object);
 extern void func_800E078C(Overlay5CleanupNode* node);
 extern void func_80032F3C(s32 value, void* object);
 extern void func_8000D874(void* first, void* second);
@@ -32,7 +32,7 @@ void func_800D628C(Overlay5CleanupOwner* input) {
     Overlay5CleanupChild* child = node->child;
 
     if (child->field4 != 0) {
-        func_800D6370(input->field38);
+        overlay5_dual_system_register(input->field38);
     }
     func_800E078C(node);
     func_80032F3C(0, child);

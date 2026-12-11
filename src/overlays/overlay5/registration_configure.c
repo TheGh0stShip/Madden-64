@@ -29,7 +29,7 @@ Overlay5ConfiguredRegistration *func_8000D740(
     s32 mode,
     Overlay5RegistrationConfig *config
 );
-void func_800DF150(
+void overlay5_resource_callback_configure(
     void *object,
     void (*callback)(void),
     Overlay5ConfiguredRegistration *registration,
@@ -52,7 +52,7 @@ Overlay5ConfiguredRegistration *overlay5_registration_configure(
     registration = func_8000D740(SYSTEM, 1, &config);
     registration->timing = 0x140;
     registration->flags &= ~1;
-    func_800DF150(object, CALLBACK, registration, 0);
+    overlay5_resource_callback_configure(object, CALLBACK, registration, 0);
     state = func_800DD634();
     state->first = 0;
     state->second = 0;

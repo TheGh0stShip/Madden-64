@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "types.h"
 
 typedef struct { u8 home, away, homeScore, awayScore, flags; } Game;
 Game *func_8009D69C(s32 week, s32 game);

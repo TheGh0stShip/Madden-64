@@ -3,7 +3,7 @@
 typedef struct Sub { u8 pad[0x14]; s32 flags; } Sub;
 typedef struct Obj { u8 pad0[0x24]; Sub *sub; u16 flags; u8 pad2[0x8C - 0x2A]; s32 x8C; } Obj;
 
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 s32 func_800C0018(Obj *, s16, s32);
 s32 func_800C0C8C(Obj *, s32);
 s16 func_800C157C(Obj *);

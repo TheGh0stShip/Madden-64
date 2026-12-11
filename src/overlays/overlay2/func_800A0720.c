@@ -133,7 +133,7 @@ void func_800A0720(void *arg) {
     hud = func_800DD634();
     func_800A1E2C();
     list = arg0->list;
-    *(s32 *)&arg0->list[0] = 181;
+    list[0] = (void *)181;
     for (i = 0; i < 180; i++) {
         list[i + 1] = 0;
     }

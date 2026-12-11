@@ -8,57 +8,58 @@ typedef struct ObjectEvent {
     s32 actual;
 } ObjectEvent;
 
-extern void func_8002E58C(void *pointer, s32 value, u32 size);
-extern void func_800647F0(void *object);
-extern void func_80058CB0(void *object);
-extern void func_80056A08(void *object);
-
-void func_80054DB0(u8 *object, s32 kind, s32 size)
-{
-    void *saved_event;
+typedef struct ObjectRuntime {
     ObjectEvent *event;
-    s32 *cursor;
-    volatile s32 *forward;
-    s32 index;
+    void *memory;
+    void *progress;
+    s32 active;
+    s32 state;
+    void *source;
+    u8 pad18[0xA4 - 0x18];
+    void *tables[4];
+    void *first_slots[4];
+    void *second_slots[4];
+    u8 padD4[0x1D0 - 0xD4];
+} ObjectRuntime;
 
-    *(s32 *)(object + 4) = 0;
+extern void func_8002E58C(void *pointer, s32 value, u32 size);
+extern void func_800647F0(ObjectRuntime *object);
+extern void func_80058CB0(ObjectRuntime *object);
+extern void func_80056A08(ObjectRuntime *object);
+
+void func_80054DB0(ObjectRuntime *object, s32 kind, s32 size)
+{
+    ObjectEvent *event;
+    s32 i;
+
+    object->memory = 0;
     if (kind != 0x3D) {
-        event = *(ObjectEvent **)object;
-        event->type = 0xA;
-        (*(ObjectEvent **)object)->expected = 0x3D;
-        (*(ObjectEvent **)object)->actual = kind;
-        (*(ObjectEvent **)object)->dispatch(object);
+        object->event->type = 0xA;
+        object->event->expected = 0x3D;
+        object->event->actual = kind;
+        object->event->dispatch(object);
     }
     if (size != 0x1D0) {
-        event = *(ObjectEvent **)object;
-        event->type = 0x13;
-        (*(ObjectEvent **)object)->expected = 0x1D0;
-        (*(ObjectEvent **)object)->actual = size;
-        (*(ObjectEvent **)object)->dispatch(object);
+        object->event->type = 0x13;
+        object->event->expected = 0x1D0;
+        object->event->actual = size;
+        object->event->dispatch(object);
     }
-    saved_event = *(void **)object;
-    func_8002E58C(object, 0, 0x1D0);
-    *(s32 *)(object + 0xC) = 1;
-    *(void **)object = saved_event;
+    event = object->event;
+    func_8002E58C(object, 0, sizeof(ObjectRuntime));
+    object->event = event;
+    object->active = 1;
     func_800647F0(object);
-    *(s32 *)(object + 8) = 0;
-    *(s32 *)(object + 0x14) = 0;
-    index = 3;
-    cursor = (s32 *)(object + 0xC);
-    do {
-        cursor[0x29] = 0;
-        index--;
-        cursor--;
-    } while (index >= 0);
-    index = 0;
-    forward = (s32 *)object;
-    do {
-        forward[0x2D] = 0;
-        forward[0x31] = 0;
-        forward++;
-        index++;
-    } while (index < 4);
+    object->progress = 0;
+    object->source = 0;
+    for (i = 0; i < 4; i++) {
+        object->tables[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        object->first_slots[i] = 0;
+        object->second_slots[i] = 0;
+    }
     func_80058CB0(object);
     func_80056A08(object);
-    *(s32 *)(object + 0x10) = 0xC8;
+    object->state = 0xC8;
 }

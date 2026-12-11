@@ -24,7 +24,7 @@ typedef struct {
     u8 unk74[1];
 } Menu;
 
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern Slot D_800C4FC0[];
 
 s32 func_800A1D20(void);

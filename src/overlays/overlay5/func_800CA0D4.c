@@ -17,9 +17,9 @@ struct Slot;
 extern struct TeamPair *D_8008512C;
 extern struct Slot *D_80085134;
 extern void* D_8008B25C;
-extern void func_800D5D28(void*);
+extern void overlay5_resource_bundle_release(void*);
 extern void func_800D628C(void*);
-extern void func_800D57CC(void);
+extern void overlay5_runtime_resource_arrays_clear(void);
 extern void func_80032F3C(s32, void*);
 extern StateCA0D4* func_800DD634(void);
 extern void func_8001F848(s32, s32, s32);
@@ -28,9 +28,9 @@ extern void func_8001F81C(s32, s32);
 void func_800CA0D4(void* arg) {
     StateCA0D4* state;
 
-    func_800D5D28(arg);
+    overlay5_resource_bundle_release(arg);
     func_800D628C(arg);
-    func_800D57CC();
+    overlay5_runtime_resource_arrays_clear();
     func_80032F3C(0, D_8008512C);
     func_80032F3C(0, D_80085134);
     func_80032F3C(0, D_8008B25C);

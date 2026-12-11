@@ -38,7 +38,6 @@ extern void func_800B49CC(void);
 void func_800D192C(ObjectD192C* object) {
     void* context;
     u32 i;
-    volatile f64 scratch;
 
     func_8000BE80();
     context = func_8000C8A0(D_80088090);
@@ -53,12 +52,8 @@ void func_800D192C(ObjectD192C* object) {
         func_8000DA98(object->handles[i]);
     }
     func_8000DA98(D_80086E64);
-    i = 0;
-    if (object->count != 0) {
-        do {
-            func_8000D998(D_80087A64, object->items[i]);
-            i++;
-        } while (i < object->count);
+    for (i = 0; i < object->count; i++) {
+        func_8000D998(D_80087A64, object->items[i]);
     }
     func_8000CB78(D_80088090, D_800A3164, D_80086CE8);
     func_800A2DB8(object->field0);

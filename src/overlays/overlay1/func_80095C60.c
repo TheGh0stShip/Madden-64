@@ -14,7 +14,7 @@ extern s32 D_8006B974;
 extern s32 D_8006B978;
 extern s16 D_80086BE4;
 extern s8 D_80087AF2;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_80095C60(State95C60 *state) {
     if (D_80087AF2 == 0) {

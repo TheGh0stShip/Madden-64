@@ -5,7 +5,7 @@ extern s16 D_80084F6C;
 void func_800E2480(void);
 s16 func_80030EA0(s32 index);
 s32 func_800315C8(s32 value);
-void func_800E2438(void);
+void overlay5_runtime_system_initialize(void);
 
 s32 overlay5_runtime_result_translate(s32 result) {
     s32 translated;
@@ -25,7 +25,7 @@ s32 overlay5_runtime_result_translate(s32 result) {
                     translated = 5;
                 }
             }
-            func_800E2438();
+            overlay5_runtime_system_initialize();
             return translated;
         case 7:
         case 8:

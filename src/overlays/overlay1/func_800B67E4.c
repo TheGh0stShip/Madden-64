@@ -9,7 +9,7 @@ typedef struct {
 extern Ticker *D_800718E8;
 extern s16 D_800718E4;
 extern s32 D_8008AFC0;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s16 D_8007A244;
 void func_800B3548(u16);
 void func_800B3A58(u16);

@@ -10,7 +10,7 @@ typedef struct DescriptorD26D4 {
 extern s32 *D_800E5EB4;
 extern s32 D_800E5F08[];
 
-void func_800D5C1C(s32 start, DescriptorD26D4 *descriptor, s32 *table);
+void overlay5_runtime_object_construct(s32 start, DescriptorD26D4 *descriptor, s32 *table);
 
 void func_800D26D4(DescriptorD26D4 *descriptor) {
     DescriptorD26D4 *copy = descriptor;
@@ -19,9 +19,9 @@ void func_800D26D4(DescriptorD26D4 *descriptor) {
     descriptor->value = 0;
     if (D_800E5EB4 == D_800E5F08) {
         descriptor->start = 0x268;
-        func_800D5C1C(0x260, descriptor, D_800E5EB4);
+        overlay5_runtime_object_construct(0x260, descriptor, D_800E5EB4);
     } else {
         copy->start = 0x278;
-        func_800D5C1C(0x270, copy, D_800E5EB4);
+        overlay5_runtime_object_construct(0x270, copy, D_800E5EB4);
     }
 }

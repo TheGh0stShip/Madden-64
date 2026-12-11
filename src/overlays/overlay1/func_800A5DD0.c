@@ -32,7 +32,7 @@ extern s32 D_80080C10;
 extern s16 D_800857F0;
 extern Team D_8008715C[];
 extern Res *D_800886E4;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 void func_800B7DD8(s32, s32, s32, s32, s32);
 void object_resource_prepare(Obj *, s32);
 u16 three_stage_value_update(void *, u16);

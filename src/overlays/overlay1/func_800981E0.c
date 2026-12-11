@@ -35,7 +35,7 @@ typedef struct {
 } Pos;
 
 extern Script *D_80086A2C;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 void func_8000C990(s32, Rot *);
 void func_8000C9C8(s32, Pos *);
 void func_8000CA20(s32, Pos *);

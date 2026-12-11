@@ -1,6 +1,6 @@
 #include "types.h"
-#include "../../../include/fixmul.h"
-/* assembly-assisted: FIXMUL and two retail scheduling sequences use inline asm. */
+#include "fixmul.h"
+/* original inline asm: FIXMUL8 from fixmul.h only. */
 
 typedef struct Body {
     u8 pad00[0x1C];
@@ -48,36 +48,21 @@ void func_800D6314(Actor *actor)
     s32 numerator;
     s32 second;
     s32 distance;
+    s32 angle;
     s32 target_speed;
     s32 denominator;
     s32 difference;
     s32 speed;
     s32 speed_flag;
+    s32 total;
     Actor *target;
 
     target = actor->target;
     delta.x = (actor->body->x - target->body->x) >> 4;
     delta.y = (actor->body->y - target->body->y) >> 4;
-    {
-        register s32 sqrt_result __asm__("$2");
-
-        sqrt_result = func_8002E99C(FIXMUL8(delta.x, delta.x) + FIXMUL8(delta.y, delta.y));
-        __asm__ volatile("lh $3,0xC(%1)\n\t"
-                "lui $4,0x1\n\t"
-                "ori $4,$4,0xA8F5\n\t"
-                "sll $3,$3,7\n\t"
-                "addu $3,$3,$4\n\t"
-                "sra %0,$3,4"
-                : "=r"(speed)
-                : "r"(actor)
-                : "v1", "a0", "memory");
-        speed_flag = D_80089320;
-        __asm__ volatile("addu %0,%1,$zero"
-                         : "=r"(distance)
-                         : "r"(sqrt_result)
-                         : "memory");
-    }
-    if (speed_flag == -1) {
+    distance = func_8002E99C(FIXMUL8(delta.x, delta.x) + FIXMUL8(delta.y, delta.y));
+    speed = ((actor->attribute << 7) + 0x1A8F5) >> 4;
+    if (D_80089320 == -1) {
         speed = FIXMUL8(speed, 0x11000);
     }
     if (D_80080C10 & 0x40) {
@@ -85,19 +70,23 @@ void func_800D6314(Actor *actor)
     }
     velocity.x = target->body->vx >> 4;
     velocity.y = target->body->vy >> 4;
-    target_speed = func_8002E99C(FIXMUL8(velocity.x, velocity.x) + FIXMUL8(velocity.y, velocity.y));
     {
         s32 first;
-        register s32 call_arg __asm__("$4");
 
+        target_speed = func_8002E99C(FIXMUL8(velocity.x, velocity.x) + FIXMUL8(velocity.y, velocity.y));
         first = FIXMUL8(distance, speed);
-        __asm__("addu %0,%1,$zero" : "=r"(call_arg) : "r"(first));
-        speed += target_speed;
-        first = func_8002E7A0(call_arg, speed);
-        second = func_8002E7A0(FIXMUL8(distance, target_speed), speed);
-        distance = func_800B9208(&delta);
+        total = speed + target_speed;
+        first = func_8002E7A0(first, total);
+        second = func_8002E7A0(FIXMUL8(distance, target_speed), total);
+        angle = func_800B9208(&delta);
+        if (second < 0) {
+            target_speed = -target_speed;
+        }
         difference = func_800B9208(&velocity);
-        difference -= distance;
+        difference -= angle;
+        if (second < 0) {
+            target_speed = -target_speed;
+        }
         if (((difference + 0x3FF) & 0xFFF) >= 0x800) {
             difference = (0x7FF - difference) & 0xFFF;
         }
@@ -107,7 +96,7 @@ void func_800D6314(Actor *actor)
             denominator = 0x100;
         }
         difference = func_8002E890(first, func_8002E7A0(numerator, denominator));
-        distance = (distance - 0x7FF) & 0xFFF;
-        actor->result = (distance - difference) & 0xFFF;
+        angle = (angle - 0x7FF) & 0xFFF;
+        actor->result = (angle - difference) & 0xFFF;
     }
 }

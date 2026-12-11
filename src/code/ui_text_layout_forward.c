@@ -51,7 +51,7 @@ void ui_text_layout_forward(UiText *text, u8 *surface, u8 *cells, u8 *data, u8 *
         has_extra = 1;
         extra = (data[1] << 16) | (data[2] << 8) | data[3];
     } else if (c & 0x80) {
-        do { i = c & 0xF; } while (0);
+        i = c & 0xF;
         while (i--) {
             data++;
             D_800784B8[(*data & 0x3F) << 1] = 1;

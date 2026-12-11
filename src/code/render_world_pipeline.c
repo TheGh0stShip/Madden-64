@@ -38,7 +38,7 @@ extern f32 D_800878A0;
 extern f32 D_80065570;
 extern u16 D_80065574;
 extern s32 D_8006556C;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern f32 D_80088628;
 extern f32 D_80089560;
 extern u16 D_80064A4C;

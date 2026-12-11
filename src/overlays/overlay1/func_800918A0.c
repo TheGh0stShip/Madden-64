@@ -11,7 +11,7 @@ s32 func_800915CC(s32, s32);                /* extern */
 extern s32 D_80085298;
 extern s32 D_80087A64;
 extern s32 D_80088090;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 void func_800918A0(void) {
     func_8000DC7C(D_80087A64);

@@ -13,8 +13,10 @@ void display_command_link(u8 *context, u32 value, u32 index)
     u32 **slot;
     u32 resource;
     u32 row;
-    u32 offset;
+    u32 base;
+    u32 row_offset;
     u32 slot_offset;
+    u32 row_addr;
     u32 *previous;
 
     if (context[0x50] == 0) {
@@ -30,13 +32,11 @@ void display_command_link(u8 *context, u32 value, u32 index)
     D_8007A9A0 = command + 4;
 
     row = context[0x51];
-    value = (u32)D_8007A9C0;
-    offset = row << 2;
-    offset += row;
-    offset <<= 4;
-    do { slot_offset = selected << 2; } while (0);
-    offset += value;
-    slot = (u32 **)(slot_offset + offset);
+    base = (u32)D_8007A9C0;
+    row_offset = row * 80;
+    slot_offset = selected * 4;
+    row_addr = base + row_offset;
+    slot = (u32 **)(slot_offset + row_addr);
     previous = *slot;
     *slot = command;
     command[3] = previous;

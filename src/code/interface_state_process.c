@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 D_800740E8;
-extern u16 D_8008A5B4;
+#include "frame_delta.h"
 extern s32 D_80088078;
 extern u16 D_80089320;
 extern s16 D_80088AE4;

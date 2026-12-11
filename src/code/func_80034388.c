@@ -11,7 +11,12 @@ typedef struct {
 } AnimSlot;
 
 typedef struct {
-    u8 pad00[4];
+    AnimSlot header;
+    AnimSlot entries[1];
+} AnimTable;
+
+typedef struct {
+    void *descriptor;
     Anim *current;
     s16 playing;
     s16 frame;
@@ -21,7 +26,7 @@ typedef struct {
     u8 pad12[2];
     s16 index;
     u8 pad16[2];
-    AnimSlot *slots;
+    AnimTable *table;
 } AnimPlayer;
 
 typedef struct {
@@ -31,23 +36,20 @@ typedef struct {
     s32 flags;
 } AnimOwner;
 
-extern void resource_descriptor_select(AnimPlayer *player);
+extern void resource_descriptor_select(AnimPlayer *player, u32 selector);
 extern u16 encoded_stream_weight_sum(Anim *anim, s32 frame);
 extern void func_800346B4(AnimOwner *owner);
 
-void func_80034388(AnimOwner *owner, s16 index) {
+void func_80034388(AnimOwner *owner, s32 anim) {
     AnimPlayer *player;
     Anim *current;
     Anim *next;
     u16 base;
-    s16 saved_index = index;
-    u8 slot = saved_index;
-    AnimSlot *slots;
+    u8 slot = anim;
 
     player = owner->player;
-    resource_descriptor_select(player);
-    slots = player->slots;
-    next = ((AnimSlot *)((u8 *)slots + ((u32)slot << 3)))[1].anim;
+    resource_descriptor_select(player, anim);
+    next = player->table->entries[slot].anim;
     current = player->current;
     if (current != 0 && next->group == current->group && next->group != 0) {
         if (next != current) {
@@ -57,7 +59,7 @@ void func_80034388(AnimOwner *owner, s16 index) {
             player->length = next->frames;
             player->playing = 1;
             player->frame = 0;
-            player->index = saved_index;
+            player->index = anim;
             if (player->speed != 0) {
                 func_800346B4(owner);
             }
@@ -65,15 +67,11 @@ void func_80034388(AnimOwner *owner, s16 index) {
     } else {
         player->current = next;
         if (next != 0) {
-            u8 frames = next->frames;
-
-            do {
-                player->playing = 0;
-                player->frame = 0;
-                player->speed = 0;
-                player->index = saved_index;
-                player->length = frames;
-            } while (0);
+            player->length = next->frames;
+            player->playing = 0;
+            player->frame = 0;
+            player->speed = 0;
+            player->index = anim;
         }
         owner->flags |= 0x20000;
     }

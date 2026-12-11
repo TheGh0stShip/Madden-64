@@ -202,7 +202,7 @@ extern void *D_8008931C;
 extern s16 D_80089320;
 extern s32 D_80089344;
 extern u16 D_8008A3D8;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 extern u8 D_8008CA8C[];
 extern u8 D_8008F9C4[];
 

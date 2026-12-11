@@ -13,7 +13,7 @@ extern s32 D_80080C10;
 extern Sub *D_80086178;
 extern s16 D_800894FC;
 extern Obj *D_8008A058;
-extern volatile u16 D_8008A5B4;
+#include "frame_delta.h"
 
 s32 func_800DAC70(Obj *arg0) {
     Msg m;

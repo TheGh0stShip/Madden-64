@@ -1,4 +1,4 @@
-#include "m2c.h"
+#include "types.h"
 
 typedef struct { char a[3][0x28]; char b[3][0x28]; char c[0x14]; char e[0x14]; char g[0x28]; s32 item; s32 d; s32 sub; u8 week; } Data;
 extern char D_8006BFA0[];

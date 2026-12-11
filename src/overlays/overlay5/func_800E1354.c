@@ -8,7 +8,7 @@ typedef struct EntryE1354 {
 extern void* D_80085018;
 extern s32 func_800E1B0C(void);
 extern EntryE1354* func_800E1E04(s16 index);
-extern void func_800E1E40(void);
+extern void overlay5_runtime_record_table_release(void);
 
 s32 func_800E1354(void) {
     void* loaded;
@@ -32,7 +32,7 @@ s32 func_800E1354(void) {
         } while (index-- != 0);
     }
     if (loaded == 0) {
-        func_800E1E40();
+        overlay5_runtime_record_table_release();
     }
     return success;
 }
