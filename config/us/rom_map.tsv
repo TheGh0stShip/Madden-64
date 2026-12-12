@@ -1,5 +1,6 @@
 rom_start	rom_end	size	kind	archive	record
-0x000000	0x001000	4096	rom_header_and_ipl3	-	-
+0x000000	0x000040	64	rom_header	-	-
+0x000040	0x001000	4032	ipl3	-	-
 0x001000	0x0012D0	720	boot_loader	-	-
 0x0012D0	0x001318	72	archive_table	0	-
 0x001318	0x046B04	284652	resident_program	0	0

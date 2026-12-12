@@ -8,10 +8,17 @@
   "regions": [
     {
       "start": 0,
+      "end": 64,
+      "kind": "rom_header",
+      "size": 64,
+      "entropy_bits_per_byte": 3.5161
+    },
+    {
+      "start": 64,
       "end": 4096,
-      "kind": "rom_header_and_ipl3",
-      "size": 4096,
-      "entropy_bits_per_byte": 5.3122
+      "kind": "ipl3",
+      "size": 4032,
+      "entropy_bits_per_byte": 5.3075
     },
     {
       "start": 4096,

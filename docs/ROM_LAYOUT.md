@@ -21,7 +21,8 @@ mutually exclusive overlays are mapped at runtime.
 
 | ROM range | Size | Purpose |
 |---|---:|---|
-| `0x000000..0x001000` | 4,096 | Header and IPL3 |
+| `0x000000..0x000040` | 64 | Semantic N64 cartridge header |
+| `0x000040..0x001000` | 4,032 | IPL3 boot block |
 | `0x001000..0x0012D0` | 720 | Boot loader |
 | `0x0012D0..0xBFE9D6` | 12,572,422 | Fifteen archive slots |
 | `0xBFE9D6..0xBFEDBC` | 998 | Trailing four-record archive |
@@ -44,7 +45,8 @@ The complete physical-byte equation is therefore:
 
 | Physical allocation | Bytes |
 |---|---:|
-| Header and IPL3 | 4,096 |
+| Semantic cartridge header | 64 |
+| IPL3 boot block | 4,032 |
 | Boot loader | 720 |
 | Archive record tables | 16,284 |
 | Archive payload extents | 12,557,136 |
@@ -56,7 +58,7 @@ Every byte has an exact ROM start and exclusive end in the gap-free
 loader, all fifteen archive tables, the logical contents and alignment of
 every record, the trailing structure, and the final unused padding. The companion
 [`config/us/rom_files.tsv`](../config/us/rom_files.tsv) retains the packed and
-expanded sizes for each file record. The flat map contains 2,000 contiguous
+expanded sizes for each file record. The flat map contains 2,001 contiguous
 intervals and covers addresses `0x000000..0xC00000` exactly once. Automated
 tests regenerate both ledgers from the verified cartridge and reject any
 difference.

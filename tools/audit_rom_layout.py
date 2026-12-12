@@ -305,7 +305,8 @@ def build_audit(rom: bytes, main: bytes) -> dict:
     return {
         "rom_size": len(rom),
         "regions": [
-            {"start": 0, "end": 0x1000, "kind": "rom_header_and_ipl3"},
+            {"start": 0, "end": 0x40, "kind": "rom_header"},
+            {"start": 0x40, "end": 0x1000, "kind": "ipl3"},
             {"start": 0x1000, "end": bounds[0], "kind": "boot_loader"},
             {"start": bounds[0], "end": bounds[-1], "kind": "archive_region"},
             {"start": tail_start, "end": tail_structure_end,
@@ -380,7 +381,9 @@ def records_tsv(audit: dict) -> str:
 def physical_map(audit: dict) -> list[dict]:
     """Return non-overlapping intervals covering every physical ROM byte."""
     rows = [
-        {"rom_start": 0, "rom_end": 0x1000, "kind": "rom_header_and_ipl3",
+        {"rom_start": 0, "rom_end": 0x40, "kind": "rom_header",
+         "archive": None, "record": None},
+        {"rom_start": 0x40, "rom_end": 0x1000, "kind": "ipl3",
          "archive": None, "record": None},
         {"rom_start": 0x1000, "rom_end": audit["archives"][0]["start"],
          "kind": "boot_loader", "archive": None, "record": None},

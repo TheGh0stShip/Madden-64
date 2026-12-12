@@ -3,9 +3,9 @@
 
 Unlike ``pack_rom.py``, this path does not preserve a monolithic non-program
 slice. Packing generates the cartridge layout, archive tables, record
-alignment, and unused padding; only the N64 header/IPL3 prefix remains a pinned
-binary input. The trailing archive and every main-archive record are regenerated
-from expanded or semantic inputs.
+alignment, and unused padding; only the 4,032-byte IPL3 remains a pinned binary
+input. The cartridge header, trailing archive, and every main-archive record are
+regenerated from semantic or expanded inputs.
 and, for type-1 LZ records, its token recipe. The final cartridge must have the
 pinned retail digest.
 """
@@ -27,12 +27,14 @@ import madden_jpeg
 import madden_tmot
 import madden_tspr
 import madden_tail_archive
+import madden_rom_header
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOT_START = 0x1000
 BOOT_SIZE = 0x2D0
 PREFIX_SIZE = 0x1000
+HEADER_SIZE = 0x40
 PROGRAM_RECORDS = {
     (0, 0): "resident",
     (0, 1): "overlay1",
@@ -91,8 +93,11 @@ def extract(rom_path: Path, main_path: Path, assets: Path, output: Path) -> None
                        "expanded_sha256": item["expanded_sha256"]})
 
     output.mkdir(parents=True, exist_ok=True)
-    prefix_path = output / "rom-header-ipl3.bin"
-    prefix_path.write_bytes(rom[:PREFIX_SIZE])
+    header_source_path = output / "rom-header.json"
+    header_source_path.write_text(
+        json.dumps(madden_rom_header.decode(rom[:HEADER_SIZE]), indent=2) + "\n")
+    ipl3_path = output / "ipl3.bin"
+    ipl3_path.write_bytes(rom[HEADER_SIZE:PREFIX_SIZE])
     archive_layout = [{
         "index": archive["index"],
         "start": archive["start"],
@@ -154,11 +159,13 @@ def extract(rom_path: Path, main_path: Path, assets: Path, output: Path) -> None
         tail_recipe_rows.append({"path": recipe_path.name,
                                  "sha256": digest(recipe)})
     manifest = {
-        "format": "madden64-full-pack-inputs/v2",
+        "format": "madden64-full-pack-inputs/v3",
         "rom_sha256": ROM_SHA256,
         "rom_size": ROM_SIZE,
-        "prefix_size": PREFIX_SIZE,
-        "prefix_sha256": digest(rom[:PREFIX_SIZE]),
+        "header_source": header_source_path.name,
+        "header_source_sha256": digest(header_source_path.read_bytes()),
+        "ipl3_size": PREFIX_SIZE - HEADER_SIZE,
+        "ipl3_sha256": digest(rom[HEADER_SIZE:PREFIX_SIZE]),
         "tail_start": archive_end,
         "tail_size": tail_size,
         "tail_sha256": digest(tail_structure),
@@ -198,19 +205,27 @@ def semantic_sources(path: Path | None, asset_manifest_path: Path) -> dict:
 def pack(inputs: Path, assets: Path, programs: Path, output: Path,
          semantic_assets: Path | None = None) -> None:
     manifest = read_json(inputs / "manifest.json")
-    if manifest.get("format") != "madden64-full-pack-inputs/v2":
+    if manifest.get("format") != "madden64-full-pack-inputs/v3":
         raise ValueError("unsupported full-pack manifest")
-    prefix = (inputs / "rom-header-ipl3.bin").read_bytes()
-    if (len(prefix) != manifest["prefix_size"]
-            or digest(prefix) != manifest["prefix_sha256"]):
-        raise ValueError("ROM header/IPL3 input differs from its manifest")
+    header_source_path = inputs / manifest["header_source"]
+    header_source_bytes = header_source_path.read_bytes()
+    if digest(header_source_bytes) != manifest["header_source_sha256"]:
+        raise ValueError("ROM-header source differs from its manifest")
+    header_source = json.loads(header_source_bytes)
+    if not isinstance(header_source, dict):
+        raise ValueError("ROM-header source must be an object")
+    header = madden_rom_header.encode(header_source)
+    ipl3 = (inputs / "ipl3.bin").read_bytes()
+    if len(ipl3) != manifest["ipl3_size"] or digest(ipl3) != manifest["ipl3_sha256"]:
+        raise ValueError("IPL3 input differs from its manifest")
     asset_manifest_path = assets / "manifest.json"
     if digest(asset_manifest_path.read_bytes()) != manifest["expanded_manifest_sha256"]:
         raise ValueError("expanded-record manifest changed after layout extraction")
     semantic = semantic_sources(semantic_assets, asset_manifest_path)
 
     cartridge = bytearray(manifest["rom_size"])
-    cartridge[:len(prefix)] = prefix
+    cartridge[:HEADER_SIZE] = header
+    cartridge[HEADER_SIZE:PREFIX_SIZE] = ipl3
     tail_source_path = inputs / manifest["tail_source"]
     tail_source_bytes = tail_source_path.read_bytes()
     if digest(tail_source_bytes) != manifest["tail_source_sha256"]:

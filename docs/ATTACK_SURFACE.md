@@ -10,7 +10,8 @@ prioritization aid, not decompilation credit.
 
 | Region | Start | End | Bytes | Entropy |
 |---|---:|---:|---:|---:|
-| rom_header_and_ipl3 | `0x000000` | `0x001000` | 4,096 | 5.3122 |
+| rom_header | `0x000000` | `0x000040` | 64 | 3.5161 |
+| ipl3 | `0x000040` | `0x001000` | 4,032 | 5.3075 |
 | boot_loader | `0x001000` | `0x0012D0` | 720 | 5.3431 |
 | archive_region | `0x0012D0` | `0xBFE9D6` | 12,572,422 | 7.5936 |
 | trailing_archive | `0xBFE9D6` | `0xBFEDBC` | 998 | 5.3054 |
