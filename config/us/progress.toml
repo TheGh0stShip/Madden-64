@@ -54,8 +54,8 @@ expanded_payload_bytes = 14918923
 asset_records = 1345
 asset_expanded_bytes = 13681675
 # Structurally decoded, editable sources that round-trip byte-exactly.
-semantic_asset_records = 516
-semantic_asset_expanded_bytes = 1680504
+semantic_asset_records = 559
+semantic_asset_expanded_bytes = 1914200
 table_bytes = 16236
 payload_bytes = 12556186
 padding_bytes = 5674

@@ -21,6 +21,7 @@ from n64dk.assets import lzta
 
 from audit_rom_layout import ROM_SHA256, ROM_SIZE, load_rom, parse_records
 import madden_texture
+import madden_jpeg
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -149,16 +150,22 @@ def pack(inputs: Path, assets: Path, programs: Path, output: Path,
         if program:
             expanded = (programs / f"{program}.bin").read_bytes()
         elif semantic_item is not None:
-            if item["kind"] != "texture" or semantic_item.get("kind") != "texture":
+            if semantic_item.get("kind") != item["kind"]:
                 raise ValueError(f"unsupported semantic source at archive {key[0]} record {key[1]}")
             source_path = semantic_assets / semantic_item["path"]
             source_bytes = source_path.read_bytes()
             if digest(source_bytes) != semantic_item["source_sha256"]:
                 raise ValueError(f"semantic source differs at archive {key[0]} record {key[1]}")
-            source = json.loads(source_bytes)
-            if not isinstance(source, dict):
-                raise ValueError(f"semantic texture is not an object at {key}")
-            expanded = madden_texture.encode(madden_texture.from_json(source))
+            if item["kind"] == "texture":
+                source = json.loads(source_bytes)
+                if not isinstance(source, dict):
+                    raise ValueError(f"semantic texture is not an object at {key}")
+                expanded = madden_texture.encode(madden_texture.from_json(source))
+            elif item["kind"] == "jpeg_image":
+                madden_jpeg.inspect(source_bytes)
+                expanded = source_bytes
+            else:
+                raise ValueError(f"unsupported semantic source at archive {key[0]} record {key[1]}")
         else:
             expanded = (assets / item["path"]).read_bytes()
         if len(expanded) != item["expanded_size"] or digest(expanded) != item["expanded_sha256"]:

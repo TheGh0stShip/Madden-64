@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import madden_texture
+import madden_jpeg
 
 
 MANIFEST_FORMAT = "madden64-semantic-assets/v1"
@@ -39,27 +40,35 @@ def decompile(expanded: Path, output: Path) -> dict:
         raise ValueError("expanded-record manifest must use format v2")
     entries = []
     for item in expanded_manifest.get("entries", []):
-        if item.get("kind") != "texture":
+        kind = item.get("kind")
+        if kind not in ("jpeg_image", "texture"):
             continue
         binary = (expanded / item["path"]).read_bytes()
         if digest(binary) != item["expanded_sha256"]:
-            raise ValueError(f"expanded texture digest differs at {item['path']}")
-        texture = madden_texture.decode(binary)
-        semantic = madden_texture.to_json(texture)
-        rebuilt = madden_texture.encode(madden_texture.from_json(semantic))
-        if rebuilt != binary:
-            raise ValueError(f"semantic texture round trip differs at {item['path']}")
-        relative = texture_source_path(item["path"])
+            raise ValueError(f"expanded asset digest differs at {item['path']}")
+        if kind == "texture":
+            texture = madden_texture.decode(binary)
+            semantic = madden_texture.to_json(texture)
+            rebuilt = madden_texture.encode(madden_texture.from_json(semantic))
+            if rebuilt != binary:
+                raise ValueError(f"semantic texture round trip differs at {item['path']}")
+            relative = texture_source_path(item["path"])
+            serialized = (json.dumps(semantic, indent=2) + "\n").encode()
+        else:
+            # JPEG is already a standardized, directly editable source format.
+            # Parse the full marker/scan structure before accepting it.
+            madden_jpeg.inspect(binary)
+            relative = Path(item["path"])
+            serialized = binary
         destination = output / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
-        serialized = json.dumps(semantic, indent=2) + "\n"
-        destination.write_text(serialized)
+        destination.write_bytes(serialized)
         entries.append({
             "archive": item["archive"],
             "index": item["index"],
-            "kind": "texture",
+            "kind": kind,
             "path": relative.as_posix(),
-            "source_sha256": digest(serialized.encode()),
+            "source_sha256": digest(serialized),
             "expanded_sha256": item["expanded_sha256"],
             "expanded_size": item["expanded_size"],
         })
@@ -68,7 +77,10 @@ def decompile(expanded: Path, output: Path) -> dict:
         "expanded_manifest_sha256": digest(expanded_manifest_path.read_bytes()),
         "records": len(entries),
         "expanded_bytes": sum(item["expanded_size"] for item in entries),
-        "kinds": {"texture": len(entries)},
+        "kinds": {
+            kind: sum(item["kind"] == kind for item in entries)
+            for kind in sorted({item["kind"] for item in entries})
+        },
         "entries": entries,
     }
     output.mkdir(parents=True, exist_ok=True)

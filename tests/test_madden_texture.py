@@ -55,11 +55,13 @@ class RetailTextureTests(unittest.TestCase):
     def test_semantic_asset_manifest_covers_every_texture(self):
         manifest = json.loads((SEMANTIC_ASSETS / "manifest.json").read_text())
         self.assertEqual(manifest["format"], "madden64-semantic-assets/v1")
-        self.assertEqual(manifest["records"], 516)
-        self.assertEqual(manifest["expanded_bytes"], 1680504)
-        self.assertEqual(manifest["kinds"], {"texture": 516})
-        self.assertEqual(len(manifest["entries"]), 516)
-        for entry in manifest["entries"]:
+        self.assertEqual(manifest["records"], 559)
+        self.assertEqual(manifest["expanded_bytes"], 1914200)
+        self.assertEqual(manifest["kinds"], {"jpeg_image": 43, "texture": 516})
+        texture_entries = [entry for entry in manifest["entries"]
+                           if entry["kind"] == "texture"]
+        self.assertEqual(len(texture_entries), 516)
+        for entry in texture_entries:
             source = json.loads((SEMANTIC_ASSETS / entry["path"]).read_text())
             rebuilt = TEXTURE.encode(TEXTURE.from_json(source))
             self.assertEqual(len(rebuilt), entry["expanded_size"])

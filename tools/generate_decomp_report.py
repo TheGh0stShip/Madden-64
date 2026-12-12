@@ -809,7 +809,8 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                     f"{inventory['semantic_asset_records']} of {inventory['asset_records']} "
                     "asset records have editable, structurally decoded sources whose "
                     "encoders reproduce every expanded byte. The current coverage is all "
-                    "516 CI4/CI8 textures; extracted opaque payloads receive no credit."
+                    "516 CI4/CI8 textures and all 43 standard JPEG images; extracted opaque "
+                    "payloads receive no credit."
                 ),
                 "measurement": {
                     "kind": "ratio",
