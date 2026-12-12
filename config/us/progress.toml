@@ -50,6 +50,12 @@ archive_slots = 15
 nonempty_archives = 14
 records = 1353
 expanded_payload_bytes = 14918923
+# Asset payloads exclude the six executable/program records and two empty records.
+asset_records = 1345
+asset_expanded_bytes = 13681675
+# Structurally decoded, editable sources that round-trip byte-exactly.
+semantic_asset_records = 516
+semantic_asset_expanded_bytes = 1680504
 table_bytes = 16236
 payload_bytes = 12556186
 padding_bytes = 5674

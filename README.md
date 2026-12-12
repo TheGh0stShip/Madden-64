@@ -61,6 +61,7 @@ make verify
 make survey
 make audit
 make extract-assets
+make decompile-assets
 make match-c
 make match-asm
 make match
@@ -84,6 +85,11 @@ and SHA-256 provenance to `build/us/extracted_records`. The independent audited
 decoders must agree for every compressed record. This proves lossless payload
 extraction; container parsing and semantic asset reconstruction remain separate
 work.
+
+`make decompile-assets` converts supported proprietary records into editable,
+validated source representations. The current texture decoder covers all 516
+CI4/CI8 records (1,680,504 expanded bytes) as dimensions, palette-index rows,
+and exact RGBA5551 palettes. Its encoder regenerates every container byte.
 
 `make match-c` is the decompilation gate and verifies only compiled `.c`
 sources. `make match-asm` separately verifies assembly reference units.
@@ -109,7 +115,9 @@ streams from audited token recipes, generates record alignment, and refuses an
 output whose SHA-256 is not the pinned retail digest. Its structural skeleton
 still comes from the verified cartridge, and the expanded assets are still
 extracted inputs; the target is therefore an exact, independently populated ROM
-rebuild gate rather than a claim of semantic asset-source completion.
+rebuild gate rather than a claim of semantic asset-source completion. Supported
+semantic sources are used in preference to their expanded binary inputs; the
+gate currently recompiles all 516 textures from semantic JSON.
 
 ## Architecture
 
@@ -158,6 +166,7 @@ source of truth. Current audited measures (2026-12-11) are:
 | Archive record inventory | 1,353 records | 1,353 records | 100% |
 | Physical content classification | 1,353 records | 1,353 records | 100% |
 | Lossless expanded payload extraction | 14,918,923 bytes | 14,918,923 bytes | 100% |
+| Semantic asset reconstruction | 1,680,504 bytes | 13,681,675 bytes | 12.28% |
 
 The program denominator covers the loader, resident executable, four executable
 overlay records, and their initialized data. Function boundaries remain subject

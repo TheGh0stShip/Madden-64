@@ -20,6 +20,7 @@ from tempfile import NamedTemporaryFile
 from n64dk.assets import lzta
 
 from audit_rom_layout import ROM_SHA256, ROM_SIZE, load_rom, parse_records
+import madden_texture
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,7 +102,28 @@ def extract(rom_path: Path, main_path: Path, assets: Path, output: Path) -> None
     print(f"prepared {len(layout)} independent record inputs in {output}")
 
 
-def pack(inputs: Path, assets: Path, programs: Path, output: Path) -> None:
+def semantic_sources(path: Path | None, asset_manifest_path: Path) -> dict:
+    if path is None:
+        return {}
+    manifest = read_json(path / "manifest.json")
+    if manifest.get("format") != "madden64-semantic-assets/v1":
+        raise ValueError("unsupported semantic-asset manifest")
+    if manifest.get("expanded_manifest_sha256") != digest(asset_manifest_path.read_bytes()):
+        raise ValueError("semantic assets were made from a different expanded manifest")
+    entries = manifest.get("entries")
+    if not isinstance(entries, list):
+        raise ValueError("semantic-asset manifest entries must be a list")
+    result = {}
+    for item in entries:
+        key = (int(item["archive"]), int(item["index"]))
+        if key in result:
+            raise ValueError(f"duplicate semantic asset at archive {key[0]} record {key[1]}")
+        result[key] = item
+    return result
+
+
+def pack(inputs: Path, assets: Path, programs: Path, output: Path,
+         semantic_assets: Path | None = None) -> None:
     manifest = read_json(inputs / "manifest.json")
     if manifest.get("format") != "madden64-full-pack-inputs/v1":
         raise ValueError("unsupported full-pack manifest")
@@ -111,6 +133,7 @@ def pack(inputs: Path, assets: Path, programs: Path, output: Path) -> None:
     asset_manifest_path = assets / "manifest.json"
     if digest(asset_manifest_path.read_bytes()) != manifest["expanded_manifest_sha256"]:
         raise ValueError("expanded-record manifest changed after layout extraction")
+    semantic = semantic_sources(semantic_assets, asset_manifest_path)
 
     cartridge = bytearray(skeleton)
     boot = (programs / "boot.bin").read_bytes()
@@ -122,8 +145,22 @@ def pack(inputs: Path, assets: Path, programs: Path, output: Path) -> None:
     for item in manifest["records"]:
         key = (item["archive"], item["index"])
         program = PROGRAM_RECORDS.get(key)
-        expanded = ((programs / f"{program}.bin").read_bytes() if program
-                    else (assets / item["path"]).read_bytes())
+        semantic_item = semantic.get(key)
+        if program:
+            expanded = (programs / f"{program}.bin").read_bytes()
+        elif semantic_item is not None:
+            if item["kind"] != "texture" or semantic_item.get("kind") != "texture":
+                raise ValueError(f"unsupported semantic source at archive {key[0]} record {key[1]}")
+            source_path = semantic_assets / semantic_item["path"]
+            source_bytes = source_path.read_bytes()
+            if digest(source_bytes) != semantic_item["source_sha256"]:
+                raise ValueError(f"semantic source differs at archive {key[0]} record {key[1]}")
+            source = json.loads(source_bytes)
+            if not isinstance(source, dict):
+                raise ValueError(f"semantic texture is not an object at {key}")
+            expanded = madden_texture.encode(madden_texture.from_json(source))
+        else:
+            expanded = (assets / item["path"]).read_bytes()
         if len(expanded) != item["expanded_size"] or digest(expanded) != item["expanded_sha256"]:
             raise ValueError(f"expanded input differs at archive {key[0]} record {key[1]}")
         if item["encoding"] == "lz-type-1":
@@ -170,13 +207,15 @@ def main() -> int:
     pack_parser.add_argument("assets", type=Path)
     pack_parser.add_argument("programs", type=Path)
     pack_parser.add_argument("output", type=Path)
+    pack_parser.add_argument("--semantic-assets", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "extract":
             extract(args.rom, args.main, args.assets, args.output)
         else:
-            pack(args.inputs, args.assets, args.programs, args.output)
-    except (OSError, ValueError) as error:
+            pack(args.inputs, args.assets, args.programs, args.output,
+                 args.semantic_assets)
+    except (KeyError, OSError, TypeError, ValueError, json.JSONDecodeError) as error:
         parser.exit(1, f"pack_all_records: {error}\n")
     return 0
 

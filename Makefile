@@ -9,10 +9,11 @@ PACKED_ROM ?= build/us/madden64.z64
 EXPANDED_RECORDS ?= build/us/extracted_records
 FULL_PACK_INPUTS ?= build/us/full-pack-inputs
 FULL_PACKED_ROM ?= build/us/madden64-all-records.z64
+SEMANTIC_ASSETS ?= build/us/decompiled_assets
 
 .PHONY: verify survey audit attack extract-assets candidates match match-c match-asm check report research research-functions-catalog research-functions
 .PHONY: extract-pack-inputs link-programs pack-rom rebuild-rom
-.PHONY: extract-full-pack-inputs pack-all-records rebuild-all-records
+.PHONY: decompile-assets extract-full-pack-inputs pack-all-records rebuild-all-records
 
 verify:
 	$(PYTHON) tools/verify_rom.py "$(ROM)"
@@ -20,7 +21,7 @@ verify:
 survey: verify
 	$(N64DK) survey "$(ROM)" --out build/us/survey
 
-audit: extract-assets
+audit: decompile-assets
 	$(PYTHON) tools/audit_rom_layout.py "$(ROM)" build/us/survey/main_segment.bin
 	$(PYTHON) tools/make_overlay_images.py
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/discover_variant_overlays.py --n64dk "$(N64DK_ROOT)"
@@ -50,9 +51,13 @@ extract-full-pack-inputs: extract-assets
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_all_records.py extract \
 		"$(ROM)" build/us/survey/main_segment.bin "$(EXPANDED_RECORDS)" "$(FULL_PACK_INPUTS)"
 
-pack-all-records: link-programs extract-full-pack-inputs
+decompile-assets: extract-assets
+	$(PYTHON) tools/decompile_assets.py "$(EXPANDED_RECORDS)" "$(SEMANTIC_ASSETS)"
+
+pack-all-records: link-programs extract-full-pack-inputs decompile-assets
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_all_records.py pack \
-		"$(FULL_PACK_INPUTS)" "$(EXPANDED_RECORDS)" "$(LINKED_PROGRAMS)" "$(FULL_PACKED_ROM)"
+		"$(FULL_PACK_INPUTS)" "$(EXPANDED_RECORDS)" "$(LINKED_PROGRAMS)" "$(FULL_PACKED_ROM)" \
+		--semantic-assets "$(SEMANTIC_ASSETS)"
 
 rebuild-all-records: pack-all-records
 

@@ -180,9 +180,14 @@
     },
     {
       "id": "asset-reconstruction",
-      "label": "Asset reconstruction",
-      "scope": "Reconstruction of the inventoried texture, JPEG, model, motion, sprite, audio, auxiliary graphics, gameplay-table, and roster payloads; no completion denominator is established.",
-      "measurement": null
+      "label": "Semantic asset reconstruction",
+      "scope": "516 of 1345 asset records have editable, structurally decoded sources whose encoders reproduce every expanded byte. The current coverage is all 516 CI4/CI8 textures; extracted opaque payloads receive no credit.",
+      "measurement": {
+        "kind": "ratio",
+        "completed": 1680504,
+        "total": 13681675,
+        "unit": "bytes"
+      }
     }
   ]
 }
