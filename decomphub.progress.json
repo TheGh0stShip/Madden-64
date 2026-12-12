@@ -181,10 +181,10 @@
     {
       "id": "asset-reconstruction",
       "label": "Semantic asset reconstruction",
-      "scope": "559 of 1345 asset records have editable, structurally decoded sources whose encoders reproduce every expanded byte. The current coverage is all 516 CI4/CI8 textures and all 43 standard JPEG images; extracted opaque payloads receive no credit.",
+      "scope": "626 of 1345 asset records have editable, structurally decoded sources whose encoders reproduce every expanded byte. The current coverage is all 516 CI4/CI8 textures, all 43 standard JPEG images, and all 67 TMot animations; extracted opaque payloads receive no credit.",
       "measurement": {
         "kind": "ratio",
-        "completed": 1914200,
+        "completed": 2470296,
         "total": 13681675,
         "unit": "bytes"
       }

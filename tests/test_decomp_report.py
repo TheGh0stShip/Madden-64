@@ -200,7 +200,7 @@ class DecompReportTests(unittest.TestCase):
             "unit": "functions",
         })
         self.assertEqual(tracks["asset-reconstruction"]["measurement"], {
-            "kind": "ratio", "completed": 1914200, "total": 13681675,
+            "kind": "ratio", "completed": 2470296, "total": 13681675,
             "unit": "bytes",
         })
         self.assertNotIn("overall", tracks)

@@ -91,7 +91,9 @@ validated source representations. The current texture decoder covers all 516
 CI4/CI8 records (1,680,504 expanded bytes) as dimensions, palette-index rows,
 and exact RGBA5551 palettes. Its encoder regenerates every container byte. All
 43 standard JPEG records are fully marker-validated and retained directly as
-editable image sources.
+editable image sources. All 67 `TMot` animation containers are decoded into
+channel descriptors, u16 channel streams, frames, and signed four-component
+vectors; their encoder regenerates all offset tables and payload bytes.
 
 `make match-c` is the decompilation gate and verifies only compiled `.c`
 sources. `make match-asm` separately verifies assembly reference units.
@@ -119,8 +121,8 @@ still comes from the verified cartridge, and the expanded assets are still
 extracted inputs; the target is therefore an exact, independently populated ROM
 rebuild gate rather than a claim of semantic asset-source completion. Supported
 semantic sources are used in preference to their expanded binary inputs; the
-gate currently recompiles all 516 textures from semantic JSON and consumes all
-43 JPEGs from the semantic-source tree.
+gate currently recompiles all 516 textures and 67 animations from semantic JSON
+and consumes all 43 JPEGs from the semantic-source tree.
 
 ## Architecture
 
@@ -169,7 +171,7 @@ source of truth. Current audited measures (2026-12-11) are:
 | Archive record inventory | 1,353 records | 1,353 records | 100% |
 | Physical content classification | 1,353 records | 1,353 records | 100% |
 | Lossless expanded payload extraction | 14,918,923 bytes | 14,918,923 bytes | 100% |
-| Semantic asset reconstruction | 1,914,200 bytes | 13,681,675 bytes | 13.99% |
+| Semantic asset reconstruction | 2,470,296 bytes | 13,681,675 bytes | 18.06% |
 
 The program denominator covers the loader, resident executable, four executable
 overlay records, and their initialized data. Function boundaries remain subject

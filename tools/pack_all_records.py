@@ -22,6 +22,7 @@ from n64dk.assets import lzta
 from audit_rom_layout import ROM_SHA256, ROM_SIZE, load_rom, parse_records
 import madden_texture
 import madden_jpeg
+import madden_tmot
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -164,6 +165,11 @@ def pack(inputs: Path, assets: Path, programs: Path, output: Path,
             elif item["kind"] == "jpeg_image":
                 madden_jpeg.inspect(source_bytes)
                 expanded = source_bytes
+            elif item["kind"] == "tmot_animation":
+                source = json.loads(source_bytes)
+                if not isinstance(source, dict):
+                    raise ValueError(f"semantic TMot source is not an object at {key}")
+                expanded = madden_tmot.encode(madden_tmot.from_json(source))
             else:
                 raise ValueError(f"unsupported semantic source at archive {key[0]} record {key[1]}")
         else:

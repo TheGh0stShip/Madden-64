@@ -10,6 +10,7 @@ from pathlib import Path
 
 import madden_texture
 import madden_jpeg
+import madden_tmot
 
 
 MANIFEST_FORMAT = "madden64-semantic-assets/v1"
@@ -33,6 +34,13 @@ def texture_source_path(path: str) -> Path:
     return source.with_name(source.name.removesuffix(".texture.bin") + ".texture.json")
 
 
+def tmot_source_path(path: str) -> Path:
+    source = Path(path)
+    if source.suffix != ".tmot":
+        raise ValueError(f"unexpected TMot path {path}")
+    return source.with_suffix(".tmot.json")
+
+
 def decompile(expanded: Path, output: Path) -> dict:
     expanded_manifest_path = expanded / "manifest.json"
     expanded_manifest = read_object(expanded_manifest_path)
@@ -41,7 +49,7 @@ def decompile(expanded: Path, output: Path) -> dict:
     entries = []
     for item in expanded_manifest.get("entries", []):
         kind = item.get("kind")
-        if kind not in ("jpeg_image", "texture"):
+        if kind not in ("jpeg_image", "texture", "tmot_animation"):
             continue
         binary = (expanded / item["path"]).read_bytes()
         if digest(binary) != item["expanded_sha256"]:
@@ -54,12 +62,20 @@ def decompile(expanded: Path, output: Path) -> dict:
                 raise ValueError(f"semantic texture round trip differs at {item['path']}")
             relative = texture_source_path(item["path"])
             serialized = (json.dumps(semantic, indent=2) + "\n").encode()
-        else:
+        elif kind == "jpeg_image":
             # JPEG is already a standardized, directly editable source format.
             # Parse the full marker/scan structure before accepting it.
             madden_jpeg.inspect(binary)
             relative = Path(item["path"])
             serialized = binary
+        else:
+            animation = madden_tmot.decode(binary)
+            semantic = madden_tmot.to_json(animation)
+            rebuilt = madden_tmot.encode(madden_tmot.from_json(semantic))
+            if rebuilt != binary:
+                raise ValueError(f"semantic TMot round trip differs at {item['path']}")
+            relative = tmot_source_path(item["path"])
+            serialized = (json.dumps(semantic, indent=2) + "\n").encode()
         destination = output / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(serialized)
