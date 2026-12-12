@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build the six packer payloads from reviewed source and placement manifests."""
+"""Build every program and metadata payload from reviewed source manifests."""
 
 import argparse
+import hashlib
 import re
 import shlex
 import tomllib
@@ -9,9 +10,10 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
+from n64dk.elf import Elf
 from n64dk.match import manifest, symbols
 from n64dk.match.compare import COMPARED
-from n64dk.match.pipeline import split_flags
+from n64dk.match.pipeline import build, split_flags
 from n64dk.match.proof import flag_escapes
 from n64dk.match.provenance import scan_c_file
 from n64dk.match.source_image import SourceSpan, _prepare, gaps, link_image
@@ -356,6 +358,31 @@ def main() -> None:
             }
             linked[part.name] = link_image(base, part.payload_size, spans, cfg,
                                             declared, shared)
+
+        metadata_rows = [row for row in data_rows if row["module"] == "metadata"]
+        if len(metadata_rows) != 1:
+            raise ValueError("expected exactly one standalone metadata source unit")
+        row = metadata_rows[0]
+        vram, size = int(row["vram"], 0), int(row["size"], 0)
+        with TemporaryDirectory(prefix="madden64-metadata-") as directory:
+            obj = build(ROOT / row["source"], split_flags(shlex.split(FLAGS), "kmc+builtin"),
+                        cfg, Path(directory))
+            elf = Elf.load(obj)
+            for name in (".text", ".data", ".rodata", ".sdata"):
+                section = elf.section(name)
+                if name != row["section"] and section is not None and section.size:
+                    raise ValueError(f"metadata source emitted unexpected non-empty {name}")
+            declared = symbols.load([
+                ROOT / "build/us/survey/symbol_addrs.txt",
+                ROOT / "config/us/functions_resident.toml",
+            ])
+            compiled = elf.relocate(row["section"], {row["section"]: vram}, declared)
+        padding = compiled[size:]
+        metadata = compiled[:size]
+        if (len(metadata) != size or any(padding) or len(padding) >= 16
+                or hashlib.sha256(metadata).hexdigest() != row["sha256"]):
+            raise ValueError("compiled metadata payload differs from its reviewed manifest")
+        linked["metadata"] = metadata
         args.output.mkdir(parents=True, exist_ok=True)
         for name, payload in linked.items():
             with NamedTemporaryFile(dir=args.output, delete=False) as temporary:

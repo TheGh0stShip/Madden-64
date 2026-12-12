@@ -167,6 +167,10 @@ class DecompReportTests(unittest.TestCase):
             "kind": "ratio", "completed": 3103, "total": 3205,
             "unit": "functions",
         })
+        self.assertEqual(tracks["matching-functions"]["label"],
+                         "Ordinary-C-only decompiled functions")
+        self.assertIn("excludes the exact original-inline-asm",
+                      tracks["matching-functions"]["scope"])
         self.assertEqual(tracks["assembly-reference"]["measurement"], {
             "kind": "ratio", "completed": 19192, "total": 1082496,
             "unit": "bytes",
@@ -191,6 +195,10 @@ class DecompReportTests(unittest.TestCase):
             "kind": "ratio", "completed": 73, "total": 3205,
             "unit": "functions",
         })
+        self.assertEqual(tracks["original-inline-asm-code"]["measurement"], {
+            "kind": "ratio", "completed": 72148, "total": 1082496,
+            "unit": "bytes",
+        })
         self.assertEqual(tracks["decompiled-functions-combined"]["measurement"], {
             "kind": "ratio", "completed": 3176, "total": 3205,
             "unit": "functions",
@@ -204,8 +212,28 @@ class DecompReportTests(unittest.TestCase):
             "unit": "functions",
         })
         self.assertEqual(tracks["asset-reconstruction"]["measurement"], {
-            "kind": "ratio", "completed": 2512468, "total": 13684523,
+            "kind": "ratio", "completed": 13684523, "total": 13684523,
             "unit": "bytes",
+        })
+        self.assertEqual(tracks["authored-asset-content"]["measurement"], {
+            "kind": "ratio", "completed": 13519868, "total": 13519868,
+            "unit": "bytes",
+        })
+        self.assertEqual(tracks["derived-asset-structure"]["measurement"], {
+            "kind": "ratio", "completed": 159845, "total": 159845,
+            "unit": "bytes",
+        })
+        self.assertEqual(tracks["non-source-asset-residue"]["measurement"], {
+            "kind": "ratio", "completed": 4810, "total": 4810,
+            "unit": "bytes",
+        })
+        self.assertEqual(tracks["asset-byte-accounting"]["measurement"], {
+            "kind": "ratio", "completed": 13684523, "total": 13684523,
+            "unit": "bytes",
+        })
+        self.assertEqual(tracks["source-lz-serialization"]["measurement"], {
+            "kind": "ratio", "completed": 965, "total": 965,
+            "unit": "streams",
         })
         self.assertNotIn("overall", tracks)
 

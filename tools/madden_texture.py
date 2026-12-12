@@ -18,10 +18,21 @@ from pathlib import Path
 
 JSON_FORMAT = "madden64-indexed-texture/v1"
 HEADER = (8, 1, 1, 0xFFFF)
-DESCRIPTORS = {
-    4: bytes.fromhex("002600100004"),
-    8: bytes.fromhex("020601000008"),
-}
+CI_BITS = (4, 8)
+
+
+def tlut_header(bits: int) -> bytes:
+    """TLUT header preceding the palette: u16 total_size, u16 count, u16 bits.
+
+    total_size covers this 6-byte header plus count RGBA5551 entries and
+    count == 1 << bits (docs/asset_lanes/G3.md: 0x0026/0x0010/0x0004 for CI4,
+    0x0206/0x0100/0x0008 for CI8).  Every field is derived from ci_bits.
+    """
+    count = 1 << bits
+    return struct.pack(">3H", 6 + 2 * count, count, bits)
+
+
+DESCRIPTORS = {bits: tlut_header(bits) for bits in CI_BITS}
 
 
 @dataclass(frozen=True)
@@ -109,6 +120,16 @@ def encode(texture: Texture) -> bytes:
                           *texture.palette_rgba5551)
     return header + packed + DESCRIPTORS[texture.ci_bits] + palette
 
+
+def account(data: bytes) -> dict:
+    """Byte accounting: fixed 8-byte header, u32 span (from texel count) and the
+    6-byte TLUT descriptor (from ci_bits) are derived; width/height, texels and
+    palette are semantic.  decode() rejects any mutation of a derived byte."""
+    texture = decode(data)
+    if encode(texture) != data:
+        raise ValueError("texture record does not round-trip")
+    derived = 8 + 4 + 6
+    return {"semantic": len(data) - derived, "derived": derived, "residue": 0}
 
 def to_json(texture: Texture) -> dict:
     texture.validate()

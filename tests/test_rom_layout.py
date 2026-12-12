@@ -140,7 +140,7 @@ class RomLayoutTests(unittest.TestCase):
 
     def test_expanded_record_manifest_is_complete_and_current(self):
         manifest = json.loads((EXPANDED_RECORDS / "manifest.json").read_text())
-        self.assertEqual(manifest["format"], "madden64-expanded-records/v2")
+        self.assertEqual(manifest["format"], "madden64-expanded-records/v3")
         self.assertEqual(manifest["rom_sha256"], AUDIT.ROM_SHA256)
         self.assertEqual(manifest["records"], 1353)
         self.assertEqual(manifest["logical_stored_bytes"], 12555560)
@@ -163,13 +163,12 @@ class RomLayoutTests(unittest.TestCase):
                              entry["expanded_sha256"])
             if entry["encoding"] == "lz-type-1":
                 compressed += 1
-                self.assertIsInstance(entry["recipe"], str)
-                self.assertTrue((EXPANDED_RECORDS / entry["recipe"]).is_file())
             else:
                 self.assertEqual(entry["encoding"], "raw")
-                self.assertIsNone(entry["recipe"])
+            self.assertNotIn("recipe", entry)
         self.assertEqual(actual_keys, expected_keys)
         self.assertEqual(compressed, 961)
+        self.assertEqual(list(EXPANDED_RECORDS.glob("**/*.lzta-recipe")), [])
 
     def test_overlay_composite_preserves_resident_and_overlay_addresses(self):
         subprocess.run(

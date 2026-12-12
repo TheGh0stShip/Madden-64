@@ -1,6 +1,6 @@
 #include "types.h"
 #include "fixmul.h"
-/* assembly-assisted: FIXMUL expands to inline asm in fixmul.h. */
+/* original-inline-asm: FIXMUL expands to inline asm in fixmul.h. */
 
 typedef struct {
     u32 w0;

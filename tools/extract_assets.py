@@ -54,7 +54,7 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def expanded_payload(rom: bytes, record) -> tuple[bytes, bytes, bytes | None]:
+def expanded_payload(rom: bytes, record) -> tuple[bytes, bytes]:
     physical = rom[record.rom_start:record.rom_end]
     stored = physical[:record.logical_stored_size]
     if record.encoding == "lz-type-1":
@@ -69,18 +69,16 @@ def expanded_payload(rom: bytes, record) -> tuple[bytes, bytes, bytes | None]:
                 f"decoder consumed 0x{decoded.consumed:X} of 0x{len(stored):X} bytes"
             )
         expanded = decoded.data
-        recipe = decoded.recipe
         if expanded != AUDIT.decode_lzta(stored):
             raise AUDIT.AuditError("independent type-1 LZ decoders disagree")
     else:
         expanded = stored
-        recipe = None
     if len(expanded) != record.expanded_size:
         raise AUDIT.AuditError(
             f"archive {record.archive} record {record.index}: "
             f"decoded 0x{len(expanded):X}, expected 0x{record.expanded_size:X}"
         )
-    return stored, expanded, recipe
+    return stored, expanded
 
 
 def relative_record_path(record) -> Path:
@@ -90,20 +88,17 @@ def relative_record_path(record) -> Path:
 
 def extract_all(rom: bytes, main: bytes, output: Path) -> dict:
     records, archives = AUDIT.parse_records(rom, main)
+    for legacy_recipe in output.glob("**/*.lzta-recipe"):
+        legacy_recipe.unlink()
     entries = []
     expanded_bytes = 0
     logical_stored_bytes = 0
     for record in records:
-        stored, expanded, recipe = expanded_payload(rom, record)
+        stored, expanded = expanded_payload(rom, record)
         relative = relative_record_path(record)
         destination = output / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(expanded)
-        recipe_path = None
-        if recipe is not None:
-            recipe_relative = relative.with_name(relative.name + ".lzta-recipe")
-            (output / recipe_relative).write_bytes(recipe)
-            recipe_path = recipe_relative.as_posix()
         logical_stored_bytes += len(stored)
         expanded_bytes += len(expanded)
         entries.append({
@@ -118,10 +113,9 @@ def extract_all(rom: bytes, main: bytes, output: Path) -> dict:
             "stored_sha256": sha256(stored),
             "expanded_sha256": sha256(expanded),
             "path": relative.as_posix(),
-            "recipe": recipe_path,
         })
     manifest = {
-        "format": "madden64-expanded-records/v2",
+        "format": "madden64-expanded-records/v3",
         "rom_sha256": AUDIT.ROM_SHA256,
         "archive_slots": len(archives),
         "records": len(entries),

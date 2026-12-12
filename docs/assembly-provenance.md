@@ -5,6 +5,39 @@ unit as handwritten assembly, or when the range is an alternate entry/shared
 tail that cannot be owned by a standalone C function. A byte match by itself is
 not provenance.
 
+## Reconstructed original inline-assembly fixed-point macros
+
+Seventy-three exact functions use the two fixed-point expressions reconstructed
+in `include/fixmul.h`. They are deliberately **not** credited as ordinary C or
+as standalone handwritten-assembly functions. They form the separate
+`original_inline_asm` evidence class.
+
+The provenance is internal, repeated instruction-shape evidence rather than a
+surviving EA source file. Across unrelated resident and overlay translation
+units, each mathematical operation appears as one of two invariant sequences:
+
+- `FIXMUL` always uses `$t6/$t7` as scratch, reads both HI/LO, and combines the
+  same complementary 16-bit shifts.
+- `FIXMUL8` always performs two explicit arithmetic right shifts into `$t6/$t7`,
+  multiplies those fixed registers, reads LO, and retains two explicit `nop`
+  instructions after `mflo`.
+
+Those fixed scratch registers, repeated shifts, and explicit post-`mflo` nops
+persist across surrounding register-allocation contexts. Ordinary C compiled by
+the project compiler does not emit that invariant shape; a source-level inline
+assembly macro does. The same two sequences recur at every eligible site, while
+their operands and surrounding C control flow vary. This is evidence for a
+shared original macro family, though not for the historical macro spellings.
+
+The reconstructed header is pinned by SHA-256 in
+`config/us/progress.toml`. The report generator accepts a function into this
+class only when its manifest row compiles exactly, its source includes that
+pinned header, it uses no other instruction-emitting assembly, and it uses no
+function-specific normalizer. Any other inline/register assembly remains
+assembly-assisted or excluded. This narrow policy implements the project-owner
+ruling to preserve the original macro behavior as a distinct class without
+inflating ordinary-C progress.
+
 ## CIC-NUS-6102/7101 IPL3
 
 Cartridge offsets `0x40..0x1000` are Nintendo's standard 4,032-byte

@@ -21,7 +21,7 @@ mutually exclusive overlays are mapped at runtime.
 
 | ROM range | Size | Purpose |
 |---|---:|---|
-| `0x000000..0x000040` | 64 | Semantic N64 cartridge header |
+| `0x000000..0x000040` | 64 | Semantic N64 cartridge header; derived CRC1/CRC2 |
 | `0x000040..0x001000` | 4,032 | IPL3 boot block |
 | `0x001000..0x0012D0` | 720 | Boot loader |
 | `0x0012D0..0xBFE9D6` | 12,572,422 | Fifteen archive slots |

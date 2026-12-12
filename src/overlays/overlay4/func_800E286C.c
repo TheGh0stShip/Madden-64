@@ -1,6 +1,6 @@
 #include "types.h"
 #include "../../../include/fixmul.h"
-/* assembly-assisted: FIXMUL expands to inline asm in fixmul.h. */
+/* original-inline-asm: FIXMUL expands to inline asm in fixmul.h. */
 
 f32 sqrtf(f32 value);
 #pragma intrinsic(sqrtf)

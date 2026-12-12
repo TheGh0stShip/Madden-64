@@ -1,5 +1,5 @@
 PYTHON ?= python3
-N64DK_ROOT ?= ../n64-decomp-kit
+N64DK_ROOT ?= $(abspath ../n64-decomp-kit)
 N64DK_PYTHON ?= $(N64DK_ROOT)/.venv/bin/python
 N64DK := PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) -m n64dk
 ROM ?= Madden Football 64 (USA).z64
@@ -39,13 +39,13 @@ extract-assets: survey
 extract-pack-inputs: verify
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py extract "$(ROM)" "$(PACK_INPUTS)"
 
-link-programs:
+link-programs: survey
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/link_programs.py "$(LINKED_PROGRAMS)"
 
-pack-rom:
+pack-rom: link-programs extract-pack-inputs
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py pack "$(PACK_INPUTS)" "$(LINKED_PROGRAMS)" "$(PACKED_ROM)"
 
-rebuild-rom: link-programs
+rebuild-rom: link-programs extract-pack-inputs
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py pack "$(PACK_INPUTS)" "$(LINKED_PROGRAMS)" "$(PACKED_ROM)"
 
 extract-full-pack-inputs: extract-assets
@@ -68,6 +68,7 @@ rebuild-all-records: pack-all-records
 candidates:
 	$(PYTHON) tools/rank_overlay_candidates.py
 
+.NOTPARALLEL: match
 match: match-c match-asm
 
 match-c: audit
@@ -138,11 +139,11 @@ match-asm: audit
 		--symbols config/us/functions_overlay4.toml \
 		build/us/matching_overlay4_asm_composite.tsv=as
 
-check: audit
-	PYTHONPATH=$(N64DK_ROOT) $(PYTHON) -m unittest discover -s tests -v
+check: audit extract-full-pack-inputs decompile-assets
+	PYTHONPATH=tools:$(N64DK_ROOT) $(N64DK_PYTHON) -m unittest discover -s tests -v
 
 report:
-	$(PYTHON) tools/generate_decomp_report.py
+	PYTHONPATH=tools:$(N64DK_ROOT) $(N64DK_PYTHON) tools/generate_decomp_report.py
 
 research:
 	$(PYTHON) tools/research_upstreams.py --rounds 500

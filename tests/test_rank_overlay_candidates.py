@@ -12,6 +12,8 @@ sys.modules[SPEC.name] = RANK
 SPEC.loader.exec_module(RANK)
 
 
+@unittest.skipUnless(all(module.image.is_file() for module in RANK.MODULES),
+                     "requires build/us/audit overlay images")
 class RankOverlayCandidatesTests(unittest.TestCase):
     def test_ranked_candidates_are_unmatched_and_not_rejected(self):
         total_rows = 0

@@ -53,7 +53,7 @@ functions = [
     { name = "func_80097E74", vram = 0x80097e74, size = 0x11c }, # c boundary-corrected
     { name = "func_80097F90", vram = 0x80097f90, size = 0x1b4 }, # c (linked 0x8009386C)
     { name = "func_80098144", vram = 0x80098144, size = 0x9c }, # c boundary-corrected
-    { name = "func_800981E0", vram = 0x800981e0, size = 0x3a8 }, # c (assembly-assisted FIXMUL)
+    { name = "func_800981E0", vram = 0x800981e0, size = 0x3a8 }, # c (original-inline-asm FIXMUL)
     { name = "func_80098588", vram = 0x80098588, size = 0xa8 }, # c
     { name = "func_80098630", vram = 0x80098630, size = 0x8 }, # stub
     { name = "func_80098638", vram = 0x80098638, size = 0x11c }, # c
@@ -249,12 +249,12 @@ functions = [
     { name = "func_800AA1A8", vram = 0x800aa1a8, size = 0x24 }, # leaf
     { name = "func_800AA1CC", vram = 0x800aa1cc, size = 0x24 }, # boundary_corrected (extend; agent02 BOUNDARY_CORRECTIONS)
     { name = "func_800AA1F0", vram = 0x800aa1f0, size = 0x20 }, # c
-    { name = "func_800AA210", vram = 0x800aa210, size = 0x18c }, # c (assembly-assisted FIXMUL)
+    { name = "func_800AA210", vram = 0x800aa210, size = 0x18c }, # c (original-inline-asm FIXMUL)
     { name = "func_800AA39C", vram = 0x800aa39c, size = 0xf4 }, # asm
     { name = "func_800AA490", vram = 0x800aa490, size = 0x8c }, # c
     { name = "func_800AA51C", vram = 0x800aa51c, size = 0x8c }, # c
-    { name = "func_800AA5A8", vram = 0x800aa5a8, size = 0x14c }, # c (assembly-assisted FIXMUL)
-    { name = "func_800AA6F4", vram = 0x800aa6f4, size = 0x214 }, # c (assembly-assisted FIXMUL)
+    { name = "func_800AA5A8", vram = 0x800aa5a8, size = 0x14c }, # c (original-inline-asm FIXMUL)
+    { name = "func_800AA6F4", vram = 0x800aa6f4, size = 0x214 }, # c (original-inline-asm FIXMUL)
     { name = "func_800AA908", vram = 0x800aa908, size = 0x2bc }, # c
     { name = "func_800AABC4", vram = 0x800aabc4, size = 0xe0 }, # c boundary-corrected
     { name = "func_800AACA4", vram = 0x800aaca4, size = 0x10 }, # stub
@@ -426,7 +426,7 @@ functions = [
     { name = "func_800BAADC", vram = 0x800baadc, size = 0x258 }, # c boundary-corrected
     { name = "func_800BAD34", vram = 0x800bad34, size = 0x1c4 }, # c boundary-corrected
     { name = "func_800BAEF8", vram = 0x800baef8, size = 0x88 }, # c
-    { name = "func_800BAF80", vram = 0x800baf80, size = 0x464 }, # c (assembly-assisted FIXMUL)
+    { name = "func_800BAF80", vram = 0x800baf80, size = 0x464 }, # c (original-inline-asm FIXMUL)
     { name = "func_800BB3E4", vram = 0x800bb3e4, size = 0x5c }, # c (linked 0x800B6CC0)
     { name = "global_resource_state_reset", vram = 0x800bb440, size = 0x50 }, # C
     { name = "func_800BB490", vram = 0x800bb490, size = 0x298 }, # c boundary-corrected
@@ -468,11 +468,11 @@ functions = [
     { name = "func_800BD8A8", vram = 0x800bd8a8, size = 0x34 }, # leaf
     { name = "func_800BD8DC", vram = 0x800bd8dc, size = 0x50 }, # leaf
     { name = "func_800BD92C", vram = 0x800bd92c, size = 0x6c }, # c
-    { name = "func_800BD998", vram = 0x800bd998, size = 0x88 }, # c (assembly-assisted FIXMUL)
+    { name = "func_800BD998", vram = 0x800bd998, size = 0x88 }, # c (original-inline-asm FIXMUL)
     { name = "func_800BDA20", vram = 0x800bda20, size = 0x30 }, # c
     { name = "func_800BDA50", vram = 0x800bda50, size = 0xa4 }, # c boundary-corrected
     { name = "func_800BDAF4", vram = 0x800bdaf4, size = 0x68 }, # c boundary-corrected
-    { name = "func_800BDB5C", vram = 0x800bdb5c, size = 0x11c }, # c (assembly-assisted FIXMUL)
+    { name = "func_800BDB5C", vram = 0x800bdb5c, size = 0x11c }, # c (original-inline-asm FIXMUL)
     { name = "func_800BDC78", vram = 0x800bdc78, size = 0x20 }, # leaf
     { name = "func_800BDC9C", vram = 0x800bdc9c, size = 0x30 }, # c (linked 0x800B9578)
     { name = "func_800BDCCC", vram = 0x800bdccc, size = 0x30 }, # c
@@ -492,7 +492,7 @@ functions = [
     { name = "func_800BE41C", vram = 0x800be41c, size = 0x20 }, # c
     { name = "func_800BE43C", vram = 0x800be43c, size = 0x20 }, # c
     { name = "func_800BE45C", vram = 0x800be45c, size = 0x390 }, # c (original_inline_asm; agent20 batch9)
-    { name = "func_800BE7EC", vram = 0x800be7ec, size = 0x614 }, # c (assembly-assisted FIXMUL)
+    { name = "func_800BE7EC", vram = 0x800be7ec, size = 0x614 }, # c (original-inline-asm FIXMUL)
     { name = "func_800BEE00", vram = 0x800bee00, size = 0x3a4 }, # c (original_inline_asm; agent20 batch11)
     { name = "func_800BF1A4", vram = 0x800bf1a4, size = 0x138 }, # uncatalogued-head
     { name = "func_800BF2DC", vram = 0x800bf2dc, size = 0x54 }, # c
@@ -529,7 +529,7 @@ functions = [
     { name = "func_800C1E1C", vram = 0x800c1e1c, size = 0x3c }, # c boundary-corrected
     { name = "func_800C1E58", vram = 0x800c1e58, size = 0x68 }, # c (linked 0x800BD734)
     { name = "func_800C1EC0", vram = 0x800c1ec0, size = 0xb8 }, # c boundary-corrected
-    { name = "func_800C1F78", vram = 0x800c1f78, size = 0x294 }, # c (assembly-assisted FIXMUL)
+    { name = "func_800C1F78", vram = 0x800c1f78, size = 0x294 }, # c (original-inline-asm FIXMUL)
     { name = "func_800C220C", vram = 0x800c220c, size = 0x40 }, # C
     { name = "func_800C224C", vram = 0x800c224c, size = 0x248 }, # c (linked 0x800BDB28)
     { name = "func_800C2494", vram = 0x800c2494, size = 0x1f8 }, # c (linked 0x800BDD70)
@@ -554,10 +554,10 @@ functions = [
     { name = "func_800C3E0C", vram = 0x800c3e0c, size = 0x8 }, # stub
     { name = "func_800C3E14", vram = 0x800c3e14, size = 0x24c }, # asm
     { name = "func_800C4060", vram = 0x800c4060, size = 0x30 }, # c
-    { name = "func_800C4090", vram = 0x800c4090, size = 0x5f4 }, # c (assembly-assisted FIXMUL)
+    { name = "func_800C4090", vram = 0x800c4090, size = 0x5f4 }, # c (original-inline-asm FIXMUL)
     { name = "object_active_callback_clear", vram = 0x800c4684, size = 0x3c }, # C
     { name = "func_800C46C0", vram = 0x800c46c0, size = 0x7c }, # asm
-    { name = "func_800C473C", vram = 0x800c473c, size = 0x574 }, # c (assembly-assisted FIXMUL)
+    { name = "func_800C473C", vram = 0x800c473c, size = 0x574 }, # c (original-inline-asm FIXMUL)
     { name = "func_800C4CB0", vram = 0x800c4cb0, size = 0x330 }, # c (original_inline_asm; agent20 batch9)
     { name = "func_800C4FE0", vram = 0x800c4fe0, size = 0x228 }, # c (original_inline_asm; agent20 batch9)
     { name = "func_800C5208", vram = 0x800c5208, size = 0x80 }, # asm

@@ -10,12 +10,12 @@
     "sha1": "b0de34b759f18ad86d39a4c68c9840d35ce25809"
   },
   "project": "Madden Football 64 matching decompilation",
-  "status": "in-progress",
+  "status": "complete",
   "toolchain": [
     "n64-decomp-kit"
   ],
-  "approach": "Matching decompilation with byte-verified code and initialized data.",
-  "notes": "USA Rev 0 matching decompilation. Program recovery and code reconstruction remain active.",
+  "approach": "Retail-identical matching decompilation with byte-verified code, data, assets, boot code and compression.",
+  "notes": "USA Rev 0 fully rebuilds from reviewed C, provenance-established assembly, typed asset sources and the reconstructed historical compressor.",
   "maintainers": [
     {
       "name": "TheGh0stShip",
@@ -35,11 +35,6 @@
       "label": "decmp.dev progress",
       "url": "https://decmp.dev/TheGh0stShip/Madden-64"
     }
-  ],
-  "help": [
-    "Matching remaining game functions",
-    "Identifying initialized data",
-    "Documenting asset formats"
   ],
   "tags": [
     "matching",

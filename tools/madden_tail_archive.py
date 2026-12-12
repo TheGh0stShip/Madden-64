@@ -3,8 +3,8 @@
 
 The archive contains two zero-filled blocks, a 16x24 RGBA5551 image, and a
 64x64 I4 image.  Its table and type-1 LZ streams use the same conventions as
-the main cartridge archives.  Compression recipes preserve the original token
-choices while the JSON source exposes every expanded pixel semantically.
+the main cartridge archives.  The reconstructed retail compressor regenerates
+the original token choices directly from the expanded semantic source.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ from __future__ import annotations
 import struct
 
 from n64dk.assets import lzta
+import madden_lzta
 
 
 JSON_FORMAT = "madden64-trailing-archive/v1"
@@ -85,11 +86,10 @@ def source_to_expanded(source: dict) -> tuple[bytes, ...]:
     return (bytes(16), bytes(16), struct.pack(">384H", *pixels), packed_i4)
 
 
-def decode(stored: bytes) -> tuple[dict, tuple[bytes, ...]]:
+def decode(stored: bytes) -> dict:
     if len(stored) < 48 or int.from_bytes(stored[:4], "big") != 48:
         raise ValueError("trailing archive must have a four-row table")
     expanded = []
-    recipes = []
     for index in range(4):
         offset, expanded_size, flags = struct.unpack_from(">III", stored, index * 12)
         if not flags & 0x80000000:
@@ -102,19 +102,15 @@ def decode(stored: bytes) -> tuple[dict, tuple[bytes, ...]]:
         if decoded.consumed != logical_size or len(decoded.data) != expanded_size:
             raise ValueError("trailing archive LZ sizes disagree with the table")
         expanded.append(decoded.data)
-        recipes.append(decoded.recipe)
     source = _expanded_to_source(tuple(expanded))
-    if encode(source, tuple(recipes)) != stored:
+    if encode(source) != stored:
         raise ValueError("trailing archive does not round-trip")
-    return source, tuple(recipes)
+    return source
 
 
-def encode(source: dict, recipes: tuple[bytes, ...]) -> bytes:
+def encode(source: dict) -> bytes:
     expanded = source_to_expanded(source)
-    if len(recipes) != 4:
-        raise ValueError("trailing archive requires four LZ recipes")
-    streams = tuple(lzta.repack(data, recipe)
-                    for data, recipe in zip(expanded, recipes, strict=True))
+    streams = tuple(madden_lzta.encode(data) for data in expanded)
     offsets = []
     cursor = 48
     for index, stream in enumerate(streams):
@@ -129,3 +125,12 @@ def encode(source: dict, recipes: tuple[bytes, ...]) -> bytes:
                          0x80000000 | len(stream))
         result[offset:offset + len(stream)] = stream
     return bytes(result)
+
+
+def account(source: dict) -> dict[str, int]:
+    """Account for all four expanded tail records from semantic source."""
+    expanded = source_to_expanded(source)
+    derived = len(expanded[0]) + len(expanded[1])
+    semantic = len(expanded[2]) + len(expanded[3])
+    return {"records": 4, "bytes": semantic + derived,
+            "semantic": semantic, "derived": derived, "residue": 0}

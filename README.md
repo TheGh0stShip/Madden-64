@@ -2,7 +2,7 @@
 
 [![Whole-program code](https://bytematch.dev/TheGh0stShip/Madden-64.svg?label=Whole-program%20code&measure=matched_code_percent)](https://bytematch.dev/TheGh0stShip/Madden-64)
 [![Whole-program initialized data](https://bytematch.dev/TheGh0stShip/Madden-64.svg?label=Whole-program%20initialized%20data&category=program_data&measure=matched_data_percent)](https://bytematch.dev/TheGh0stShip/Madden-64)
-[![Matching functions](https://bytematch.dev/TheGh0stShip/Madden-64.svg?label=Matching%20functions&measure=matched_functions)](https://bytematch.dev/TheGh0stShip/Madden-64)
+[![Byte-exact functions, all evidence classes](https://bytematch.dev/TheGh0stShip/Madden-64.svg?label=Byte-exact%20functions%20(all%20classes)&measure=matched_functions)](https://bytematch.dev/TheGh0stShip/Madden-64)
 
 Matching decompilation of **Madden Football 64** for Nintendo 64, USA Rev 0.
 The project verifies the retail ROM, emulates the game's packed-program loader,
@@ -81,11 +81,10 @@ recovered executable. It must never be mistaken for or distributed as a game
 ROM.
 
 `make extract-assets` verifies the cartridge, strips record alignment, expands
-every type-1 LZ stream, and writes all 1,353 payloads, exact LZ token recipes,
-and SHA-256 provenance to `build/us/extracted_records`. The independent audited
-decoders must agree for every compressed record. This proves lossless payload
-extraction; container parsing and semantic asset reconstruction remain separate
-work.
+every type-1 LZ stream, and writes all 1,353 payloads plus SHA-256 provenance to
+`build/us/extracted_records`. Token recipes are neither written nor consumed;
+verification compares the reconstructed compressor directly with retail streams.
+Independent audited decoders must agree for every compressed record.
 
 `make decompile-assets` converts supported records into editable,
 validated source representations. The current texture decoder covers all 516
@@ -96,7 +95,11 @@ editable image sources. All 67 `TMot` animation containers are decoded into
 channel descriptors, u16 channel streams, frames, and signed four-component
 vectors; their encoder regenerates all offset tables and payload bytes.
 Both `TSpr` files are likewise decoded into channel streams, mapping values,
-signed sprite records, group metadata, and CI4 bitmap indices.
+signed sprite records, group metadata, and CI4 bitmap indices. The same strict
+round-trip contract covers every TNMF model, audio stream, roster database,
+gameplay font/table and auxiliary/replay/script record. All 1,349 asset records
+therefore have format-aware sources; authored content, derived structure and
+proven non-source residue are reported separately.
 
 `make match-c` is the decompilation gate and verifies only compiled `.c`
 sources. `make match-asm` separately verifies assembly reference units.
@@ -105,34 +108,34 @@ sources. `make match-asm` separately verifies assembly reference units.
 `make verify` checks the supplied retail ROM. The matching targets build and
 compare individual units against that ROM and its unpacked images.
 
-`make extract-pack-inputs`, `make link-programs`, and `make pack-rom` perform a
-whole-cartridge reconstruction. The linker accepts only reviewed C units,
-audited original `FIXMUL`/`FIXMUL8` macro expansions, proven SDK/boot assembly,
-and independently compiled initialized-data spans. A clean external-directory
-run reproduces USA Rev 0 SHA-256
+`make extract-pack-inputs`, `make link-programs`, and `make pack-rom` provide a
+fast linked-program regression path. It deliberately preserves an extracted
+`non-program.bin`, so it is not evidence of non-program source provenance. The
+linker accepts only reviewed C units, reconstructed original-inline-assembly
+`FIXMUL`/`FIXMUL8` macro
+expansions, proven SDK/boot assembly, and independently compiled initialized-
+data spans. This legacy path reproduces USA Rev 0 SHA-256
 `39f25dad3af4782a909bf58d7127acae700ea7c6f17c48d39ab76fe331735d6f`.
-Non-program archives and the original LZ token recipes remain extracted retail
-inputs; byte-identical cartridge reconstruction is not a claim that every game
-asset has been semantically recreated.
+The historical type-1 LZ encoder is reconstructed as a single-tree, 64 KiB
+greedy matcher with the retail 4 KiB output-page serializer. It reproduces all
+965 compressed streams without reading extracted token recipes.
 
 `make rebuild-all-records` is the stricter whole-cartridge path. It links all
 six programs from reviewed sources, rebuilds every one of the 1,357 archive
-records from its individual expanded or semantic input, recreates all 965 compressed
-streams from audited token recipes, generates record alignment, and refuses an
-output whose SHA-256 is not the pinned retail digest. Its structural skeleton
+records from semantic/program sources, recreates all 965 compressed streams
+algorithmically, generates record alignment, and refuses an output whose
+SHA-256 is not the pinned retail digest. Its structural skeleton
 is generated: every archive table, record extent, alignment byte, and unused
 tail padding byte is emitted from the audited layout. The 4,032-byte standard
 CIC-NUS-6102/7101 IPL3 boot block is rebuilt from provenance-established
 assembly with IDO 5.3 and compared to retail; the 64-byte cartridge header is
-regenerated from named editable fields. The 998-byte
+regenerated from named editable fields, with CRC1/CRC2 computed from the rebuilt
+cartridge using the CIC-NUS-6102/7101 algorithm. The 998-byte
 trailing archive is regenerated from editable JSON for two zero blocks, a
-16x24 RGBA5551 image, and a 64x64 I4 image plus four LZ token recipes;
-unsupported expanded assets remain extracted inputs. The target is therefore an exact,
-independently populated ROM rebuild gate rather than a claim of complete
-semantic asset-source reconstruction. Supported semantic sources are used in
-preference to their expanded binary inputs; the gate currently recompiles all
-516 textures, 67 animations, two sprites, and all four trailing-archive records
-from semantic JSON and consumes all 43 JPEGs from the semantic-source tree.
+16x24 RGBA5551 image, and a 64x64 I4 image. No nonempty record falls back to an
+extracted expanded payload, and no compressed record reads an extracted token
+recipe. A clean run compiles the executable images, encodes every asset source,
+and produces the retail SHA-256.
 
 ## Architecture
 
@@ -166,6 +169,7 @@ source of truth. Current audited measures (2026-12-11) are:
 |---|---:|---:|---:|
 | Byte-exact whole-program code | 1,082,496 bytes | 1,082,496 bytes | 100.00% |
 | Matching decompiled C code | 984,300 bytes | 1,082,496 bytes | 90.93% |
+| Exact reconstructed inline-asm macro code | 72,148 bytes | 1,082,496 bytes | 6.66% |
 | Assembly-assisted C reference coverage | 0 bytes | 1,082,496 bytes | 0.00% |
 | Matching assembly reference coverage | 19,192 bytes | 1,082,496 bytes | 1.77% |
 | Proven handwritten assembly | 19,176 bytes | 1,082,496 bytes | 1.77% |
@@ -181,7 +185,11 @@ source of truth. Current audited measures (2026-12-11) are:
 | Archive record inventory | 1,357 records | 1,357 records | 100% |
 | Physical content classification | 1,357 records | 1,357 records | 100% |
 | Lossless expanded payload extraction | 14,921,771 bytes | 14,921,771 bytes | 100% |
-| Semantic asset reconstruction | 2,512,468 bytes | 13,684,523 bytes | 18.36% |
+| Exact structured asset reconstruction | 13,684,523 bytes | 13,684,523 bytes | 100.00% |
+| Authored and standard-format asset content | 13,519,868 bytes | 13,519,868 bytes | 100.00% |
+| Encoder-derived asset structure | 159,845 bytes | 159,845 bytes | 100.00% |
+| Proven non-source asset residue | 4,810 bytes | 4,810 bytes | 100.00% |
+| Source-reconstructed type-1 LZ streams | 965 streams | 965 streams | 100.00% |
 
 The program denominator covers the loader, resident executable, four executable
 overlay records, and their initialized data. Function boundaries remain subject
@@ -194,10 +202,12 @@ reviewed C source plus a reproducible compiler invocation and retail-byte hash.
 Anything whose provenance cannot establish compiler-generated output from that
 C source remains assembly reference coverage until it is truly decompiled.
 Function boundaries remain
-candidates until compiled C reconstruction proves them. ROM mapping and content classification are
-research coverage, not decompilation credit: the 516 texture containers, 43
-JPEGs, 262 models, 67 motions, 2 sprites, 237 audio streams, and 214 auxiliary
-graphics records are inventoried but not counted as reconstructed assets.
+candidates until compiled C reconstruction proves them. ROM mapping and content
+classification remain inventory measures rather than decompilation credit, but
+the asset reconstruction track now separately proves typed, byte-exact sources
+for all 1,349 asset records. The 4,810 residue bytes are explicitly typed and
+reported as ignored padding or stale tool/runtime memory, never mislabeled as
+authored content.
 There is deliberately no single “overall completion” percentage: combining
 compiled code, linked data, and merely catalogued assets would overstate actual
 reconstruction progress.

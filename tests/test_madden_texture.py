@@ -55,12 +55,12 @@ class RetailTextureTests(unittest.TestCase):
     def test_semantic_asset_manifest_covers_every_texture(self):
         manifest = json.loads((SEMANTIC_ASSETS / "manifest.json").read_text())
         self.assertEqual(manifest["format"], "madden64-semantic-assets/v1")
-        self.assertEqual(manifest["records"], 628)
-        self.assertEqual(manifest["expanded_bytes"], 2509620)
-        self.assertEqual(manifest["kinds"], {
-            "jpeg_image": 43, "texture": 516, "tmot_animation": 67,
-            "tspr_sprite": 2,
-        })
+        # Round 6: the semantic manifest covers all 1,345 non-program asset records.
+        self.assertEqual(manifest["records"], 1345)
+        self.assertEqual(manifest["expanded_bytes"], 13681675)
+        self.assertEqual(manifest["kinds"]["texture"], 516)
+        self.assertEqual(manifest["kinds"]["jpeg_image"], 43)
+        self.assertEqual(manifest["kinds"]["tmot_animation"], 67)
         texture_entries = [entry for entry in manifest["entries"]
                            if entry["kind"] == "texture"]
         self.assertEqual(len(texture_entries), 516)
@@ -69,6 +69,20 @@ class RetailTextureTests(unittest.TestCase):
             rebuilt = TEXTURE.encode(TEXTURE.from_json(source))
             self.assertEqual(len(rebuilt), entry["expanded_size"])
 
+
+
+class TextureAccountTests(unittest.TestCase):
+    def test_account_and_derived_mutation_rejected(self):
+        tex = TEXTURE.Texture(4, 2, 4, tuple(range(8)), tuple(range(16)))
+        data = TEXTURE.encode(tex)
+        self.assertEqual(TEXTURE.account(data),
+                         {"semantic": len(data) - 18, "derived": 18, "residue": 0})
+        desc = 16 + 4
+        for off in list(range(12)) + list(range(desc, desc + 6)):
+            bad = bytearray(data)
+            bad[off] ^= 0x01
+            with self.assertRaises(ValueError, msg=off):
+                TEXTURE.account(bytes(bad))
 
 if __name__ == "__main__":
     unittest.main()

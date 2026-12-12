@@ -1,6 +1,6 @@
 #include "types.h"
 #include "fixmul.h"
-/* assembly-assisted: FIXMUL8 expands to inline asm in fixmul.h (target contains 11 authentic FIXMUL8 blocks). */
+/* original-inline-asm: FIXMUL8 expands to inline asm in fixmul.h (target contains 11 authentic FIXMUL8 blocks). */
 
 typedef struct State {
     u8 pad00[0x1E];

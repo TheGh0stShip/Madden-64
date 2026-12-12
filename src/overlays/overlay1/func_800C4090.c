@@ -1,6 +1,6 @@
 #include "types.h"
 #include "../../../include/fixmul.h"
-/* assembly-assisted: FIXMUL expands to inline asm in fixmul.h. */
+/* original-inline-asm: FIXMUL expands to inline asm in fixmul.h. */
 
 #ifndef NULL
 #define NULL 0

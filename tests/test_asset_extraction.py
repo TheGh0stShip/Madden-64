@@ -24,7 +24,7 @@ class AssetExtractionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             manifest = EXTRACT.extract_all(rom, MAIN.read_bytes(), output)
-            self.assertEqual(manifest["format"], "madden64-expanded-records/v2")
+            self.assertEqual(manifest["format"], "madden64-expanded-records/v3")
             self.assertEqual(manifest["archive_slots"], 15)
             self.assertEqual(manifest["records"], 1353)
             self.assertEqual(manifest["logical_stored_bytes"], 12555560)
@@ -41,9 +41,8 @@ class AssetExtractionTests(unittest.TestCase):
                                  entry["expanded_sha256"])
                 if entry["encoding"] == "lz-type-1":
                     compressed += 1
-                    self.assertTrue((output / entry["recipe"]).is_file())
-                else:
-                    self.assertIsNone(entry["recipe"])
+                self.assertNotIn("recipe", entry)
+            self.assertEqual(list(output.glob("**/*.lzta-recipe")), [])
             self.assertEqual(compressed, 961)
 
     def test_record_paths_preserve_archive_and_format_identity(self):

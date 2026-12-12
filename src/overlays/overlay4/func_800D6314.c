@@ -1,6 +1,6 @@
 #include "types.h"
 #include "fixmul.h"
-/* FIXMUL8 (include/fixmul.h): nine sra 8/sra 8/mult $t6,$t7/mflo/nop/nop sites in target asm (ASSISTED). */
+/* FIXMUL8 (include/fixmul.h): nine sra 8/sra 8/mult $t6,$t7/mflo/nop/nop sites in target asm (original-inline-asm). */
 
 typedef struct Body {
     u8 pad00[0x1C];

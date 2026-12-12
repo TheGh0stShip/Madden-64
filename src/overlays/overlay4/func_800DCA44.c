@@ -1,6 +1,6 @@
 #include "types.h"
 #include "fixmul.h"
-/* assembly-assisted: FIXMUL8 expands to inline asm in fixmul.h (original_inline_asm). */
+/* original-inline-asm: FIXMUL8 expands to inline asm in fixmul.h (original_inline_asm). */
 
 typedef struct Body {
     u8 pad0[0x1C];

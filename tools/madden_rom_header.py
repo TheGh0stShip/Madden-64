@@ -4,10 +4,15 @@
 from __future__ import annotations
 
 import struct
+import zlib
 
 
 JSON_FORMAT = "n64-cartridge-header/v1"
 HEADER_SIZE = 64
+CHECKSUM_START = 0x1000
+CHECKSUM_END = 0x101000
+CIC_6102_IPL3_CRC32 = 0x90BB6CB5
+CIC_6102_SEED = 0xF8CA4DDC
 
 
 def decode(data: bytes) -> dict:
@@ -27,8 +32,8 @@ def decode(data: bytes) -> dict:
         "clock_rate": f"0x{clock:08X}",
         "entry_point": f"0x{entry:08X}",
         "release": f"0x{release:08X}",
-        "crc1": f"0x{crc1:08X}",
-        "crc2": f"0x{crc2:08X}",
+        "crc": "derived",
+        "crc_pin": {"crc1": f"0x{crc1:08X}", "crc2": f"0x{crc2:08X}"},
         "reserved_18": data[0x18:0x20].hex(),
         "title": title,
         "reserved_34": data[0x34:0x3B].hex(),
@@ -70,8 +75,65 @@ def encode(source: dict) -> bytes:
     version = int(source["version"])
     if not 0 <= version <= 0xFF:
         raise ValueError("version must fit u8")
+    if source.get("crc") != "derived":
+        raise ValueError("cartridge-header CRC must be derived")
     words = tuple(_word(source[name], name) for name in (
-        "pi_bsd_domain_1", "clock_rate", "entry_point", "release", "crc1", "crc2"))
+        "pi_bsd_domain_1", "clock_rate", "entry_point", "release")) + (0, 0)
     return (struct.pack(">6I", *words) + reserved_18
             + title.encode("ascii").ljust(20, b" ") + reserved_34
             + media.encode("ascii") + code.encode("ascii") + bytes((version,)))
+
+
+def detect_cic(rom: bytes) -> str:
+    """Identify Madden's CIC from the standard 4,032-byte IPL3 fingerprint."""
+    if len(rom) < CHECKSUM_END:
+        raise ValueError("ROM is too small for N64 header checksum derivation")
+    fingerprint = zlib.crc32(rom[0x40:0x1000]) & 0xFFFFFFFF
+    if fingerprint != CIC_6102_IPL3_CRC32:
+        raise ValueError(f"unsupported IPL3 CRC32 0x{fingerprint:08X}")
+    return "6102/7101"
+
+
+def _rol32(value: int, shift: int) -> int:
+    shift &= 31
+    return ((value << shift) | (value >> ((32 - shift) & 31))) & 0xFFFFFFFF
+
+
+def compute_crcs(rom: bytes) -> tuple[int, int]:
+    """Compute the CIC-NUS-6102/7101 CRC1/CRC2 pair from ROM data."""
+    detect_cic(rom)
+    t1 = t2 = t3 = t4 = t5 = t6 = CIC_6102_SEED
+    for offset in range(CHECKSUM_START, CHECKSUM_END, 4):
+        value = int.from_bytes(rom[offset:offset + 4], "big")
+        summed = (t6 + value) & 0xFFFFFFFF
+        if summed < t6:
+            t4 = (t4 + 1) & 0xFFFFFFFF
+        t6 = summed
+        t3 ^= value
+        rotated = _rol32(value, value)
+        t5 = (t5 + rotated) & 0xFFFFFFFF
+        if t2 > value:
+            t2 ^= rotated
+        else:
+            t2 ^= t6 ^ value
+        t1 = (t1 + (t5 ^ value)) & 0xFFFFFFFF
+    return ((t6 ^ t4 ^ t3) & 0xFFFFFFFF,
+            (t5 ^ t2 ^ t1) & 0xFFFFFFFF)
+
+
+def apply_crcs(rom: bytearray, source: dict) -> tuple[int, int]:
+    """Derive, optionally pin-check, and write CRC1/CRC2 into a complete ROM."""
+    crc1, crc2 = compute_crcs(rom)
+    pin = source.get("crc_pin")
+    if pin is not None:
+        if not isinstance(pin, dict):
+            raise ValueError("crc_pin must be an object")
+        expected = (_word(pin.get("crc1"), "crc_pin.crc1"),
+                    _word(pin.get("crc2"), "crc_pin.crc2"))
+        if (crc1, crc2) != expected:
+            raise ValueError(
+                f"derived header CRC {crc1:08X}/{crc2:08X} differs from pin "
+                f"{expected[0]:08X}/{expected[1]:08X}"
+            )
+    struct.pack_into(">II", rom, 0x10, crc1, crc2)
+    return crc1, crc2
