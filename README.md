@@ -69,6 +69,7 @@ make report
 make extract-pack-inputs
 make link-programs
 make pack-rom
+make rebuild-all-records
 ```
 
 `make survey` writes ROM-derived artifacts under `build/us/survey`. Because the
@@ -78,9 +79,11 @@ recovered executable. It must never be mistaken for or distributed as a game
 ROM.
 
 `make extract-assets` verifies the cartridge, strips record alignment, expands
-every type-1 LZ stream, and writes all 1,353 payloads plus SHA-256 provenance to
-`build/us/extracted_records`. This proves lossless payload extraction; container
-parsing and semantic asset reconstruction remain separate work.
+every type-1 LZ stream, and writes all 1,353 payloads, exact LZ token recipes,
+and SHA-256 provenance to `build/us/extracted_records`. The independent audited
+decoders must agree for every compressed record. This proves lossless payload
+extraction; container parsing and semantic asset reconstruction remain separate
+work.
 
 `make match-c` is the decompilation gate and verifies only compiled `.c`
 sources. `make match-asm` separately verifies assembly reference units.
@@ -98,6 +101,15 @@ run reproduces USA Rev 0 SHA-256
 Non-program archives and the original LZ token recipes remain extracted retail
 inputs; byte-identical cartridge reconstruction is not a claim that every game
 asset has been semantically recreated.
+
+`make rebuild-all-records` is the stricter whole-cartridge path. It links all
+six programs from reviewed sources, rebuilds every one of the 1,353 archive
+records from its individual expanded input, recreates all 961 compressed
+streams from audited token recipes, generates record alignment, and refuses an
+output whose SHA-256 is not the pinned retail digest. Its structural skeleton
+still comes from the verified cartridge, and the expanded assets are still
+extracted inputs; the target is therefore an exact, independently populated ROM
+rebuild gate rather than a claim of semantic asset-source completion.
 
 ## Architecture
 

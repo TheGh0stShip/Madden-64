@@ -1,4 +1,6 @@
 import importlib.util
+import hashlib
+import json
 import struct
 import subprocess
 import sys
@@ -21,6 +23,7 @@ PROGRESS = ROOT / "config/us/progress.toml"
 OVERLAY1_FINDINGS = ROOT / "config/us/overlay1_boundary_findings.tsv"
 OVERLAY4_FINDINGS = ROOT / "config/us/overlay4_boundary_findings.tsv"
 RESIDENT_FINDINGS = ROOT / "config/us/resident_boundary_findings.tsv"
+EXPANDED_RECORDS = ROOT / "build/us/extracted_records"
 
 
 @unittest.skipUnless(ROM.is_file() and MAIN.is_file(), "requires verified ROM survey")
@@ -120,6 +123,39 @@ class RomLayoutTests(unittest.TestCase):
         main = MAIN.read_bytes()
         self.assertEqual(decoded[0x40:], main[0x40:])
         self.assertEqual(decoded[:0x40], bytes(0x40))
+
+    def test_expanded_record_manifest_is_complete_and_current(self):
+        manifest = json.loads((EXPANDED_RECORDS / "manifest.json").read_text())
+        self.assertEqual(manifest["format"], "madden64-expanded-records/v2")
+        self.assertEqual(manifest["rom_sha256"], AUDIT.ROM_SHA256)
+        self.assertEqual(manifest["records"], 1353)
+        self.assertEqual(manifest["logical_stored_bytes"], 12555560)
+        self.assertEqual(manifest["expanded_bytes"], 14918923)
+        self.assertEqual(len(manifest["entries"]), 1353)
+
+        expected_keys = {
+            (record["archive"], record["index"])
+            for record in self.audit["records"]
+        }
+        actual_keys = set()
+        compressed = 0
+        for entry in manifest["entries"]:
+            key = (entry["archive"], entry["index"])
+            self.assertNotIn(key, actual_keys)
+            actual_keys.add(key)
+            payload = (EXPANDED_RECORDS / entry["path"]).read_bytes()
+            self.assertEqual(len(payload), entry["expanded_size"])
+            self.assertEqual(hashlib.sha256(payload).hexdigest(),
+                             entry["expanded_sha256"])
+            if entry["encoding"] == "lz-type-1":
+                compressed += 1
+                self.assertIsInstance(entry["recipe"], str)
+                self.assertTrue((EXPANDED_RECORDS / entry["recipe"]).is_file())
+            else:
+                self.assertEqual(entry["encoding"], "raw")
+                self.assertIsNone(entry["recipe"])
+        self.assertEqual(actual_keys, expected_keys)
+        self.assertEqual(compressed, 961)
 
     def test_overlay_composite_preserves_resident_and_overlay_addresses(self):
         subprocess.run(

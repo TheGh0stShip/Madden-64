@@ -6,9 +6,13 @@ ROM ?= Madden Football 64 (USA).z64
 PACK_INPUTS ?= build/us/pack-inputs
 LINKED_PROGRAMS ?= build/us/linked
 PACKED_ROM ?= build/us/madden64.z64
+EXPANDED_RECORDS ?= build/us/extracted_records
+FULL_PACK_INPUTS ?= build/us/full-pack-inputs
+FULL_PACKED_ROM ?= build/us/madden64-all-records.z64
 
 .PHONY: verify survey audit attack extract-assets candidates match match-c match-asm check report research research-functions-catalog research-functions
 .PHONY: extract-pack-inputs link-programs pack-rom rebuild-rom
+.PHONY: extract-full-pack-inputs pack-all-records rebuild-all-records
 
 verify:
 	$(PYTHON) tools/verify_rom.py "$(ROM)"
@@ -27,7 +31,8 @@ attack: audit
 	$(PYTHON) tools/analyze_attack_surface.py
 
 extract-assets: survey
-	$(PYTHON) tools/extract_assets.py "$(ROM)" build/us/survey/main_segment.bin
+	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/extract_assets.py \
+		"$(ROM)" build/us/survey/main_segment.bin --out "$(EXPANDED_RECORDS)"
 
 extract-pack-inputs: verify
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py extract "$(ROM)" "$(PACK_INPUTS)"
@@ -40,6 +45,16 @@ pack-rom:
 
 rebuild-rom: link-programs
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_rom.py pack "$(PACK_INPUTS)" "$(LINKED_PROGRAMS)" "$(PACKED_ROM)"
+
+extract-full-pack-inputs: extract-assets
+	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_all_records.py extract \
+		"$(ROM)" build/us/survey/main_segment.bin "$(EXPANDED_RECORDS)" "$(FULL_PACK_INPUTS)"
+
+pack-all-records: link-programs extract-full-pack-inputs
+	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_all_records.py pack \
+		"$(FULL_PACK_INPUTS)" "$(EXPANDED_RECORDS)" "$(LINKED_PROGRAMS)" "$(FULL_PACKED_ROM)"
+
+rebuild-all-records: pack-all-records
 
 candidates:
 	$(PYTHON) tools/rank_overlay_candidates.py
@@ -115,7 +130,7 @@ match-asm: audit
 		build/us/matching_overlay4_asm_composite.tsv=as
 
 check: audit
-	$(PYTHON) -m unittest discover -s tests -v
+	PYTHONPATH=$(N64DK_ROOT) $(PYTHON) -m unittest discover -s tests -v
 
 report:
 	$(PYTHON) tools/generate_decomp_report.py
