@@ -615,8 +615,8 @@ permutations are not.
 - Extract AST edits between parent and child candidates; normalize identifiers,
   addresses, and literal symbols while preserving types, scopes, and line
   grouping.
-- Add a donor stage to `build_desktop_jobs.py`: retrieve local residual-window
-  donors, replay only applicable edits, then seed bounded permutation.
+- Add a donor stage that retrieves local residual-window donors, replays only
+  applicable edits, then seeds bounded permutation.
 - Train/rank on score improvement and exact-match probability, but keep compile
   plus byte comparison as the sole acceptance test.
 - Add `negative_basin` records and stop rules per target/edit family.
