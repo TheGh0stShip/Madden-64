@@ -11,6 +11,7 @@ from pathlib import Path
 import madden_texture
 import madden_jpeg
 import madden_tmot
+import madden_tspr
 
 
 MANIFEST_FORMAT = "madden64-semantic-assets/v1"
@@ -41,6 +42,13 @@ def tmot_source_path(path: str) -> Path:
     return source.with_suffix(".tmot.json")
 
 
+def tspr_source_path(path: str) -> Path:
+    source = Path(path)
+    if source.suffix != ".tspr":
+        raise ValueError(f"unexpected TSpr path {path}")
+    return source.with_suffix(".tspr.json")
+
+
 def decompile(expanded: Path, output: Path) -> dict:
     expanded_manifest_path = expanded / "manifest.json"
     expanded_manifest = read_object(expanded_manifest_path)
@@ -49,7 +57,7 @@ def decompile(expanded: Path, output: Path) -> dict:
     entries = []
     for item in expanded_manifest.get("entries", []):
         kind = item.get("kind")
-        if kind not in ("jpeg_image", "texture", "tmot_animation"):
+        if kind not in ("jpeg_image", "texture", "tmot_animation", "tspr_sprite"):
             continue
         binary = (expanded / item["path"]).read_bytes()
         if digest(binary) != item["expanded_sha256"]:
@@ -68,13 +76,21 @@ def decompile(expanded: Path, output: Path) -> dict:
             madden_jpeg.inspect(binary)
             relative = Path(item["path"])
             serialized = binary
-        else:
+        elif kind == "tmot_animation":
             animation = madden_tmot.decode(binary)
             semantic = madden_tmot.to_json(animation)
             rebuilt = madden_tmot.encode(madden_tmot.from_json(semantic))
             if rebuilt != binary:
                 raise ValueError(f"semantic TMot round trip differs at {item['path']}")
             relative = tmot_source_path(item["path"])
+            serialized = (json.dumps(semantic, indent=2) + "\n").encode()
+        else:
+            sprite = madden_tspr.decode(binary)
+            semantic = madden_tspr.to_json(sprite)
+            rebuilt = madden_tspr.encode(madden_tspr.from_json(semantic))
+            if rebuilt != binary:
+                raise ValueError(f"semantic TSpr round trip differs at {item['path']}")
+            relative = tspr_source_path(item["path"])
             serialized = (json.dumps(semantic, indent=2) + "\n").encode()
         destination = output / relative
         destination.parent.mkdir(parents=True, exist_ok=True)

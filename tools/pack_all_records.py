@@ -23,6 +23,7 @@ from audit_rom_layout import ROM_SHA256, ROM_SIZE, load_rom, parse_records
 import madden_texture
 import madden_jpeg
 import madden_tmot
+import madden_tspr
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -170,6 +171,11 @@ def pack(inputs: Path, assets: Path, programs: Path, output: Path,
                 if not isinstance(source, dict):
                     raise ValueError(f"semantic TMot source is not an object at {key}")
                 expanded = madden_tmot.encode(madden_tmot.from_json(source))
+            elif item["kind"] == "tspr_sprite":
+                source = json.loads(source_bytes)
+                if not isinstance(source, dict):
+                    raise ValueError(f"semantic TSpr source is not an object at {key}")
+                expanded = madden_tspr.encode(madden_tspr.from_json(source))
             else:
                 raise ValueError(f"unsupported semantic source at archive {key[0]} record {key[1]}")
         else:
