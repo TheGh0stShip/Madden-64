@@ -86,6 +86,7 @@ void func_8009386C(void) {
     func_800167FC(D_80082D94, D_80087780[2]);
     x = D_80084F14;
     y = D_80082DC8;
+    /* Keeping both equivalent arms reproduces the original block structure. */
     if (D_80082D94 != 0) {
         spec.a = 6;
         spec.f = 0;

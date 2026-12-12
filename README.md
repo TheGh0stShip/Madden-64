@@ -65,6 +65,9 @@ make match-asm
 make match
 make check
 make report
+make extract-pack-inputs
+make link-programs
+make pack-rom
 ```
 
 `make survey` writes ROM-derived artifacts under `build/us/survey`. Because the
@@ -84,6 +87,16 @@ sources. `make match-asm` separately verifies assembly reference units.
 
 `make verify` checks the supplied retail ROM. The matching targets build and
 compare individual units against that ROM and its unpacked images.
+
+`make extract-pack-inputs`, `make link-programs`, and `make pack-rom` perform a
+whole-cartridge reconstruction. The linker accepts only reviewed C units,
+audited original `FIXMUL`/`FIXMUL8` macro expansions, proven SDK/boot assembly,
+and independently compiled initialized-data spans. A clean external-directory
+run reproduces USA Rev 0 SHA-256
+`39f25dad3af4782a909bf58d7127acae700ea7c6f17c48d39ab76fe331735d6f`.
+Non-program archives and the original LZ token recipes remain extracted retail
+inputs; byte-identical cartridge reconstruction is not a claim that every game
+asset has been semantically recreated.
 
 ## Architecture
 
@@ -114,17 +127,17 @@ source of truth. Current audited measures (2026-12-11) are:
 
 | Measure | Verified or identified | Scope | Progress |
 |---|---:|---:|---:|
-| Matching decompiled C code | 969,748 bytes | 1,082,496 bytes | 89.58% |
-| Assembly-assisted C reference coverage | 10,452 bytes | 1,082,496 bytes | 0.97% |
-| Matching assembly reference coverage | 26,556 bytes | 1,082,496 bytes | 2.45% |
+| Matching decompiled C code | 984,300 bytes | 1,082,496 bytes | 90.93% |
+| Assembly-assisted C reference coverage | 0 bytes | 1,082,496 bytes | 0.00% |
+| Matching assembly reference coverage | 19,192 bytes | 1,082,496 bytes | 1.77% |
 | Proven handwritten assembly | 19,176 bytes | 1,082,496 bytes | 1.77% |
 | Evidence-typed initialized data | 155,472 bytes | 155,472 bytes | 100% |
-| Ordinary-C decompiled functions | 3,089 | 3,205 | 96.38% |
-| Exact original-inline-asm functions | 69 | 3,205 | 2.15% |
-| Decompiled functions, ordinary C + original macros | 3,158 | 3,205 | 98.53% |
+| Ordinary-C decompiled functions | 3,103 | 3,205 | 96.82% |
+| Exact original-inline-asm functions | 73 | 3,205 | 2.28% |
+| Decompiled functions, ordinary C + original macros | 3,176 | 3,205 | 99.10% |
 | Exact SDK/boot assembly functions | 29 | 3,205 | 0.90% |
-| Byte-exact functions, all evidence classes | 3,187 | 3,205 | 99.44% |
-| Functions remaining | 18 | 3,205 | 0.56% |
+| Byte-exact functions, all evidence classes | 3,205 | 3,205 | 100.00% |
+| Functions remaining | 0 | 3,205 | 0.00% |
 | Physical ROM mapping | 12,582,912 bytes | 12,582,912 bytes | 100% |
 | Archive record inventory | 1,353 records | 1,353 records | 100% |
 | Physical content classification | 1,353 records | 1,353 records | 100% |

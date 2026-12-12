@@ -41,6 +41,7 @@ void func_800A7E28(s32 arg0, s32 arg1, s32 mode) {
             }
             if (mode == 2) {
                 D_8008A724[i]->state = 2;
+                /* Equivalent arms preserve the target branch and scheduling. */
                 if (func_8000C8EC(D_80088090)) {
                     D_8008A724[i]->timer = 0xCFF;
                 } else {

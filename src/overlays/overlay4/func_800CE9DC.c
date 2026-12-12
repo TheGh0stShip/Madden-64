@@ -26,7 +26,7 @@ typedef struct Obj {
 } Obj;
 
 typedef struct Entry {
-    Obj *obj;               /* 0x00 */
+    Obj *obj[1];            /* 0x00 */
     union {
         s32 score;
         s8 attr[4];
@@ -69,7 +69,6 @@ void func_800CD13C(void)
     s32 origin[3];
     Entry *ours;
     Entry *theirs;
-    Entry *e;
     Entry *t;
     Entry *o;
     Entry *best;
@@ -78,12 +77,10 @@ void func_800CD13C(void)
     s16 count;
     s16 i;
     s32 score;
-    s32 value;
     s32 best_value;
     s32 dx;
     s32 dy;
-    s32 oy;
-    s32 approx;
+    s32 coord;
     s16 turn;
     s16 diff;
     Body *body;
@@ -93,16 +90,15 @@ void func_800CD13C(void)
         if ((s16)D_8008B65C < 0) {
             D_8008B65C = 5;
             ours = func_80032E00(0, 0x1B0);
-            *(Obj **)&ours[0] = NULL;
-            *(Obj **)&ours[1] = NULL;
+            *ours[0].obj = NULL;
+            *ours[1].obj = NULL;
             theirs = func_80032E00(0, 0x1B0);
-            *(Obj **)&theirs[0] = NULL;
-            *(Obj **)&theirs[1] = NULL;
+            *theirs[0].obj = NULL;
+            *theirs[1].obj = NULL;
             count = 0;
             if ((D_80080C10 & 0x88) == 0x80) {
-                s32 offset = ((D_800876D0 - 5) << 19) + 0x40000;
-
-                origin[0] = D_80084F30 + offset;
+                coord = 0x40000;
+                origin[0] = D_80084F30 + (coord + ((D_800876D0 - 5) << 19));
                 origin[1] = D_80084F34 - 0x500000;
             } else if (D_8008A058 != NULL) {
                 if ((D_80080C10 & 0x48) != 0x40) {
@@ -130,7 +126,7 @@ void func_800CD13C(void)
                     case 0x1B:
                     case 0x2F:
                         if (obj->inactive == 0) {
-                            ours[count].obj = obj;
+                            *ours[count].obj = obj;
                             ours[count].dx = obj->body->x - origin[0];
                             ours[count].dy = obj->body->y - origin[1];
                             ours[count].heading = func_800B9208(&ours[count].dx);
@@ -148,7 +144,7 @@ void func_800CD13C(void)
                                 ours[count].flag = 1;
                             }
                             count++;
-                            ours[count].obj = NULL;
+                            *ours[count].obj = NULL;
                         }
                         break;
                 }
@@ -164,7 +160,7 @@ void func_800CD13C(void)
                 theirs[count].dy = obj->body->y - origin[1];
                 theirs[count].heading = func_800B9208(&theirs[count].dx);
                 theirs[count].dist = func_8002E99C(FIXMUL8(theirs[count].dx >> 4, theirs[count].dx >> 4) + FIXMUL8(theirs[count].dy >> 4, theirs[count].dy >> 4)) << 4;
-                theirs[count].obj = obj;
+                *theirs[count].obj = obj;
                 theirs[count].flag = 0;
                 if (func_800CC978(&theirs[count]) == 1) {
                     s32 range = theirs[count].dist;
@@ -180,7 +176,7 @@ void func_800CD13C(void)
                         score = 5;
                     }
                     if (D_80080C10 & 0x40) {
-                        score += abs(theirs[count].obj->body->x - D_80084F30) >> 22;
+                        score += abs(theirs[count].obj[0]->body->x - D_80084F30) >> 22;
                     } else {
                         s16 heading = theirs[count].heading;
 
@@ -214,20 +210,20 @@ void func_800CD13C(void)
                 theirs[count].u.score = score;
                 count++;
                 i++;
-                theirs[count].obj = NULL;
+                *theirs[count].obj = NULL;
             } while (i < 11);
             func_800CC6A8(theirs);
 
             t = theirs;
-            while (t->obj != NULL) {
-                if (ours[0].obj == NULL) {
+            while (*t->obj != NULL) {
+                if (*ours[0].obj == NULL) {
                     break;
                 }
                 if (t->u.score >= 6) {
                     o = ours;
                     best_value = 1;
                     best = NULL;
-                    for (; o->obj != NULL; o++) {
+                    for (; *o->obj != NULL; o++) {
                         dx = func_800CCA7C(o, t);
                         if (best_value < dx) {
                             best = o;
@@ -235,7 +231,7 @@ void func_800CD13C(void)
                         }
                     }
                     if (best != NULL) {
-                        best->obj->target = t->obj;
+                        best->obj[0]->target = *t->obj;
                         t->u.score = -1;
                         func_800CC914(best);
                     }
@@ -243,29 +239,20 @@ void func_800CD13C(void)
                 t++;
             }
 
-            for (o = ours; o->obj != NULL; o++) {
+            for (o = ours; *o->obj != NULL; o++) {
                 if (D_80080C10 & 8) {
-                    o->obj->target = NULL;
+                    o->obj[0]->target = NULL;
                     if (D_8008A058 != NULL) {
                         t = theirs;
-                        if (o->obj->body->y < D_8008A058->body->y + 0x300000) {
+                        if (o->obj[0]->body->y < D_8008A058->body->y + 0x300000) {
                             found = NULL;
-                            for (; t->obj != NULL; t++) {
+                            for (; *t->obj != NULL; t++) {
                                 if (t->u.score >= 0 && t->dist > o->dist) {
-                                    origin[0] = o->obj->body->x - t->obj->body->x;
-                                    oy = o->obj->body->y;
-                                    origin[1] = oy - t->obj->body->y;
-                                    dx = origin[0];
-                                    if (dx < 0) {
-                                        dx = -dx;
-                                    }
-                                    if (oy < 0) {
-                                        oy = -oy;
-                                    }
-                                    dy = origin[1];
-                                    if (dy < 0) {
-                                        dy = -dy;
-                                    }
+                                    origin[0] = o->obj[0]->body->x - t->obj[0]->body->x;
+                                    coord = o->obj[0]->body->y;
+                                    origin[1] = coord - t->obj[0]->body->y;
+                                    dx = ABS(origin[0]);
+                                    dy = ABS(origin[1]);
                                     if (dx < dy) {
                                         dx = dy + dx / 2;
                                     } else {
@@ -278,13 +265,13 @@ void func_800CD13C(void)
                                 }
                             }
                             if (found != NULL) {
-                                o->obj->target = found->obj;
+                                o->obj[0]->target = *found->obj;
                                 found->u.score = -1;
                             }
                         }
                     }
                 } else {
-                    o->obj->target = NULL;
+                    o->obj[0]->target = NULL;
                 }
             }
             func_80032F3C(0, ours);

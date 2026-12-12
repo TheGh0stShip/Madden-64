@@ -35,6 +35,7 @@ extern void func_800BFF60(s32);
 extern void func_800BFF9C(void *, u16);
 extern void func_800BE784(void);
 extern void func_80092830(s16);
+/* The single-iteration wrapper preserves the original scheduler boundary. */
 void func_800920B8(s16 team, u16 which) {
     s16 old;
     s32 idx;

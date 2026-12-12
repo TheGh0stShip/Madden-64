@@ -1,2 +1,1 @@
 # GNU assembler; ROM_START SIZE SOURCE FLAGS SHA256
-0x2E3AC	0x4	src/overlays/overlay1/padding_800BD3B0.s	-O2 -G0 -mips3 -mgp32 -mfp32	df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119

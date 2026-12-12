@@ -183,20 +183,20 @@
       "overlay_1": {
         "functions": 589,
         "bytes": 226764,
-        "matched_functions": 563,
-        "matched_bytes": 204740
+        "matched_functions": 569,
+        "matched_bytes": 207984
       },
       "overlay_2": {
         "functions": 567,
         "bytes": 199192,
-        "matched_functions": 565,
-        "matched_bytes": 195240
+        "matched_functions": 566,
+        "matched_bytes": 195488
       },
       "overlay_4": {
         "functions": 306,
         "bytes": 132696,
-        "matched_functions": 276,
-        "matched_bytes": 92480
+        "matched_functions": 279,
+        "matched_bytes": 95564
       },
       "overlay_5": {
         "functions": 380,
@@ -207,8 +207,8 @@
       "resident": {
         "functions": 1358,
         "bytes": 378080,
-        "matched_functions": 1306,
-        "matched_bytes": 356032
+        "matched_functions": 1310,
+        "matched_bytes": 364008
       }
     },
     "catalogue_status": {
@@ -304,8 +304,8 @@
       "000-0016": {
         "functions": 210,
         "bytes": 2452,
-        "matched_functions": 200,
-        "matched_bytes": 2292
+        "matched_functions": 201,
+        "matched_bytes": 2308
       },
       "000-0032": {
         "functions": 144,
@@ -328,26 +328,26 @@
       "000-0256": {
         "functions": 705,
         "bytes": 131480,
-        "matched_functions": 692,
-        "matched_bytes": 129056
+        "matched_functions": 694,
+        "matched_bytes": 129448
       },
       "000-0512": {
         "functions": 624,
         "bytes": 228408,
-        "matched_functions": 601,
-        "matched_bytes": 220016
+        "matched_functions": 604,
+        "matched_bytes": 221080
       },
       "000-1024": {
         "functions": 321,
         "bytes": 227360,
-        "matched_functions": 291,
-        "matched_bytes": 205248
+        "matched_functions": 295,
+        "matched_bytes": 208292
       },
       "1025+": {
         "functions": 201,
         "bytes": 390032,
-        "matched_functions": 173,
-        "matched_bytes": 332772
+        "matched_functions": 177,
+        "matched_bytes": 342808
       }
     },
     "exact_duplicate_families": 28,

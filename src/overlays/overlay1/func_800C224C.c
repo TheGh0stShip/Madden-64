@@ -28,6 +28,7 @@ extern void func_800BFF60(void *);
 extern void func_800A2E4C(void *, int);
 extern void func_800BDD70(Unk800BDD70 *, s32);
 
+/* The nested single-iteration wrappers preserve the target live ranges. */
 void func_800BDB28(int arg0) {
     short i;
     int *p;

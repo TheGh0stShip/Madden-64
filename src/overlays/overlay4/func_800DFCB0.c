@@ -97,6 +97,7 @@ void func_800DFCB0(a)
         D_800885A8.u5C6 = 0;
     }
     v = func_800DEC38();
+    /* Equivalent arms reproduce the target control-flow and allocation. */
     if (v) {
         t = &D_800885D0;
     } else {
@@ -107,6 +108,7 @@ void func_800DFCB0(a)
     D_800885A8.u5D4 = D_8006B7AA.a;
     D_800885A8.u5D6 = D_8006B7AA.b & 0x1FFF;
     if (a == 4) {
+        /* Equivalent arms preserve the target branch boundary. */
         if (D_80080C10 & 1) {
             p = func_800209AC();
         } else {

@@ -2,6 +2,7 @@
 """Build the six packer payloads from reviewed source and placement manifests."""
 
 import argparse
+import re
 import shlex
 import tomllib
 from dataclasses import replace
@@ -16,11 +17,16 @@ from n64dk.match.provenance import scan_c_file
 from n64dk.match.source_image import SourceSpan, _prepare, gaps, link_image
 from n64dk.match.toolchain import load_config
 
-from generate_decomp_report import contains_instruction_asm, GENERIC_ASSEMBLER_NORMALIZERS
+from generate_decomp_report import (
+    contains_instruction_asm,
+    is_original_inline_asm,
+    GENERIC_ASSEMBLER_NORMALIZERS,
+)
 from pack_rom import ROOT, program_parts
 from verify_data import FLAGS, read_manifest
 
 CONFIG = ROOT / "config/us"
+ADDRESS_NAMED_SYMBOL = re.compile(r"\b(?:func|D)_[0-9A-Fa-f]{8}\b")
 BASES = {
     "boot": 0x80200400, "resident": 0x80000400,
     "overlay1": 0x8008B8E0, "overlay2": 0x8008B8E0,
@@ -60,6 +66,20 @@ def is_handwritten(unit: manifest.Unit, base: int, handwritten: dict) -> bool:
         if offset >= end:
             return True
     return False
+
+
+def sdk_boot_sources() -> set[str]:
+    """Return locally evidenced SDK/boot assembly sources approved for linking."""
+    result = set()
+    path = CONFIG / "sdk_boot_asm.tsv"
+    for line in path.read_text().splitlines():
+        if not line or line.startswith("#"):
+            continue
+        source, evidence = line.split("\t", 1)
+        if not source.endswith(".s") or not evidence.strip():
+            raise ValueError(f"{path}: invalid SDK/boot assembly evidence row")
+        result.add(source)
+    return result
 
 
 def compiler_section_spans(image: str, spans: list[SourceSpan]) -> list[SourceSpan]:
@@ -177,17 +197,33 @@ def section_placement_padding(image: str, spans: list[SourceSpan]) -> list[Sourc
 def source_spans(image: str, base: int, handwritten: dict, data_rows: list[dict]) -> tuple[list[SourceSpan], list[str]]:
     spans = []
     excluded = []
+    sdk_boot = sdk_boot_sources()
     for filename, pipeline in CODE_MANIFESTS[image]:
         units = manifest.parse(CONFIG / filename, ROOT, lambda offset: base + offset - 0x1000, pipeline)
         for unit in units:
             if unit.source.suffix == ".c":
                 compatible = all("--normalizer-" + flag[2:] in GENERIC_ASSEMBLER_NORMALIZERS
                                  for flag in unit.spec.normalizer_args)
-                eligible = (unit.source.is_file() and compatible and not flag_escapes(unit.spec.flags)
-                            and not contains_instruction_asm(unit.name)
-                            and scan_c_file(unit.source, (ROOT / "include",)).creditable)
+                original_inline = is_original_inline_asm(
+                    unit.name,
+                    " ".join([*unit.spec.flags, *unit.spec.normalizer_args]),
+                )
+                eligible = (
+                    unit.source.is_file()
+                    and compatible
+                    and not flag_escapes(unit.spec.flags)
+                    and (
+                        original_inline
+                        or (
+                            not contains_instruction_asm(unit.name)
+                            and scan_c_file(unit.source, (ROOT / "include",)).creditable
+                        )
+                    )
+                )
             else:
-                eligible = unit.source.suffix == ".s" and is_handwritten(unit, base, handwritten)
+                eligible = unit.source.suffix == ".s" and (
+                    is_handwritten(unit, base, handwritten) or unit.name in sdk_boot
+                )
             if eligible and unit.digest:
                 spans.append(SourceSpan(unit))
             else:
@@ -229,6 +265,15 @@ def image_symbols(name: str, extra: list[Path]) -> dict[str, int]:
             known[function["name"]] = function["vram"] - shift
     known.update(symbols.load(extra))
     return dict(known)
+
+
+def source_address_symbols(spans: list[SourceSpan]) -> dict[str, int]:
+    """Resolve conventional func_XXXXXXXX/D_XXXXXXXX names from their spelling."""
+    known = {}
+    for path in {span.unit.source for span in spans if span.unit.source.suffix == ".c"}:
+        for name in ADDRESS_NAMED_SYMBOL.findall(path.read_text()):
+            known[name] = int(name.rsplit("_", 1)[1], 16)
+    return known
 
 
 def compiled_data_exports(owner: SourceSpan, cfg, work: Path) -> dict[str, tuple[int, int]]:
@@ -304,7 +349,11 @@ def main() -> None:
         for part, base, spans in layouts:
             shared = ((BASES["resident"], linked["resident"]),) if "resident" in linked else ()
             declared = image_symbols(part.name, args.symbols)
-            declared = {**program_data_symbols(part.name, spans, data_rows, handwritten, cfg), **declared}
+            declared = {
+                **source_address_symbols(spans),
+                **program_data_symbols(part.name, spans, data_rows, handwritten, cfg),
+                **declared,
+            }
             linked[part.name] = link_image(base, part.payload_size, spans, cfg,
                                             declared, shared)
         args.output.mkdir(parents=True, exist_ok=True)

@@ -48,6 +48,7 @@ void func_800AF0DC(ListWidget *widget, s32 arg1)
             if (list->top + list->visible < count) {
                 arg1 -= list->top;
             }
+            /* Equivalent arms preserve the target control-flow boundary. */
             if (arg1 < 100 && arg1 != list->cursor && arg1 > list->top) {
                 list->count = count;
             } else {

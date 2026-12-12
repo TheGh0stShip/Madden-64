@@ -25,20 +25,17 @@ extern s32 D_80087A74;
 extern s16 D_80089320;
 extern Obj *D_8008A058;
 
-#define ADIFF(out, in) { s32 _t = (in) & 0xFFF; out = _t; if (((0xFFF - out) & 0xFFF) < out) out = (0xFFF - _t) & 0xFFF; }
+#define ADIFF(out, in) { out = (in) & 0xFFF; if (((0xFFF - out) & 0xFFF) < out) out = (0xFFF - out) & 0xFFF; }
 
 s32 func_800CE31C(Slot *a, Slot *b) {
     Vec4i v;
     Obj *saved;
     s32 ang;
-    s32 am;
-    s32 ac;
     s32 base;
     s32 range;
     s32 dist;
     s32 score;
     s16 lim;
-    s32 t;
     s16 d;
     s32 x;
     s32 kind;
@@ -61,8 +58,7 @@ s32 func_800CE31C(Slot *a, Slot *b) {
     a->obj->unk40 = saved;
 
     if ((D_80080C10[0] & 0x88) == 0x80) {
-        t = (((D_800876D0 - 5) * 5) << 17) + 0xA0000;
-        v.x = D_80084F30.x + t;
+        v.x = D_80084F30.x + 0xA0000 + (((D_800876D0 - 5) * 5) << 17);
         v.y = D_80084F30.y - 0x500000;
     } else if (D_8008A058 != 0) {
         if ((D_80080C10[0] & 0x48) != 0x40) {

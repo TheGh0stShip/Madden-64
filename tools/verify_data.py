@@ -33,6 +33,7 @@ IMAGES = {
     "resident": (ROOT / "build/us/survey/main_segment.bin", 0x80000400),
     "overlay_1": (RECORDS / "record_0001.overlay.bin", 0x8008B8E0),
     "overlay_2": (RECORDS / "record_0002.overlay-data.bin", 0x8008B8E0),
+    "overlay_4": (RECORDS / "record_0004.overlay.bin", 0x800C5F48),
     "overlay_5": (RECORDS / "record_0005.overlay-data.bin", 0x800C5F48),
     "metadata": (RECORDS / "record_0003.metadata.bin", 0),
     "loader": (ROOT / "Madden Football 64 (USA).z64", 0x80200400 - 0x1000),

@@ -24,10 +24,21 @@ extern RuleWord D_8006BA24[];
 extern GameplayEvent D_800857C0;
 extern u8 D_80081876[];
 
+#define RECORD_EVENT()                                                   \
+    if (result->kind == 0 || priority < result->priority) {              \
+        result->kind = kind;                                             \
+        result->priority = priority;                                     \
+        result->team = team;                                             \
+        result->player = player;                                         \
+        result->statistic = statistic;                                   \
+        result->detail = (s32)((u32)current->raw << 28) >> 28;           \
+        done = 1;                                                        \
+    }
+
 s16 gameplay_event_update(u16 team, u16 statistic, u16 player, s16 change)
 {
-    s16 priority = ({ s16 initial; do { do { initial = 0; } while (0); } while (0); initial; });
-    s16 done = ({ s16 initial; do { do { initial = 0; } while (0); } while (0); initial; });
+    s16 priority = 0;
+    s16 done = 0;
     RuleWord *current = D_8006BA24;
     s32 qualifier = 0x40;
     s32 stat_index = (u16)statistic;
@@ -37,8 +48,6 @@ s16 gameplay_event_update(u16 team, u16 statistic, u16 player, s16 change)
     u8 *base;
     s16 *value;
     GameplayEvent *result;
-    s32 b;
-    s32 a;
 
     team_offset = (u16)team * 8524;
     player_index = (u16)player;
@@ -47,86 +56,63 @@ s16 gameplay_event_update(u16 team, u16 statistic, u16 player, s16 change)
     team_offset += (u32)base;
     player_offset += team_offset;
     value = (s16 *)(stat_index * 2 + player_offset);
-
     result = &D_800857C0;
 
-loop_start:
+    do
     {
         RuleWord rule = *current;
         s32 packed = rule.raw;
-        if ((packed & 0x07F80000) == 0x00200000) goto stop;
-        if (stat_index == packed >> 27) {
+        if ((packed & 0x07F80000) == 0x00200000) {
+            done = 1;
+        } else if (stat_index == packed >> 27) {
             s16 old = 0;
-            s16 existing;
             s32 operation = (s32)((u32)packed << 5) >> 24;
             s16 kind;
             s16 threshold;
-            s32 before_quotient;
+            s32 a, b;
+            s16 operand;
             s32 after;
 
-            do { do { kind = 4; } while (0); } while (0);
+            kind = 4;
             if ((operation & ~0x3F) != qualifier) {
-                do { kind = 1; } while (0);
+                kind = 1;
             }
             switch (operation & 0x3F) {
             case 0:
-                existing = *value;
-                a = existing;
+                operand = *value;
+                a = operand;
                 b = (s32)((u32)packed << 13) >> 17;
-                if (a < b) {
-                    if ((s16)(existing + change) < b) {
-                        goto advance;
-                    }
-                    goto eligible;
+                if (a < b && (s16)(operand + change) >= b) {
+                    RECORD_EVENT();
                 }
-                goto next;
+                break;
             case 1:
                 old = *value;
-                /* Fall through to the same threshold test with a different starting value. */
             case 3:
                 after = (s16)(old + change);
                 threshold = (s32)((u32)current->raw << 13) >> 17;
-                if (after < threshold) {
-                    goto advance;
+                if (after >= threshold) {
+                    RECORD_EVENT();
                 }
-                goto eligible;
+                break;
             case 2:
                 old = *value;
-                if (old == 0) {
-                    goto next;
+                if (old != 0) {
+                    threshold = (s32)((u32)packed << 13) >> 17;
+                    operand = change;
+                    if (old / threshold != (old + operand) / threshold) {
+                        RECORD_EVENT();
+                    }
                 }
-                threshold = (s32)((u32)packed << 13) >> 17;
-                before_quotient = old / threshold;
-                if (before_quotient == (old + (s16)change) / threshold) {
-                    goto advance;
-                }
-                goto eligible;
+                break;
             default:
-                goto stop;
-            }
-eligible:
-            if (result->kind == 0 || priority < result->priority) {
-                do { result->kind = kind; } while (0);
-                do { result->priority = priority; } while (0);
-                do { do { do { result->team = team; } while (0); } while (0); } while (0);
-                result->player = player;
-                do { do { do { result->statistic = statistic; } while (0); } while (0); } while (0);
-                result->detail = (s32)((u32)current->raw << 28) >> 28;
                 done = 1;
-                goto next;
+                break;
             }
         }
-        goto next;
-advance:
         current++;
-        goto advance_done;
-stop:
-        done = 1;
-next:
-        current++;
-advance_done:
-        do { priority++; } while (0);
+        priority++;
     }
-    if (!done) goto loop_start;
+    while (!done);
     return done;
 }

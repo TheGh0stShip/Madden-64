@@ -62,6 +62,7 @@ u8 func_800DF0C4(u8 *p) {
         case 0x20:
             base = p;
             pp = &p;
+            /* Equivalent arms reproduce the target live ranges and branches. */
             if (depth) { op &= 0xF; } else if (D_800892B2) { op &= 0xF; } else { op &= 0xF; }
             idx = op;
             a = func_800DDC20(pp);
@@ -77,6 +78,7 @@ u8 func_800DF0C4(u8 *p) {
                 c = base[1];
                 if ((c & 0xC0) == 0xC0) {
                     b = func_800DDD10(a, c & 0x3F) ? a : a + 1;
+                    /* Equivalent arms preserve the target branch boundary. */
                     if (depth) { p++; } else { p++; }
                 } else {
                     b = func_800DDC20(&p);
@@ -91,6 +93,7 @@ u8 func_800DF0C4(u8 *p) {
             }
             break;
         case 0x30:
+            /* Equivalent arms preserve the target branch boundary. */
             if (depth) { D_800892B2 = D_80088710 = op & 0xF; } else { D_800892B2 = D_80088710 = op & 0xF; }
             done = 4;
             break;

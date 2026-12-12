@@ -40,6 +40,7 @@ void func_800B164C(Request *req) {
     char *line1;
     char *line2;
     Message *msg;
+    /* Unused original local storage is required for the target stack frame. */
     s32 pad[4];
 
     name = D_80085A58[0];
