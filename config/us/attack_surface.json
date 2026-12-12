@@ -29,10 +29,17 @@
     },
     {
       "start": 12577238,
+      "end": 12578236,
+      "kind": "trailing_archive",
+      "size": 998,
+      "entropy_bits_per_byte": 5.3054
+    },
+    {
+      "start": 12578236,
       "end": 12582912,
       "kind": "unused_padding",
-      "size": 5674,
-      "entropy_bits_per_byte": 1.3775
+      "size": 4676,
+      "entropy_bits_per_byte": -0.0
     }
   ],
   "archives": [

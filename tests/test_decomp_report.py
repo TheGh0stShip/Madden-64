@@ -180,7 +180,7 @@ class DecompReportTests(unittest.TestCase):
             "unit": "bytes",
         })
         self.assertEqual(tracks["archive-payload-extraction"]["measurement"], {
-            "kind": "ratio", "completed": 14918923, "total": 14918923,
+            "kind": "ratio", "completed": 14921771, "total": 14921771,
             "unit": "bytes",
         })
         self.assertEqual(tracks["original-inline-asm-functions"]["measurement"], {
@@ -200,7 +200,7 @@ class DecompReportTests(unittest.TestCase):
             "unit": "functions",
         })
         self.assertEqual(tracks["asset-reconstruction"]["measurement"], {
-            "kind": "ratio", "completed": 2509620, "total": 13681675,
+            "kind": "ratio", "completed": 2512468, "total": 13684523,
             "unit": "bytes",
         })
         self.assertNotIn("overall", tracks)

@@ -34,24 +34,38 @@ class RomLayoutTests(unittest.TestCase):
 
     def test_archive_inventory(self):
         summary = self.audit["summary"]
-        self.assertEqual(summary["archive_slots"], 15)
-        self.assertEqual(summary["nonempty_archives"], 14)
-        self.assertEqual(summary["records"], 1353)
-        self.assertEqual(summary["logical_payload_bytes"], 12555560)
-        self.assertEqual(summary["alignment_bytes"], 626)
+        self.assertEqual(summary["archive_slots"], 16)
+        self.assertEqual(summary["main_archive_slots"], 15)
+        self.assertEqual(summary["nonempty_archives"], 15)
+        self.assertEqual(summary["main_nonempty_archives"], 14)
+        self.assertEqual(summary["records"], 1357)
+        self.assertEqual(summary["main_archive_records"], 1353)
+        self.assertEqual(summary["logical_payload_bytes"], 12556507)
+        self.assertEqual(summary["alignment_bytes"], 629)
+        self.assertEqual(summary["tail_structure_bytes"], 998)
+        self.assertEqual(summary["tail_archive_records"], 4)
+        self.assertEqual(summary["padding_bytes"], 4676)
 
     def test_archive_region_is_gap_free(self):
         summary = self.audit["summary"]
-        self.assertEqual(summary["table_bytes"] + summary["payload_bytes"],
+        self.assertEqual(summary["main_archive_table_bytes"]
+                         + summary["main_archive_payload_bytes"],
                          0xBFE9D6 - 0x12D0)
         self.assertEqual(sum(region["end"] - region["start"]
                              for region in self.audit["regions"]), 0xC00000)
+        self.assertEqual(self.audit["regions"][-2], {
+            "start": 0xBFE9D6, "end": 0xBFEDBC, "kind": "trailing_archive"})
+        self.assertEqual(self.audit["regions"][-1], {
+            "start": 0xBFEDBC, "end": 0xC00000, "kind": "unused_padding"})
 
     def test_every_record_has_a_physical_content_class(self):
         counts = self.audit["summary"]["counts_by_kind"]
         self.assertNotIn("structured_data", counts)
         self.assertNotIn("binary_record", counts)
-        self.assertEqual(sum(counts.values()), 1353)
+        self.assertEqual(sum(counts.values()), 1357)
+        self.assertEqual(counts["tail_zero_fill"], 2)
+        self.assertEqual(counts["tail_rgba5551"], 1)
+        self.assertEqual(counts["tail_i4"], 1)
         self.assertEqual(counts["texture"], 516)
         self.assertEqual(counts["graphics_auxiliary"], 214)
         self.assertEqual(counts["audio_stream"], 237)

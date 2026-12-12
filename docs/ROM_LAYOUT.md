@@ -24,7 +24,8 @@ mutually exclusive overlays are mapped at runtime.
 | `0x000000..0x001000` | 4,096 | Header and IPL3 |
 | `0x001000..0x0012D0` | 720 | Boot loader |
 | `0x0012D0..0xBFE9D6` | 12,572,422 | Fifteen archive slots |
-| `0xBFE9D6..0xC00000` | 5,674 | Unused tail padding |
+| `0xBFE9D6..0xBFEDBC` | 998 | Trailing four-record archive |
+| `0xBFEDBC..0xC00000` | 4,676 | Unused tail padding |
 
 The sixteen archive boundary addresses are embedded at the start of the
 resident program. One adjacent pair is equal, leaving fourteen non-empty
@@ -32,11 +33,11 @@ archives. Every non-empty archive has a table of 12-byte file records followed
 by two-byte-aligned payloads. The tables and payload extents account for every
 byte in the archive region:
 
-- 1,353 file records
-- 16,236 table bytes
-- 12,556,186 stored payload bytes
-- 12,555,560 logical payload bytes
-- 626 alignment bytes
+- 1,357 file records (1,353 main-archive and four trailing-archive records)
+- 16,284 table bytes
+- 12,557,136 stored payload bytes
+- 12,556,507 logical payload bytes
+- 629 alignment bytes
 - no gaps or overlapping payloads
 
 The complete physical-byte equation is therefore:
@@ -45,17 +46,17 @@ The complete physical-byte equation is therefore:
 |---|---:|
 | Header and IPL3 | 4,096 |
 | Boot loader | 720 |
-| Archive record tables | 16,236 |
-| Archive payload extents | 12,556,186 |
-| Unused tail padding | 5,674 |
+| Archive record tables | 16,284 |
+| Archive payload extents | 12,557,136 |
+| Unused tail padding | 4,676 |
 | **Complete ROM** | **12,582,912** |
 
 Every byte has an exact ROM start and exclusive end in the gap-free
 [`config/us/rom_map.tsv`](../config/us/rom_map.tsv). It includes the header,
-loader, all fourteen archive tables, the logical contents and alignment of
-every record, and the final unused padding. The companion
+loader, all fifteen archive tables, the logical contents and alignment of
+every record, the trailing structure, and the final unused padding. The companion
 [`config/us/rom_files.tsv`](../config/us/rom_files.tsv) retains the packed and
-expanded sizes for each file record. The flat map contains 1,992 contiguous
+expanded sizes for each file record. The flat map contains 2,000 contiguous
 intervals and covers addresses `0x000000..0xC00000` exactly once. Automated
 tests regenerate both ledgers from the verified cartridge and reject any
 difference.

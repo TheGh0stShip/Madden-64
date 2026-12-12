@@ -29,8 +29,9 @@ game's decompressor recovers the initialized program at
 function boundaries and identifies 147 libultra routines. Its compiler fingerprint is
 predominantly KMC GCC, while detected library code is IDO-built.
 
-A complete physical ROM sweep identifies 1,353 file records in fourteen
-non-empty archives. It splits the loader, resident image, all discovered executable
+A complete physical ROM sweep identifies 1,357 file records in fifteen
+non-empty archives: fourteen main archives plus a trailing four-record archive.
+It splits the loader, resident image, all discovered executable
 overlay variants, their initialized-data tails, every archive table, each payload's logical
 length, and alignment padding. See [the ROM layout audit](docs/ROM_LAYOUT.md)
 for the gap-free map and per-archive counts and sizes.
@@ -115,16 +116,21 @@ inputs; byte-identical cartridge reconstruction is not a claim that every game
 asset has been semantically recreated.
 
 `make rebuild-all-records` is the stricter whole-cartridge path. It links all
-six programs from reviewed sources, rebuilds every one of the 1,353 archive
-records from its individual expanded input, recreates all 961 compressed
+six programs from reviewed sources, rebuilds every one of the 1,357 archive
+records from its individual expanded or semantic input, recreates all 965 compressed
 streams from audited token recipes, generates record alignment, and refuses an
 output whose SHA-256 is not the pinned retail digest. Its structural skeleton
-still comes from the verified cartridge, and the expanded assets are still
-extracted inputs; the target is therefore an exact, independently populated ROM
-rebuild gate rather than a claim of semantic asset-source completion. Supported
-semantic sources are used in preference to their expanded binary inputs; the
-gate currently recompiles all 516 textures, 67 animations, and two sprites from
-semantic JSON and consumes all 43 JPEGs from the semantic-source tree.
+is generated: every archive table, record extent, alignment byte, and unused
+tail padding byte is emitted from the audited layout. Only the 4 KiB N64
+header/IPL3 prefix remains a pinned binary structural input. The 998-byte
+trailing archive is regenerated from editable JSON for two zero blocks, a
+16x24 RGBA5551 image, and a 64x64 I4 image plus four LZ token recipes;
+unsupported expanded assets remain extracted inputs. The target is therefore an exact,
+independently populated ROM rebuild gate rather than a claim of complete
+semantic asset-source reconstruction. Supported semantic sources are used in
+preference to their expanded binary inputs; the gate currently recompiles all
+516 textures, 67 animations, two sprites, and all four trailing-archive records
+from semantic JSON and consumes all 43 JPEGs from the semantic-source tree.
 
 ## Architecture
 
@@ -170,10 +176,10 @@ source of truth. Current audited measures (2026-12-11) are:
 | Byte-exact functions, all evidence classes | 3,205 | 3,205 | 100.00% |
 | Functions remaining | 0 | 3,205 | 0.00% |
 | Physical ROM mapping | 12,582,912 bytes | 12,582,912 bytes | 100% |
-| Archive record inventory | 1,353 records | 1,353 records | 100% |
-| Physical content classification | 1,353 records | 1,353 records | 100% |
-| Lossless expanded payload extraction | 14,918,923 bytes | 14,918,923 bytes | 100% |
-| Semantic asset reconstruction | 2,509,620 bytes | 13,681,675 bytes | 18.34% |
+| Archive record inventory | 1,357 records | 1,357 records | 100% |
+| Physical content classification | 1,357 records | 1,357 records | 100% |
+| Lossless expanded payload extraction | 14,921,771 bytes | 14,921,771 bytes | 100% |
+| Semantic asset reconstruction | 2,512,468 bytes | 13,684,523 bytes | 18.36% |
 
 The program denominator covers the loader, resident executable, four executable
 overlay records, and their initialized data. Function boundaries remain subject

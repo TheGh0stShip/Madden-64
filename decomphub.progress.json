@@ -151,8 +151,8 @@
       "scope": "All physical records in the fourteen non-empty USA Rev 0 archives have audited table entries, logical lengths, and aligned physical extents; this is not asset reconstruction.",
       "measurement": {
         "kind": "ratio",
-        "completed": 1353,
-        "total": 1353,
+        "completed": 1357,
+        "total": 1357,
         "unit": "records"
       }
     },
@@ -162,8 +162,8 @@
       "scope": "Every archive record has a format-family classification from ROM evidence; classification does not mean its payload has been decoded, extracted, or reconstructed.",
       "measurement": {
         "kind": "ratio",
-        "completed": 1353,
-        "total": 1353,
+        "completed": 1357,
+        "total": 1357,
         "unit": "records"
       }
     },
@@ -173,19 +173,19 @@
       "scope": "Every physical archive record is stripped of alignment, expanded with the audited type-1 LZ decoder where needed, and covered by stored and expanded SHA-256 provenance; this does not claim semantic container reconstruction.",
       "measurement": {
         "kind": "ratio",
-        "completed": 14918923,
-        "total": 14918923,
+        "completed": 14921771,
+        "total": 14921771,
         "unit": "bytes"
       }
     },
     {
       "id": "asset-reconstruction",
       "label": "Semantic asset reconstruction",
-      "scope": "628 of 1345 asset records have editable, structurally decoded sources whose encoders reproduce every expanded byte. The current coverage is all 516 CI4/CI8 textures, all 43 standard JPEG images, and all 67 TMot animations, and both TSpr sprite containers; extracted opaque payloads receive no credit.",
+      "scope": "632 of 1349 asset records have editable, structurally decoded sources whose encoders reproduce every expanded byte. The current coverage is all 516 CI4/CI8 textures, all 43 standard JPEG images, all 67 TMot animations, both TSpr sprite containers, and all four records in the trailing graphics archive; extracted opaque payloads receive no credit.",
       "measurement": {
         "kind": "ratio",
-        "completed": 2509620,
-        "total": 13681675,
+        "completed": 2512468,
+        "total": 13684523,
         "unit": "bytes"
       }
     }

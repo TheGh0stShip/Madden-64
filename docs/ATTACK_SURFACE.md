@@ -13,7 +13,8 @@ prioritization aid, not decompilation credit.
 | rom_header_and_ipl3 | `0x000000` | `0x001000` | 4,096 | 5.3122 |
 | boot_loader | `0x001000` | `0x0012D0` | 720 | 5.3431 |
 | archive_region | `0x0012D0` | `0xBFE9D6` | 12,572,422 | 7.5936 |
-| unused_padding | `0xBFE9D6` | `0xC00000` | 5,674 | 1.3775 |
+| trailing_archive | `0xBFE9D6` | `0xBFEDBC` | 998 | 5.3054 |
+| unused_padding | `0xBFEDBC` | `0xC00000` | 4,676 | -0.0000 |
 
 ### Archive-by-archive profile
 

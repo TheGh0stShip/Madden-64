@@ -1990,4 +1990,12 @@ rom_start	rom_end	size	kind	archive	record
 0xBECEE6	0xBF0DEE	16136	tmot_animation	14	67
 0xBF0DEE	0xBF9B6A	36220	tmot_animation	14	68
 0xBF9B6A	0xBFE9D6	20076	tmot_animation	14	69
-0xBFE9D6	0xC00000	5674	unused_padding	-	-
+0xBFE9D6	0xBFEA06	48	tail_archive_table	tail	-
+0xBFEA06	0xBFEA11	11	tail_zero_fill	tail	0
+0xBFEA11	0xBFEA12	1	record_alignment	tail	0
+0xBFEA12	0xBFEA1D	11	tail_zero_fill	tail	1
+0xBFEA1D	0xBFEA1E	1	record_alignment	tail	1
+0xBFEA1E	0xBFEB3F	289	tail_rgba5551	tail	2
+0xBFEB3F	0xBFEB40	1	record_alignment	tail	2
+0xBFEB40	0xBFEDBC	636	tail_i4	tail	3
+0xBFEDBC	0xC00000	4676	unused_padding	-	-

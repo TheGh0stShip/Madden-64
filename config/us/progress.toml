@@ -46,19 +46,24 @@ header_sha256 = "293b607a04beb4d9812f48f102117ae8304e677aaf4ed613769b2bddc92360e
 
 [inventory]
 rom_size = 0xC00000
-archive_slots = 15
-nonempty_archives = 14
-records = 1353
-expanded_payload_bytes = 14918923
+archive_slots = 16
+main_archive_slots = 15
+nonempty_archives = 15
+main_nonempty_archives = 14
+records = 1357
+main_archive_records = 1353
+trailing_archive_records = 4
+expanded_payload_bytes = 14921771
 # Asset payloads exclude the six executable/program records and two empty records.
-asset_records = 1345
-asset_expanded_bytes = 13681675
+asset_records = 1349
+asset_expanded_bytes = 13684523
 # Structurally decoded, editable sources that round-trip byte-exactly.
-semantic_asset_records = 628
-semantic_asset_expanded_bytes = 2509620
-table_bytes = 16236
-payload_bytes = 12556186
-padding_bytes = 5674
+semantic_asset_records = 632
+semantic_asset_expanded_bytes = 2512468
+table_bytes = 16284
+payload_bytes = 12557136
+trailing_structure_bytes = 998
+padding_bytes = 4676
 audio_records = 237
 audio_bytes = 7169664
 jpeg_records = 43

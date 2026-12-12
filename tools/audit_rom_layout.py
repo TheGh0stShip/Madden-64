@@ -252,25 +252,90 @@ def build_audit(rom: bytes, main: bytes) -> dict:
     alignment_bytes = sum(record.alignment_bytes for record in records)
     if table_bytes + payload_bytes != archive_bytes:
         raise AuditError("archive tables and payload extents do not cover the archive region")
+    tail_start = bounds[-1]
+    tail = rom[tail_start:]
+    first_tail_offset = int.from_bytes(tail[:4], "big")
+    if first_tail_offset == 0 or first_tail_offset % 12:
+        raise AuditError("invalid trailing archive table size")
+    tail_records = first_tail_offset // 12
+    last_row = (tail_records - 1) * 12
+    last_offset = int.from_bytes(tail[last_row:last_row + 4], "big")
+    last_expanded = int.from_bytes(tail[last_row + 4:last_row + 8], "big")
+    last_flags = int.from_bytes(tail[last_row + 8:last_row + 12], "big")
+    last_logical_size = ((last_flags & 0x7FFFFFFF)
+                         if last_flags & 0x80000000 else last_expanded)
+    tail_structure_bytes = last_offset + last_logical_size
+    tail_structure_end = tail_start + tail_structure_bytes
+    if any(rom[tail_structure_end:]):
+        raise AuditError("nonzero data follows the trailing structure")
+    tail_kinds = ("tail_zero_fill", "tail_zero_fill",
+                  "tail_rgba5551", "tail_i4")
+    tail_record_rows = []
+    for index in range(tail_records):
+        row = index * 12
+        offset = int.from_bytes(tail[row:row + 4], "big")
+        expanded_size = int.from_bytes(tail[row + 4:row + 8], "big")
+        flags = int.from_bytes(tail[row + 8:row + 12], "big")
+        logical_size = ((flags & 0x7FFFFFFF)
+                        if flags & 0x80000000 else expanded_size)
+        next_offset = (int.from_bytes(tail[row + 12:row + 16], "big")
+                       if index + 1 < tail_records else tail_structure_bytes)
+        if offset < first_tail_offset or offset + logical_size > next_offset:
+            raise AuditError("invalid trailing archive record extent")
+        tail_record_rows.append({
+            "index": index,
+            "rom_start": tail_start + offset,
+            "rom_end": tail_start + next_offset,
+            "stored_size": next_offset - offset,
+            "logical_stored_size": logical_size,
+            "alignment_bytes": next_offset - offset - logical_size,
+            "expanded_size": expanded_size,
+            "flagged": bool(flags & 0x80000000),
+            "encoding": "lz-type-1" if flags & 0x80000000 else "raw",
+            "kind": tail_kinds[index],
+        })
+    for record in tail_record_rows:
+        kinds[record["kind"]] += 1
+        stored[record["kind"]] += record["stored_size"]
+        logical_stored[record["kind"]] += record["logical_stored_size"]
+        expanded[record["kind"]] += record["expanded_size"]
+    tail_payload_bytes = sum(record["stored_size"] for record in tail_record_rows)
+    tail_logical_bytes = sum(record["logical_stored_size"] for record in tail_record_rows)
+    tail_alignment_bytes = sum(record["alignment_bytes"] for record in tail_record_rows)
     return {
         "rom_size": len(rom),
         "regions": [
             {"start": 0, "end": 0x1000, "kind": "rom_header_and_ipl3"},
             {"start": 0x1000, "end": bounds[0], "kind": "boot_loader"},
             {"start": bounds[0], "end": bounds[-1], "kind": "archive_region"},
-            {"start": bounds[-1], "end": len(rom), "kind": "unused_padding"},
+            {"start": tail_start, "end": tail_structure_end,
+             "kind": "trailing_archive"},
+            {"start": tail_structure_end, "end": len(rom),
+             "kind": "unused_padding"},
         ],
         "archives": archives,
+        "tail_archive": {"start": tail_start, "end": tail_structure_end,
+                         "table_size": first_tail_offset,
+                         "records": tail_record_rows},
         "records": [asdict(record) for record in records],
         "summary": {
-            "archive_slots": len(archives),
-            "nonempty_archives": sum(item["records"] != 0 for item in archives),
-            "records": len(records),
-            "table_bytes": table_bytes,
-            "payload_bytes": payload_bytes,
-            "logical_payload_bytes": logical_payload_bytes,
-            "alignment_bytes": alignment_bytes,
-            "padding_bytes": len(rom) - bounds[-1],
+            "archive_slots": len(archives) + 1,
+            "main_archive_slots": len(archives),
+            "nonempty_archives": sum(item["records"] != 0 for item in archives) + 1,
+            "main_nonempty_archives": sum(item["records"] != 0 for item in archives),
+            "records": len(records) + tail_records,
+            "main_archive_records": len(records),
+            "table_bytes": table_bytes + first_tail_offset,
+            "main_archive_table_bytes": table_bytes,
+            "payload_bytes": payload_bytes + tail_payload_bytes,
+            "main_archive_payload_bytes": payload_bytes,
+            "logical_payload_bytes": logical_payload_bytes + tail_logical_bytes,
+            "main_archive_logical_payload_bytes": logical_payload_bytes,
+            "alignment_bytes": alignment_bytes + tail_alignment_bytes,
+            "main_archive_alignment_bytes": alignment_bytes,
+            "tail_structure_bytes": tail_structure_bytes,
+            "tail_archive_records": tail_records,
+            "padding_bytes": len(rom) - tail_structure_end,
             "counts_by_kind": dict(sorted(kinds.items())),
             "stored_bytes_by_kind": dict(sorted(stored.items())),
             "logical_stored_bytes_by_kind": dict(sorted(logical_stored.items())),
@@ -341,7 +406,21 @@ def physical_map(audit: dict) -> list[dict]:
                              "rom_end": record["rom_end"],
                              "kind": "record_alignment", "archive": archive["index"],
                              "record": index})
-    rows.append({"rom_start": audit["archives"][-1]["end"],
+    tail = audit["tail_archive"]
+    rows.append({"rom_start": tail["start"],
+                 "rom_end": tail["start"] + tail["table_size"],
+                 "kind": "tail_archive_table", "archive": "tail", "record": None})
+    for record in tail["records"]:
+        logical_end = record["rom_start"] + record["logical_stored_size"]
+        rows.append({"rom_start": record["rom_start"], "rom_end": logical_end,
+                     "kind": record["kind"], "archive": "tail",
+                     "record": record["index"]})
+        if logical_end < record["rom_end"]:
+            rows.append({"rom_start": logical_end, "rom_end": record["rom_end"],
+                         "kind": "record_alignment", "archive": "tail",
+                         "record": record["index"]})
+    tail_end = tail["end"]
+    rows.append({"rom_start": tail_end,
                  "rom_end": audit["rom_size"], "kind": "unused_padding",
                  "archive": None, "record": None})
     rows.sort(key=lambda row: row["rom_start"])
@@ -400,6 +479,7 @@ def write_outputs(audit: dict, output: Path) -> None:
           f"- Stored payload bytes: {summary['payload_bytes']}",
           f"- Logical stored bytes: {summary['logical_payload_bytes']}",
           f"- Alignment bytes: {summary['alignment_bytes']}",
+          f"- Trailing structure bytes: {summary['tail_structure_bytes']}",
           f"- Unused tail padding: {summary['padding_bytes']}", "", "| Kind | Files | Stored bytes | Expanded bytes |",
           "|---|---:|---:|---:|"]
     for kind, count in summary["counts_by_kind"].items():
