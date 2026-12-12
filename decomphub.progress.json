@@ -3,6 +3,17 @@
   "repository": "https://github.com/TheGh0stShip/Madden-64",
   "tracks": [
     {
+      "id": "whole-program-code",
+      "label": "Byte-exact whole-program code",
+      "scope": "Every byte in the USA Rev 0 loader, resident executable, and four executable overlays, reproduced by the clean source link from ordinary C, audited original inline-asm macros, proven handwritten assembly, or explicit non-function linker structure.",
+      "measurement": {
+        "kind": "ratio",
+        "completed": 1082496,
+        "total": 1082496,
+        "unit": "bytes"
+      }
+    },
+    {
       "id": "matching-code",
       "label": "Matching decompiled C code",
       "scope": "USA Rev 0 (N8ME) loader, resident executable, and four executable overlays; only byte-identical code compiled from .c sources counts.",
@@ -42,6 +53,17 @@
       "measurement": {
         "kind": "ratio",
         "completed": 19176,
+        "total": 1082496,
+        "unit": "bytes"
+      }
+    },
+    {
+      "id": "linked-structure",
+      "label": "Exact non-function executable-image structure",
+      "scope": "Executable-image bytes outside function catalogues and proven assembly units, including typed headers/literal islands and audited linker padding; reproduced by the same clean source link and reported separately from C.",
+      "measurement": {
+        "kind": "ratio",
+        "completed": 6856,
         "total": 1082496,
         "unit": "bytes"
       }

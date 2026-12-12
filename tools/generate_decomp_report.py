@@ -309,7 +309,9 @@ def function_unit(module: str, function: dict[str, object], rom_start: int,
     sdk_owner = [item for item in (sdk_ranges or [])
                  if item[0] <= rom_start and rom_start + size <= item[1]]
     sdk_boot_asm = not complete and not original_inline_asm and len(sdk_owner) == 1
-    unit_measures = measures(size, matched, 1, int(complete))
+    exact_complete = complete or original_inline_asm or sdk_boot_asm
+    exact_matched = size if exact_complete else matched
+    unit_measures = measures(size, exact_matched, 1, int(exact_complete))
     name = str(function["name"])
     return {
         "name": f"{module}/{name}",
@@ -322,7 +324,8 @@ def function_unit(module: str, function: dict[str, object], rom_start: int,
             "metadata": {"virtual_address": str(function["vram"])},
         }],
         "metadata": {
-            "complete": complete,
+            "complete": exact_complete,
+            "ordinary_c": complete,
             "credit": ("ordinary_c" if complete else
                        "original_inline_asm" if original_inline_asm else
                        "sdk_boot_asm" if sdk_boot_asm else "none"),
@@ -330,7 +333,7 @@ def function_unit(module: str, function: dict[str, object], rom_start: int,
                             or (sdk_owner[0][2] if sdk_boot_asm else None)
                             or f"asm/us/{module}/{name}.s"),
             "progress_categories": ["code"],
-            "auto_generated": not complete,
+            "auto_generated": not exact_complete,
         },
     }
 
@@ -413,8 +416,10 @@ def build_report() -> dict[str, object]:
         sum(end - start for start, end, _source in loader_assisted_ranges)
     )
     total_functions = len(units)
-    matched_functions = sum(int(unit["measures"]["complete_units"])
-                            for unit in units)
+    exact_functions = sum(int(unit["measures"]["complete_units"])
+                          for unit in units)
+    ordinary_functions = sum(
+        1 for unit in units if unit["metadata"]["credit"] == "ordinary_c")
     inline_asm_functions = sum(
         1 for unit in units
         if unit["metadata"]["credit"] == "original_inline_asm")
@@ -434,17 +439,36 @@ def build_report() -> dict[str, object]:
         )
     if total_functions != image["total_functions"]:
         raise ValueError("function catalogues disagree with configured total")
-    if matched_functions != progress["matched_functions"]:
+    if ordinary_functions != progress["matched_functions"]:
         raise ValueError(
             "function catalogues disagree with configured matched count: "
-            f"catalogue={matched_functions}, configured={progress['matched_functions']}"
+            f"catalogue={ordinary_functions}, configured={progress['matched_functions']}"
         )
+    if exact_functions != total_functions:
+        raise ValueError(
+            f"function catalogues still contain {total_functions - exact_functions} "
+            "functions without an approved exact provenance class"
+        )
+    sdk_boot_code = sum(
+        int(unit["functions"][0]["size"]) for unit in units
+        if unit["metadata"]["credit"] == "sdk_boot_asm")
+    function_code = sum(int(unit["functions"][0]["size"]) for unit in units)
+    assembly_nonfunction_code = assembly_code - sdk_boot_code
+    structural_code = image["code_size"] - function_code - assembly_nonfunction_code
+    if structural_code != progress.get("linked_structural_code"):
+        raise ValueError(
+            "whole-program structural code accounting disagrees with configuration: "
+            f"calculated={structural_code}, configured={progress.get('linked_structural_code')}"
+        )
+    whole_program_code = progress.get("whole_program_exact_code", 0)
+    if whole_program_code != image["code_size"]:
+        raise ValueError("whole-program exact-code claim does not cover the code denominator")
     categories = [
         {
             "id": "code",
             "name": "Decompiled C",
             "measures": measures(image["code_size"], matched_code,
-                                 total_functions, matched_functions),
+                                 total_functions, ordinary_functions),
         },
         {
             "id": "assembly_reference",
@@ -459,9 +483,7 @@ def build_report() -> dict[str, object]:
         {
             "id": "sdk_boot_asm",
             "name": "Exact handwritten SDK/boot assembly with documented provenance (not C)",
-            "measures": measures(image["code_size"], sum(
-                int(unit["functions"][0]["size"]) for unit in units
-                if unit["metadata"]["credit"] == "sdk_boot_asm"),
+            "measures": measures(image["code_size"], sdk_boot_code,
                 total_functions, sdk_boot_functions),
         },
         {
@@ -471,6 +493,11 @@ def build_report() -> dict[str, object]:
                                  total_functions, inline_asm_functions),
         },
         {
+            "id": "linked_structure",
+            "name": "Exact non-function executable-image structure",
+            "measures": measures(image["code_size"], structural_code, 0, 0),
+        },
+        {
             "id": "program_data",
             "name": "Initialized program data",
             "measures": measures(0, 0, 0, 0, image["data_size"],
@@ -478,8 +505,8 @@ def build_report() -> dict[str, object]:
         },
     ]
     return {
-        "measures": measures(image["code_size"], matched_code,
-                             total_functions, matched_functions,
+        "measures": measures(image["code_size"], whole_program_code,
+                             total_functions, exact_functions,
                              image["data_size"], progress["matched_data"]),
         "units": units,
         "version": 2,
@@ -497,6 +524,22 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
         "repository": "https://github.com/TheGh0stShip/Madden-64",
         "tracks": [
             {
+                "id": "whole-program-code",
+                "label": "Byte-exact whole-program code",
+                "scope": (
+                    "Every byte in the USA Rev 0 loader, resident executable, and four "
+                    "executable overlays, reproduced by the clean source link from ordinary C, "
+                    "audited original inline-asm macros, proven handwritten assembly, or "
+                    "explicit non-function linker structure."
+                ),
+                "measurement": {
+                    "kind": "ratio",
+                    "completed": int(totals["matched_code"]),
+                    "total": int(totals["total_code"]),
+                    "unit": "bytes",
+                },
+            },
+            {
                 "id": "matching-code",
                 "label": "Matching decompiled C code",
                 "scope": (
@@ -506,7 +549,11 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 ),
                 "measurement": {
                     "kind": "ratio",
-                    "completed": int(totals["matched_code"]),
+                    "completed": int(next(
+                        category["measures"]["matched_code"]
+                        for category in report["categories"]
+                        if category["id"] == "code"
+                    )),
                     "total": int(totals["total_code"]),
                     "unit": "bytes",
                 },
@@ -565,6 +612,25 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 },
             },
             {
+                "id": "linked-structure",
+                "label": "Exact non-function executable-image structure",
+                "scope": (
+                    "Executable-image bytes outside function catalogues and proven assembly "
+                    "units, including typed headers/literal islands and audited linker padding; "
+                    "reproduced by the same clean source link and reported separately from C."
+                ),
+                "measurement": {
+                    "kind": "ratio",
+                    "completed": int(next(
+                        category["measures"]["matched_code"]
+                        for category in report["categories"]
+                        if category["id"] == "linked_structure"
+                    )),
+                    "total": int(totals["total_code"]),
+                    "unit": "bytes",
+                },
+            },
+            {
                 "id": "initialized-data",
                 "label": "Matching initialized program data",
                 "scope": (
@@ -590,7 +656,11 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 ),
                 "measurement": {
                     "kind": "ratio",
-                    "completed": totals["matched_functions"],
+                    "completed": int(next(
+                        category["measures"]["complete_units"]
+                        for category in report["categories"]
+                        if category["id"] == "code"
+                    )),
                     "total": totals["total_functions"],
                     "unit": "functions",
                 },
@@ -625,7 +695,11 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 ),
                 "measurement": {
                     "kind": "ratio",
-                    "completed": totals["matched_functions"] + int(next(
+                    "completed": int(next(
+                        category["measures"]["complete_units"]
+                        for category in report["categories"]
+                        if category["id"] == "code"
+                    )) + int(next(
                         category["measures"]["complete_units"]
                         for category in report["categories"]
                         if category["id"] == "original_inline_asm"
@@ -662,10 +736,7 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 ),
                 "measurement": {
                     "kind": "ratio",
-                    "completed": totals["matched_functions"] + sum(int(next(
-                        category["measures"]["complete_units"]
-                        for category in report["categories"]
-                        if category["id"] == cid)) for cid in ("original_inline_asm", "sdk_boot_asm")),
+                    "completed": totals["matched_functions"],
                     "total": totals["total_functions"],
                     "unit": "functions",
                 },

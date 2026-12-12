@@ -14,6 +14,9 @@ matched_data = 155472
 matched_functions = 3103
 original_inline_asm_functions = 73
 sdk_boot_asm_functions = 29
+# Audited by a clean six-image source link and retail-identical cartridge pack.
+whole_program_exact_code = 1082496
+linked_structural_code = 6856
 loader_manifests = [
   "config/us/matching_loader_kmc_units.tsv",
   "config/us/matching_loader_asm_units.tsv",

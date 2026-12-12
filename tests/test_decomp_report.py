@@ -78,15 +78,15 @@ class DecompReportTests(unittest.TestCase):
         totals = report["measures"]
         self.assertEqual(report["version"], 2)
         self.assertEqual(totals["total_code"], "1082496")
-        self.assertEqual(totals["matched_code"], "984300")
+        self.assertEqual(totals["matched_code"], "1082496")
         self.assertEqual(totals["total_data"], "155472")
         self.assertEqual(totals["matched_data"], "155472")
         self.assertEqual(totals["total_functions"], 3205)
-        self.assertEqual(totals["matched_functions"], 3103)
+        self.assertEqual(totals["matched_functions"], 3205)
         categories = {item["id"]: item["measures"] for item in report["categories"]}
         self.assertEqual(set(categories), {
             "code", "assembly_reference", "assembly_assisted_reference",
-            "sdk_boot_asm", "original_inline_asm", "program_data",
+            "sdk_boot_asm", "original_inline_asm", "linked_structure", "program_data",
         })
         self.assertEqual(categories["code"]["total_code"], "1082496")
         self.assertEqual(categories["code"]["matched_code"], "984300")
@@ -98,6 +98,7 @@ class DecompReportTests(unittest.TestCase):
         self.assertEqual(categories["original_inline_asm"]["matched_functions"], 73)
         self.assertEqual(categories["sdk_boot_asm"]["matched_code"], "4604")
         self.assertEqual(categories["sdk_boot_asm"]["matched_functions"], 29)
+        self.assertEqual(categories["linked_structure"]["matched_code"], "6856")
         self.assertEqual(categories["program_data"]["total_code"], "0")
         self.assertEqual(categories["program_data"]["matched_code"], "0")
         self.assertEqual(categories["program_data"]["total_data"], "155472")
@@ -108,6 +109,8 @@ class DecompReportTests(unittest.TestCase):
                                  for unit in report["units"]), 3205)
         self.assertEqual(len(report["units"]), 3205)
         self.assertEqual(sum(unit["metadata"]["complete"]
+                                 for unit in report["units"]), 3205)
+        self.assertEqual(sum(unit["metadata"]["ordinary_c"]
                                  for unit in report["units"]), 3103)
         partial_units = {
             unit["name"]: (
@@ -125,12 +128,12 @@ class DecompReportTests(unittest.TestCase):
                             for unit in report["units"]))
         self.assertTrue(any(unit["metadata"]["complete"]
                             for unit in report["units"]))
-        self.assertTrue(any(not unit["metadata"]["complete"]
+        self.assertTrue(all(unit["metadata"]["complete"]
                             for unit in report["units"]))
         self.assertTrue(all(
             unit["metadata"]["source_path"].endswith(".c")
             for unit in report["units"]
-            if unit["metadata"]["complete"]
+            if unit["metadata"]["ordinary_c"]
         ))
 
     def test_cli_writes_valid_json(self):
@@ -144,6 +147,10 @@ class DecompReportTests(unittest.TestCase):
         report = REPORT.build_decomphub_report(REPORT.build_report())
         tracks = {track["id"]: track for track in report["tracks"]}
         self.assertEqual(report["format"], "decomphub.progress/v1")
+        self.assertEqual(tracks["whole-program-code"]["measurement"], {
+            "kind": "ratio", "completed": 1082496, "total": 1082496,
+            "unit": "bytes",
+        })
         self.assertEqual(tracks["matching-code"]["measurement"], {
             "kind": "ratio", "completed": 984300, "total": 1082496,
             "unit": "bytes",
@@ -166,6 +173,10 @@ class DecompReportTests(unittest.TestCase):
         })
         self.assertEqual(tracks["proven-handwritten-assembly"]["measurement"], {
             "kind": "ratio", "completed": 19176, "total": 1082496,
+            "unit": "bytes",
+        })
+        self.assertEqual(tracks["linked-structure"]["measurement"], {
+            "kind": "ratio", "completed": 6856, "total": 1082496,
             "unit": "bytes",
         })
         self.assertEqual(tracks["archive-payload-extraction"]["measurement"], {

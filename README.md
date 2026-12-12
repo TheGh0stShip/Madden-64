@@ -37,8 +37,9 @@ for the gap-free map and per-archive counts and sizes.
 
 Authoritative current totals are generated from the reviewed manifests into
 [`decomphub.progress.json`](decomphub.progress.json); they are not duplicated as
-hand-maintained prose here. `matched_functions` counts byte-exact genuine-C
-units. `total_functions` counts provisional catalogue entries and can change as
+hand-maintained prose here. The root `matched_functions` measure counts every
+byte-exact function in an approved provenance class; the ordinary-C-only count
+remains a separate category. `total_functions` counts provisional catalogue entries and can change as
 new overlay variants or corrected boundaries are discovered. Automated
 boundaries are research leads, not decompilation credit, until a source unit is
 compiled and compared byte-for-byte. Historical reductions in matched counts
@@ -120,17 +121,20 @@ the retail ROM. Public history and progress are available on
 [scoped progress data](decomphub.progress.json); its tracks remain separate and
 are never averaged into an overall percentage.
 
-Progress is reported by evidence class; the code percentage is not an overall
-project percentage. The repository-owned
+Progress is reported by evidence class. The root code percentage measures the
+complete linked executable images, while ordinary C and the non-C provenance
+classes remain separately visible; it is not an asset-reconstruction percentage. The repository-owned
 [`decomphub.progress.json`](decomphub.progress.json) is the machine-readable
 source of truth. Current audited measures (2026-12-11) are:
 
 | Measure | Verified or identified | Scope | Progress |
 |---|---:|---:|---:|
+| Byte-exact whole-program code | 1,082,496 bytes | 1,082,496 bytes | 100.00% |
 | Matching decompiled C code | 984,300 bytes | 1,082,496 bytes | 90.93% |
 | Assembly-assisted C reference coverage | 0 bytes | 1,082,496 bytes | 0.00% |
 | Matching assembly reference coverage | 19,192 bytes | 1,082,496 bytes | 1.77% |
 | Proven handwritten assembly | 19,176 bytes | 1,082,496 bytes | 1.77% |
+| Exact non-function executable-image structure | 6,856 bytes | 1,082,496 bytes | 0.63% |
 | Evidence-typed initialized data | 155,472 bytes | 155,472 bytes | 100% |
 | Ordinary-C decompiled functions | 3,103 | 3,205 | 96.82% |
 | Exact original-inline-asm functions | 73 | 3,205 | 2.28% |
