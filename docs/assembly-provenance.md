@@ -5,6 +5,23 @@ unit as handwritten assembly, or when the range is an alternate entry/shared
 tail that cannot be owned by a standalone C function. A byte match by itself is
 not provenance.
 
+## CIC-NUS-6102/7101 IPL3
+
+Cartridge offsets `0x40..0x1000` are Nintendo's standard 4,032-byte
+CIC-NUS-6102/7101 IPL3. The complete range has SHA-256
+`61e88238552c356c23d19409fe5570ee6910419586bc6fc740f638f761adc46e`, the
+known 6102/7101 identity, and byte-matches the pinned
+[N64-IPL reconstruction](https://github.com/decompals/N64-IPL/blob/928f59089c18a95cbffa59938a18fa6032c5d78c/src/ipl3.s).
+That upstream explicitly classifies `src/ipl3.s` as an IPL3 disassembly and
+documents the IDO 5.3 `-O2` matching recipe. Madden's copy is retained as
+handwritten boot assembly rather than credited as C.
+
+`tools/build_ipl3.py` compiles the checked-in source with IDO 5.3, relocates
+its `.text` to `0xA4000040`, and rejects any output other than the exact retail
+size and digest. The whole-cartridge packer consumes that compiled result, not
+an extracted IPL3 binary. `tests/test_build_ipl3.py` exercises the independent
+source-build gate.
+
 ## Boot cache routines
 
 The two cache routines in the boot loader are standard libultra assembly, not

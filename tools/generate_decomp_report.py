@@ -540,6 +540,21 @@ def build_decomphub_report(report: dict[str, object]) -> dict[str, object]:
                 },
             },
             {
+                "id": "ipl3-boot-code",
+                "label": "Source-built CIC-NUS-6102/7101 IPL3",
+                "scope": (
+                    "The complete cartridge IPL3 range at 0x40..0x1000, rebuilt "
+                    "from provenance-established assembly with IDO 5.3 and "
+                    "byte-compared with the retail cartridge; never counted as C."
+                ),
+                "measurement": {
+                    "kind": "ratio",
+                    "completed": inventory["source_ipl3_asm_bytes"],
+                    "total": inventory["source_ipl3_asm_bytes"],
+                    "unit": "bytes",
+                },
+            },
+            {
                 "id": "matching-code",
                 "label": "Matching decompiled C code",
                 "scope": (

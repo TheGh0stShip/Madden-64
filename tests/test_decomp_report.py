@@ -151,6 +151,10 @@ class DecompReportTests(unittest.TestCase):
             "kind": "ratio", "completed": 1082496, "total": 1082496,
             "unit": "bytes",
         })
+        self.assertEqual(tracks["ipl3-boot-code"]["measurement"], {
+            "kind": "ratio", "completed": 4032, "total": 4032,
+            "unit": "bytes",
+        })
         self.assertEqual(tracks["matching-code"]["measurement"], {
             "kind": "ratio", "completed": 984300, "total": 1082496,
             "unit": "bytes",

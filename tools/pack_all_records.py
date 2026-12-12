@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Rebuild the cartridge from six linked programs and 1,353 record inputs.
+"""Rebuild the cartridge from six linked programs and 1,357 record inputs.
 
 Unlike ``pack_rom.py``, this path does not preserve a monolithic non-program
 slice. Packing generates the cartridge layout, archive tables, record
-alignment, and unused padding; only the 4,032-byte IPL3 remains a pinned binary
-input. The cartridge header, trailing archive, and every main-archive record are
-regenerated from semantic or expanded inputs.
-and, for type-1 LZ records, its token recipe. The final cartridge must have the
-pinned retail digest.
+alignment, and unused padding. The cartridge header, provenance-established
+IPL3 assembly, trailing archive, and every main-archive record are regenerated
+from source or expanded inputs. Type-1 LZ records additionally use their token
+recipes. The final cartridge must have the pinned retail digest.
 """
 
 from __future__ import annotations
@@ -93,11 +92,12 @@ def extract(rom_path: Path, main_path: Path, assets: Path, output: Path) -> None
                        "expanded_sha256": item["expanded_sha256"]})
 
     output.mkdir(parents=True, exist_ok=True)
+    # v3 stored an extracted IPL3 here. Source-built v4 must never silently
+    # reuse that legacy binary when an existing build directory is refreshed.
+    (output / "ipl3.bin").unlink(missing_ok=True)
     header_source_path = output / "rom-header.json"
     header_source_path.write_text(
         json.dumps(madden_rom_header.decode(rom[:HEADER_SIZE]), indent=2) + "\n")
-    ipl3_path = output / "ipl3.bin"
-    ipl3_path.write_bytes(rom[HEADER_SIZE:PREFIX_SIZE])
     archive_layout = [{
         "index": archive["index"],
         "start": archive["start"],
@@ -159,7 +159,7 @@ def extract(rom_path: Path, main_path: Path, assets: Path, output: Path) -> None
         tail_recipe_rows.append({"path": recipe_path.name,
                                  "sha256": digest(recipe)})
     manifest = {
-        "format": "madden64-full-pack-inputs/v3",
+        "format": "madden64-full-pack-inputs/v4",
         "rom_sha256": ROM_SHA256,
         "rom_size": ROM_SIZE,
         "header_source": header_source_path.name,
@@ -203,9 +203,10 @@ def semantic_sources(path: Path | None, asset_manifest_path: Path) -> dict:
 
 
 def pack(inputs: Path, assets: Path, programs: Path, output: Path,
-         semantic_assets: Path | None = None) -> None:
+         semantic_assets: Path | None = None,
+         ipl3_path: Path | None = None) -> None:
     manifest = read_json(inputs / "manifest.json")
-    if manifest.get("format") != "madden64-full-pack-inputs/v3":
+    if manifest.get("format") != "madden64-full-pack-inputs/v4":
         raise ValueError("unsupported full-pack manifest")
     header_source_path = inputs / manifest["header_source"]
     header_source_bytes = header_source_path.read_bytes()
@@ -215,7 +216,9 @@ def pack(inputs: Path, assets: Path, programs: Path, output: Path,
     if not isinstance(header_source, dict):
         raise ValueError("ROM-header source must be an object")
     header = madden_rom_header.encode(header_source)
-    ipl3 = (inputs / "ipl3.bin").read_bytes()
+    if ipl3_path is None:
+        raise ValueError("compiled IPL3 input is required")
+    ipl3 = ipl3_path.read_bytes()
     if len(ipl3) != manifest["ipl3_size"] or digest(ipl3) != manifest["ipl3_sha256"]:
         raise ValueError("IPL3 input differs from its manifest")
     asset_manifest_path = assets / "manifest.json"
@@ -352,13 +355,14 @@ def main() -> int:
     pack_parser.add_argument("programs", type=Path)
     pack_parser.add_argument("output", type=Path)
     pack_parser.add_argument("--semantic-assets", type=Path)
+    pack_parser.add_argument("--ipl3", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "extract":
             extract(args.rom, args.main, args.assets, args.output)
         else:
             pack(args.inputs, args.assets, args.programs, args.output,
-                 args.semantic_assets)
+                 args.semantic_assets, args.ipl3)
     except (KeyError, OSError, TypeError, ValueError, json.JSONDecodeError) as error:
         parser.exit(1, f"pack_all_records: {error}\n")
     return 0

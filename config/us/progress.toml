@@ -47,7 +47,7 @@ header_sha256 = "293b607a04beb4d9812f48f102117ae8304e677aaf4ed613769b2bddc92360e
 [inventory]
 rom_size = 0xC00000
 semantic_cartridge_header_bytes = 64
-pinned_ipl3_bytes = 4032
+source_ipl3_asm_bytes = 4032
 archive_slots = 16
 main_archive_slots = 15
 nonempty_archives = 15

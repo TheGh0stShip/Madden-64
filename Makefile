@@ -10,10 +10,11 @@ EXPANDED_RECORDS ?= build/us/extracted_records
 FULL_PACK_INPUTS ?= build/us/full-pack-inputs
 FULL_PACKED_ROM ?= build/us/madden64-all-records.z64
 SEMANTIC_ASSETS ?= build/us/decompiled_assets
+IPL3 ?= build/us/ipl3.6102_7101.bin
 
 .PHONY: verify survey audit attack extract-assets candidates match match-c match-asm check report research research-functions-catalog research-functions
 .PHONY: extract-pack-inputs link-programs pack-rom rebuild-rom
-.PHONY: decompile-assets extract-full-pack-inputs pack-all-records rebuild-all-records
+.PHONY: decompile-assets extract-full-pack-inputs build-ipl3 pack-all-records rebuild-all-records
 
 verify:
 	$(PYTHON) tools/verify_rom.py "$(ROM)"
@@ -54,10 +55,13 @@ extract-full-pack-inputs: extract-assets
 decompile-assets: extract-assets
 	$(PYTHON) tools/decompile_assets.py "$(EXPANDED_RECORDS)" "$(SEMANTIC_ASSETS)"
 
-pack-all-records: link-programs extract-full-pack-inputs decompile-assets
+build-ipl3:
+	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/build_ipl3.py "$(IPL3)" --compare-rom "$(ROM)"
+
+pack-all-records: link-programs extract-full-pack-inputs decompile-assets build-ipl3
 	PYTHONPATH=$(N64DK_ROOT) $(N64DK_PYTHON) tools/pack_all_records.py pack \
 		"$(FULL_PACK_INPUTS)" "$(EXPANDED_RECORDS)" "$(LINKED_PROGRAMS)" "$(FULL_PACKED_ROM)" \
-		--semantic-assets "$(SEMANTIC_ASSETS)"
+		--semantic-assets "$(SEMANTIC_ASSETS)" --ipl3 "$(IPL3)"
 
 rebuild-all-records: pack-all-records
 

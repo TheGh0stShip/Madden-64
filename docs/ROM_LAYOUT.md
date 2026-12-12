@@ -46,7 +46,7 @@ The complete physical-byte equation is therefore:
 | Physical allocation | Bytes |
 |---|---:|
 | Semantic cartridge header | 64 |
-| IPL3 boot block | 4,032 |
+| Source-built CIC-NUS-6102/7101 IPL3 | 4,032 |
 | Boot loader | 720 |
 | Archive record tables | 16,284 |
 | Archive payload extents | 12,557,136 |
@@ -66,6 +66,16 @@ difference.
 The audit also reproduces the boot loader's type-1 LZ decoder. Decoding the
 first file regenerates the surveyed resident program byte-for-byte after its
 64-byte archive-boundary prefix.
+
+The IPL3 range is no longer a pinned binary pack input. `make build-ipl3`
+assembles [`src/boot/ipl3/ipl3.s`](../src/boot/ipl3/ipl3.s) with IDO 5.3 using
+the original `-O2 -mips2 -o32` recipe, places `.text` at its RSP-DMEM address
+`0xA4000040`, and requires SHA-256
+`61e88238552c356c23d19409fe5570ee6910419586bc6fc740f638f761adc46e`.
+The resulting 4,032 bytes are also compared directly with cartridge offsets
+`0x40..0x1000` before the full packer accepts them. The source identity and
+assembly provenance are documented in
+[`assembly-provenance.md`](assembly-provenance.md#cic-nus-61027101-ipl3).
 
 Each record's third table word supplies the logical stored length for compressed
 records; uncompressed records use the expanded-length word. This separates 626

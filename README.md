@@ -121,9 +121,10 @@ records from its individual expanded or semantic input, recreates all 965 compre
 streams from audited token recipes, generates record alignment, and refuses an
 output whose SHA-256 is not the pinned retail digest. Its structural skeleton
 is generated: every archive table, record extent, alignment byte, and unused
-tail padding byte is emitted from the audited layout. Only the 4 KiB N64
-IPL3 boot block remains a pinned binary structural input; the 64-byte cartridge
-header is regenerated from named editable fields. The 998-byte
+tail padding byte is emitted from the audited layout. The 4,032-byte standard
+CIC-NUS-6102/7101 IPL3 boot block is rebuilt from provenance-established
+assembly with IDO 5.3 and compared to retail; the 64-byte cartridge header is
+regenerated from named editable fields. The 998-byte
 trailing archive is regenerated from editable JSON for two zero blocks, a
 16x24 RGBA5551 image, and a 64x64 I4 image plus four LZ token recipes;
 unsupported expanded assets remain extracted inputs. The target is therefore an exact,
